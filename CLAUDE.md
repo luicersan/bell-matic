@@ -1,0 +1,17 @@
+# Bell-Matic 3D
+
+Visor web 3D del calibre Seiko 4006A, versión de 17 rubíes, fiel al real.
+Los requisitos están en `SPEC.md` y las fuentes en `docs/FUENTES.md`. Lee ambos al empezar.
+
+## Reglas
+
+- Responde y documenta en español.
+- No inventes datos. Todo valor lleva su certeza: documentado, medido, deducido o estimado.
+- Los datos de las piezas viven en `datos/`. No escribas medidas ni dientes sueltos en el código.
+- `referencias/` es de solo lectura. No subas su contenido a git ni lo uses como textura: solo sirve para medir y comparar.
+- Los fotogramas, recortes y conversiones van a `trabajo/`.
+- No puedes ver un vídeo directamente: extrae fotogramas con ffmpeg y míralos.
+- Mira las capturas que generes antes de dar algo por terminado.
+- Haz un commit por cada avance que funcione. No hagas push.
+- Mantén `docs/PROGRESO.md` al día: qué está hecho, qué falta y qué se intentó sin éxito. Una sesión nueva debe poder continuar solo con eso.
+- Trabaja únicamente dentro de esta carpeta. No uses SSH ni unidades de red.

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+trabajo/
+referencias/**
+!referencias/**/
+!referencias/**/.gitkeep
