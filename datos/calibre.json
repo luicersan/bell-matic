@@ -257,11 +257,11 @@
    "nota": "Segundos por vaivén con el reloj puesto: dibujado"
   }
  },
- "cuerdaPorVuelta": {
-  "valor": 0.0033,
-  "certeza": "estimado",
-  "fuente": "criterio",
-  "nota": "Parte del muelle real que carga cada vuelta del rotor"
+ "cuerdaCompleta": {
+  "valor": 8,
+  "certeza": "documentado",
+  "fuente": "guia",
+  "nota": "Vueltas del rochete; la guía (pág. 13) dice «8 or more», con el muelle suelto del todo. Las 42 h de marcha gastan 6: el resto, por deducción, es lo que conserva un reloj ya parado"
  },
  "escape": {
   "faseReposo": {

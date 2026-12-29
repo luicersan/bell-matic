@@ -1,6 +1,6 @@
 # Especificación
 
-Estado: cerrada. Luis aprobó los dientes y las tolerancias, congelados con la etiqueta `base-juez`.
+Estado: cerrada. Luis aprobó los dientes y las tolerancias, y después cuatro cambios más. Todo queda congelado con la etiqueta `base-juez-2`, que sustituye a `base-juez`.
 
 ## Objetivo
 
@@ -57,22 +57,24 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 |---|---|
 | Relaciones | Minutos:horas 12:1, segundos:minutos 60:1 y 19.800 alternancias por hora, calculadas con los dientes de `datos/` |
 | Engranes | Cada pareja comparte módulo, y la distancia entre ejes coincide con sus radios primitivos |
-| Choques | Ninguna pieza atraviesa a otra durante una hora completa, el disparo de la alarma ni el cambio de fecha. Los contactos previstos se declaran uno a uno, con motivo |
+| Choques | Ninguna pieza atraviesa a otra durante una hora completa, el disparo de la alarma el cambio de fecha, los movimientos de la corona y el botón ni una vuelta del rotor. Los contactos previstos se declaran uno a uno, con motivo |
 | Límites | Todo cabe en 31,2 mm de diámetro y 7,15 mm de altura. No cuentan la esfera, las agujas, el anillo de alarma visible, la tija, el botón ni los retenes: cada excepción se declara en `datos/` |
 | Alarma | Salta a la hora ajustada con ±5 minutos como máximo, no salta desactivada ni sin cuerda, y se agota en unos 10 s |
 | Calendario | Día y fecha cambian una vez cada 24 horas |
-| Completitud | Toda pieza de `datos/` existe en la escena, y al revés |
-| Fidelidad | La escena respeta la posición, la altura, el tamaño en planta y los dientes de `datos/`, medidos en la propia geometría. La platina y los puentes conservan al menos el 60 % de su material |
+| Corona y botón | Cada posición mueve solo lo suyo y en la proporción de los dientes. El botón a fondo adelanta la fecha. El día se corrige como dice la guía. Las piezas acompañan a los mandos |
+| Automático | Carga igual en los dos sentidos, el rochete no retrocede, la cuerda cuadra con los dientes y la reserva dura 42 h |
+| Completitud | Toda pieza de `datos/` existe en la escena y se ve, y al revés |
+| Fidelidad | La escena respeta la posición, la orientación, la altura, el tamaño en planta y los dientes de `datos/`, medidos en la propia geometría. La platina y los puentes conservan al menos el 60 % de su material |
 | Certeza | Ningún dato sin nivel ni fuente. Dientes medidos según la regla de las dos fotos. Una posición por unidad |
 | Parecido | Capturas desde los mismos ángulos que las fotos, con las posiciones de los ejes dentro de la tolerancia |
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
-| Integridad | `datos/`, `juez/` y `tsconfig.json` no cambian desde la etiqueta `base-juez` |
+| Integridad | `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts` no cambian desde la etiqueta `base-juez-2` |
 
 Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando no queda nada pendiente.
 
-**Lo que ese 0 no demuestra:** el juez solo mira por sí mismo el rodaje, la alarma y el calendario. La corona, el botón y el automático los cubren las pruebas de `tests/`, que él ejecuta pero no vigila. Las fichas, el despiece, los recorridos, el sonido y el aspecto se revisan a mano.
+**Lo que ese 0 no demuestra:** que las piezas se vean en el navegador. Lo comprueba en el modelo, antes de dibujarlo. Las fichas, el despiece, los recorridos, el sonido y el aspecto se revisan a mano.
 
-`npm run errores` introduce diecisiete errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
+`npm run errores` introduce veinticinco errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
 
 ### Tolerancias
 
@@ -88,6 +90,8 @@ Están en `juez/tolerancias.json`, con el motivo de cada una. Las principales:
 | Penetración entre dientes | 0,03 mm |
 | Penetración en contactos declarados | 0,1 mm |
 | Tamaño en planta de cada pieza | 0,05 mm |
+| Orientación: borde que coincide con `datos/` | 75 %, y ningún otro giro coincide mejor |
+| Lo que mueven la corona y el rotor frente a los dientes | 0,1 % |
 | Límites exteriores | 0,02 mm |
 | Hora de la alarma | ±5 min |
 | Duración de la alarma | 9 ± 2 s |
@@ -95,7 +99,7 @@ Están en `juez/tolerancias.json`, con el motivo de cada una. Las principales:
 | Salto de fecha y día | ±1 h |
 | Ejes frente a las fotos | 0,35 mm |
 
-Después de la etiqueta `base-juez`, `datos/` y `juez/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
+Después de la etiqueta `base-juez-2`, `datos/`, `juez/` y `tests/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
 
 El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 

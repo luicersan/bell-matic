@@ -8,6 +8,8 @@ import piezas from '../datos/piezas.json';
 export type Certeza = 'documentado' | 'medido' | 'deducido' | 'estimado';
 export interface Dato<T> { valor: T; certeza: Certeza; fuente: string; margen?: number; nota?: string }
 export type Par = [number, number];
+/** `muelle`: acero de las espirales, que la vista enrolla y desenrolla. */
+export type Metal = 'laton' | 'acero' | 'niquel' | 'rubi' | 'muelle';
 
 export interface Cuerpo {
   tipo: string; z?: number[]; parte?: string; radio?: number; interior?: number; exterior?: number;
@@ -36,6 +38,8 @@ export interface Pieza {
   arrastre?: Dato<{ pivote: number[]; angulos: number[] }>;
   /** Posiciones a lo largo de su eje (mm) y dirección de ese eje (grados; sin valor, hacia las 3). */
   desliza?: Dato<number[]>; direccion?: Dato<number>; orbita?: Dato<number>; encastrado?: boolean; haciaPuentes?: boolean[];
+  /** Metal a la vista, y el de las partes que son de otro. */
+  metal: Dato<Metal>; metalPartes?: Record<string, Dato<Metal>>;
   engranaCon?: string[]; sujeta?: string[]; rubies?: Dato<number>; vaciado?: Dato<number>;
   sobresale?: Dato<number>; sobresaleRadial?: Dato<number>; sinReferencia?: boolean; propiaDel17?: boolean;
 }

@@ -1,3 +1,5 @@
+import type { Object3D } from 'three';
+import exterior from '../datos/exterior.json';
 import type { Dato, Extremo } from '../src/datos';
 import { alturas, centro, dientes, modulo, pieza, relacion } from './calculo';
 import { Acta, lista, T, type Contexto, type Resultado } from './tipos';
@@ -78,6 +80,13 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
     for (const [k, v] of Object.entries(o)) mira(v, `${ruta}.${k}`);
   };
   mira(d.calibre, 'calibre');
+  // Lo de alrededor del calibre lleva las mismas reglas; su foto está en su propia lista de fuentes
+  const { fuentes: propias, ...resto } = exterior, suelto = (o: unknown, ruta: string): void => {
+    if (typeof o === 'number') { sueltos.push(ruta); return; } if (typeof o !== 'object' || o === null) return;
+    if ('valor' in o) { const x = o as Dato<unknown>; if (!NIVELES.includes(x.certeza) || !x.fuente || x.fuente.split('+').some((k) => !(k in propias) && !d.fuentes[k])) malos.push(`${ruta}: certeza o fuente`); else cuenta[x.certeza] = (cuenta[x.certeza] ?? 0) + 1; if (x.certeza !== 'estimado' && x.fuente === 'criterio') malos.push(`${ruta}: sin más apoyo que el criterio`); return; }
+    for (const [k, v] of Object.entries(o)) suelto(v, `${ruta}.${k}`);
+  };
+  suelto(resto, 'exterior');
   // En una pieza, todo número debe ir dentro de un dato con certeza, salvo los cuerpos (cubiertos por formaCuerpos) y estos campos
   const LIBRES = new Set(['ref', 'nombre', 'capa', 'cantidad', 'cara', 'cuerpos', 'engranaCon', 'sujeta', 'sinReferencia', 'propiaDel17', 'encastrado', 'haciaPuentes']);
   for (const p of d.piezas) {
@@ -86,7 +95,7 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
       if (typeof v === 'number' || typeof v === 'string') sueltos.push(`${p.ref}.${k}`);
       mira(v, `${p.ref}.${k}`);
     }
-    for (const k of ['nombreOriginal', 'funcion', 'posicion', 'giro', 'altura', 'formaCuerpos'] as const) if (!p[k]) malos.push(`${p.ref}: falta ${k}`);
+    for (const k of ['nombreOriginal', 'funcion', 'posicion', 'giro', 'altura', 'formaCuerpos', 'metal'] as const) if (!p[k]) malos.push(`${p.ref}: falta ${k}`);
     if (!p.cuerpos.length) malos.push(`${p.ref}: sin forma`);
     alturas(p).forEach(([a, b], i) => { for (const c of p.cuerpos) if ((c.unidad ?? i) === i && c.z && ((c.z[0] ?? 0) < a - 1e-9 || (c.z[1] ?? 0) > b + 1e-9)) malos.push(`${p.ref}: un cuerpo se sale de su altura`); });
   }
@@ -138,6 +147,9 @@ export function completitud({ datos: d, motor, visor }: Contexto): Resultado[] {
   const faltan = d.piezas.filter((p) => (escena.get(p.ref) ?? 0) < p.cantidad);
   a.mira('Nada en la escena fuera de datos/', sobran.length === 0, sobran.length ? lista(sobran) : `${escena.size} referencias`);
   a.mira('Toda pieza de la escena tiene geometría', vacias.length === 0, vacias.length ? lista(vacias) : 'sí');
+  const seVe = (o: Object3D): boolean => { let n = 0; o.traverseVisible((q) => { const mat = (q as { material?: { visible: boolean; opacity: number } }).material; if ('geometry' in q && mat?.visible && mat.opacity === 1) n++; }); for (let q: Object3D | null = o; q; q = q.parent) if (!q.visible || q.scale.x * q.scale.y * q.scale.z === 0) return false; return n > 0; };
+  const ocultas = m.piezas.filter((p) => !seVe(p.objeto)).map((p) => p.ref);
+  a.mira('Toda pieza de la escena se ve', ocultas.length === 0, ocultas.length ? lista(ocultas) : `${m.piezas.length} unidades`);
   const rodaje = ['205805', '224805', '231660', '241805', '251805'].filter((r) => !escena.has(r));
   a.mira('Tren de rodaje completo', rodaje.length === 0, rodaje.length ? `faltan ${lista(rodaje.map((r) => `${r} ${pieza(d, r).nombre}`))}` : '5 ruedas');
   if (faltan.length) a.pendiente('Toda pieza de datos/ está en la escena', `faltan ${faltan.length} de ${d.piezas.length} referencias`);

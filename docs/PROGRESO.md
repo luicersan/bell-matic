@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez` congela `datos/`, `juez/` y `tsconfig.json`.
+- **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez-2` congela `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts`. La anterior, `base-juez`, sigue en su sitio como historia.
 - **Fase 2: construida.** Están las nueve funciones de `SPEC.md`, más la esfera, las agujas, el anillo y la caja.
 - **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2».
 - **Sin publicar y sin subir a ningún sitio.** Luis quiere revisarlo antes. Todos los commits son locales.
@@ -13,8 +13,8 @@
 |---|---|
 | `npm run dev` | Abrir el visor |
 | `npm run build` | Generar el sitio en `dist/` |
-| `npm run juez` | Juez completo, unos dos minutos |
-| `npm run errores` | Comprobar que el juez detecta 17 errores provocados, unos cuatro minutos |
+| `npm run juez` | Juez completo, unos tres minutos |
+| `npm run errores` | Comprobar que el juez detecta 25 errores provocados, unos siete minutos |
 | `npm test` | Pruebas de la simulación, los sólidos y el paquete |
 | `npx tsx herramientas/choques.ts` | Choques con todo en reposo |
 | `npx tsx herramientas/barridos.ts` | Choques mientras se mueven los mandos, la alarma, el calendario y el rotor |
@@ -54,15 +54,16 @@ Ahora hay 128 referencias y 163 unidades. Ningún número de dientes cambió de 
 
 1. **Contactos declarados entre chapas finas.** Mide la penetración por el lado más corto. Si dos chapas de 0,15 mm se solapan de lleno, da menos de 0,1 mm y lo acepta. Así se coló el trinquete.
 2. **Partes que se mueven dentro de una misma pieza**, como el remache de una palanca.
-3. **Los mandos.** Comprueba choques en una hora de marcha, el disparo y el cambio de fecha, no mientras se mueve la corona o el botón. Para eso está `barridos.ts`.
-4. **La parte exterior.** `exterior.json` no pasa por ninguna prueba de fidelidad.
+3. **Las posturas intermedias de los mandos.** Comprueba choques con la corona y el botón en cada posición, no mientras pasan de una a otra. Para eso está `barridos.ts`.
+4. **La parte exterior.** De `exterior.json` solo mira que cada dato tenga certeza y fuente, no que se dibuje bien.
+5. **Lo que se ve en pantalla.** Comprueba que cada pieza es visible en el modelo, no en la imagen del navegador.
 
 ### Límites conocidos
 
 - **Las alturas son estimadas**, todas. El modelo es coherente, pero nadie ha medido las reales.
 - **Un choque leve:** al dar cuerda a la alarma, la rueda intermedia entra hasta 0,05 mm en la rueda de alarma en dos posturas de paso (el límite entre dientes es 0,03). No se nota a la vista.
 - **Muelles:** la espiral respira y el muelle de alarma se enrolla, pero los muelles de lámina están rígidos.
-- **El vaivén del rotor en la muñeca** (110° cada 2,6 s) y lo que carga cada vuelta son estimados. Llenan el muelle en unos diez minutos, seguramente demasiado rápido. El panel avisa de que son estimados.
+- **El vaivén del rotor en la muñeca** (110° cada 2,6 s, sin descanso) es estimado. Llena el muelle en unos once minutos; en una muñeca real se tarda mucho más. El panel lo dice.
 - **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto, su caída y todo el tictac se hicieron sin poder oírlos: falta que Luis los escuche.
 - **iPhone:** solo se ha probado el tamaño de pantalla, en Chrome. Los 30 fps en un teléfono real están sin verificar.
 - **Segundero:** apagado de entrada y rotulado como inventado, porque al reloj de Luis le falta.
@@ -74,33 +75,33 @@ La hizo un agente que no había participado. Su informe está en `REVISION.md`, 
 | Hallazgo | Qué se hizo |
 |---|---|
 | G1. La platina tapaba la alarma y la corona | **Corregido.** `src/vaciado.ts` abre hacia la esfera los huecos de lo que se monta por ese lado. Comparado con la foto jpm22. La platina conserva el 69 % de su material |
-| G2. El juez no prueba la corona ni el automático | **Aclarado en `SPEC.md`.** El juez está congelado; esas funciones las cubre `tests/` |
+| G2. El juez no prueba la corona ni el automático | **Corregido** en `base-juez-2`: bloques «Corona y botón» y «Automático» |
 | G3. El día no se podía corregir como dice la guía | **Corregido.** Al atrasar las agujas, los discos ya no retroceden. Ir y venir entre las 21:30 y la 1:15 adelanta el día cada vez, y también la fecha. Con prueba |
 | G4. No se decía que las formas son estimadas | **Corregido.** Las fichas muestran forma y orientación con su certeza, la vista de certeza separa «Posición» y «Forma», y el pie ya no promete fidelidad |
 | M1. Rueda de sierra lisa | **Corregido.** Tiene sus 100 dientes, que siguen siendo estimados |
-| M2. Metales distintos de las fotos | **Corregido en el código** |
+| M2. Metales distintos de las fotos | **Corregido.** El metal es ahora un dato de cada pieza, con su certeza, y sale en la ficha |
 | M3 y M4. Frases erróneas | **Corregidas.** Los números de dientes de los recorridos salen de `datos/` |
 | M5. La corona gastaba la alarma en silencio | **Corregido**, con prueba |
 | M6. La alarma pasaba sin verse a × 60 y × 600 | **Corregido.** El reloj frena a velocidad real mientras suena, lo dice, y luego recupera su ritmo |
 | M7. Caja sin asas y botón tapado | **Corregido**, leído a ojo en la foto frontal |
 | M8. Recorridos sin sonido ni pausa, y con efectos | **Corregido.** Tienen los dos controles y usan su propio reloj: al salir, el del usuario sigue como estaba |
 | M9. iPhone apaisado | **Corregido** en Chrome, sin probar en un teléfono |
-| M10. Agujeros del juez | **En parte.** Al compilar se comprueba que `modelo.bin` es la geometría juzgada. Lo demás exige tocar el juez |
-| M11. Automático estimado | **Rotulado.** La cifra está en `datos/`, congelada |
-| M12. Datos personales | **Pendiente**: ver «Cambios que esperan permiso» |
+| M10. Agujeros del juez | **En parte.** Al compilar se comprueba que `modelo.bin` es la geometría juzgada. En `base-juez-2`, el juez mira también la orientación y la visibilidad, y vigila `tests/` y `vite.config.ts`. Quedan `package.json`, la imagen del navegador y los paneles |
+| M11. Automático estimado | **Corregido.** La carga sale de los dientes: ver «Segunda etiqueta» |
+| M12. Datos personales | **Corregido** en lo que se publica. Si se publicara el repositorio: ver «Segunda etiqueta» |
 
 De los leves, corregidos: vueltas del muelle real sacadas de los dientes, aviso de que el tictac es inventado, hora que ya no se anuncia cada segundo, «A fondo» como botón aparte y giro de la cámara con las flechas.
 
-Leves sin corregir: grabados del rotor y del puente del volante, pitón sin dibujar, número vecino que asoma en la ventana de fecha, aguja horaria que roza el marco de la ventana y medidas sueltas en `src/exterior.ts` y `src/sonido.ts`.
+Leves sin corregir: grabados del rotor y del puente del volante, pitón sin dibujar, número vecino que asoma en la ventana de fecha, aguja horaria que roza el marco de la ventana y valores sueltos en `src/sonido.ts`.
 
-### Cambios que esperan permiso
+### Segunda etiqueta, `base-juez-2`
 
-Exigen tocar `datos/` o `juez/`, congelados con la etiqueta. Si Luis lo aprueba, se hacen juntos y se crea una etiqueta nueva:
+Cuatro cambios en lo congelado, aprobados por Luis:
 
-1. Quitar «de Luis» de la descripción del vídeo 3 en `fuentes.json`: acabaría en la web pública. **Hacerlo antes de publicar.**
-2. Pasar a `datos/` lo que quedó en el código: metal de cada pieza, asas de la caja y detalles de la esfera.
-3. Revisar la carga por vuelta del rotor (0,0033): la guía pide 8 vueltas del rochete o más para la carga completa, y salen unas 5,5.
-4. Añadir al juez la corona, el automático, la orientación de las piezas y que se vean, y vigilar `tests/`.
+1. **Nombre.** Fuera de `datos/` y, por tanto, de la web. También estaba en `exterior.json`.
+2. **Lo que quedó en el código, a `datos/`.** El metal de cada pieza: medido en 18 por su color en las fotos (en tercera y segundos, solo la rueda) y estimado en casi todas las demás. Las asas de la caja, los biseles, las estrías y los detalles de la esfera están en `exterior.json`. Las formas y las posiciones de las piezas no cambian.
+3. **Carga del rotor.** Desaparece el dato 0,0033. Una vuelta del rochete enrolla lo que el barrilete suelta en una de las suyas, así que la carga sale de los dientes: 6 vueltas para 42 h, y 0,0030 por vuelta del rotor. Las 8 vueltas de la guía no lo contradicen: son con el muelle suelto del todo, y un reloj parado conserva parte. Usar 8 para las 42 h habría creado o perdido vueltas. **El llenado apenas se alarga**, de 9,6 a 10,6 minutos: es rápido porque el vaivén no descansa, no por la carga de cada vuelta.
+4. **Juez.** Bloques nuevos «Corona y botón» y «Automático», choques con los mandos y con el rotor, orientación, visibilidad y certeza de `exterior.json`. Vigila también `tests/` y `vite.config.ts`. Hay ocho errores provocados más. No se tocó ninguna tolerancia anterior; hay dos nuevas, `orientacion` y `mandos`.
 
 Si se publicara este repositorio, y no solo `dist/`, saldrían también el correo de los commits y parte del número de serie del reloj, que está en `INVENTARIO.md`.
 
@@ -143,7 +144,7 @@ Otros datos: la fecha salta hacia medianoche y el día hacia la 1:00, no a la ve
 
 ## Fase 1: datos
 
-**`datos/` no se edita a mano.** Sale de `herramientas/genera-datos.py`, que se ejecuta desde la raíz y reproduce los archivos byte a byte. Se niega a escribir si existe la etiqueta `base-juez`.
+**`datos/` no se edita a mano.** Sale de `herramientas/genera-datos.py`, que se ejecuta desde la raíz y reproduce los archivos byte a byte. Se niega a escribir si existe alguna etiqueta `base-juez…`, salvo con `--forzar`.
 
 124 referencias, 159 unidades. Las piezas sin referencia Seiko llevan un nombre en mayúsculas (`PLATINA`, `CORONA-ALARMA`…).
 

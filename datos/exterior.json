@@ -9,6 +9,12 @@
    "fuente": "frontal",
    "margen": 0.4
   },
+  "agujero": {
+   "valor": 0.95,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio del paso de las agujas"
+  },
   "z": {
    "valor": [
     -0.65,
@@ -128,6 +134,25 @@
    ],
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "esquina": {
+   "valor": 0.05,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "bisel": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "luz": {
+   "valor": [
+    0.75,
+    0.55
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Largo de la pasta luminosa y distancia de su centro a la punta"
   }
  },
  "minutos": {
@@ -150,6 +175,24 @@
    ],
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "trazo": {
+   "valor": [
+    0.09,
+    0.22
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Ancho de las marcas: minuto y cada cinco"
+  },
+  "marcasEsfera": {
+   "valor": [
+    1.75,
+    1.35
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Principio y final de las marcas de la esfera, desde su borde"
   },
   "nota": "Aro oscuro con las marcas de los minutos"
  },
@@ -190,10 +233,58 @@
    "fuente": "frontal",
    "margen": 0.2,
    "nota": "Borde del disco del día"
+  },
+  "esquina": {
+   "valor": [
+    0.45,
+    0.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio de las esquinas del marco, por fuera y por dentro"
+  },
+  "bisel": {
+   "valor": 0.1,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "barra": {
+   "valor": 0.12,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Ancho de la barra que separa las dos ventanas"
+  },
+  "zBarra": {
+   "valor": [
+    -0.7,
+    -0.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  "manecillas": {
+  "eje": {
+   "valor": 0.1,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio del agujero del cubo"
+  },
   "hora": {
+   "cubo": {
+    "valor": 0.95,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "luz": {
+    "valor": [
+     3.465,
+     7.0
+    ],
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "nota": "De dónde a dónde llega la pasta luminosa"
+   },
    "largo": {
     "valor": 7.7,
     "certeza": "medido",
@@ -222,6 +313,20 @@
    }
   },
   "minuto": {
+   "cubo": {
+    "valor": 0.9,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "luz": {
+    "valor": [
+     4.095,
+     10.8
+    ],
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "nota": "De dónde a dónde llega la pasta luminosa"
+   },
    "largo": {
     "valor": 11.7,
     "certeza": "medido",
@@ -250,6 +355,11 @@
    }
   },
   "segundo": {
+   "cubo": {
+    "valor": 0.45,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
    "largo": {
     "valor": 12.4,
     "certeza": "estimado",
@@ -273,7 +383,7 @@
     "certeza": "estimado",
     "fuente": "criterio"
    },
-   "nota": "Al reloj de Luis le falta: su forma es inventada, solo para ver girar la rueda de segundos"
+   "nota": "Al reloj fotografiado le falta: su forma es inventada, solo para ver girar la rueda de segundos"
   }
  },
  "aro": {
@@ -304,6 +414,20 @@
    "margen": 40,
    "nota": "Contadas en un tramo"
   },
+  "estria": {
+   "valor": [
+    0.26,
+    0.12
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Ancho y alto de cada estría"
+  },
+  "bisel": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "triangulo": {
    "valor": [
     3.2,
@@ -313,6 +437,24 @@
    "fuente": "frontal",
    "margen": 0.4,
    "nota": "Ancho y alto de la marca roja, con un triángulo claro dentro"
+  },
+  "trianguloClaro": {
+   "valor": [
+    0.55,
+    0.75
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Parte del ancho y del alto de la marca roja"
+  },
+  "zMarca": {
+   "valor": [
+    0.14,
+    0.03
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo que sobresalen la marca roja y, sobre ella, el triángulo"
   },
   "color": {
    "valor": "#b8202e",
@@ -421,6 +563,88 @@
    "certeza": "medido",
    "fuente": "frontal",
    "margen": 1
+  },
+  "botonMontado": {
+   "valor": 20.2,
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Distancia al eje a la que se dibuja: el límite del margen de botonR. Más adentro lo taparía la caja, y en la foto sobresale"
+  },
+  "asas": {
+   "dentro": {
+    "valor": 9.6,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.7,
+    "nota": "Medio hueco entre las asas, en su punta"
+   },
+   "fuera": {
+    "valor": 11.7,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.7,
+    "nota": "Medio ancho de la caja en la punta de las asas"
+   }
+  },
+  "hueco": {
+   "valor": 16.95,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio interior"
+  },
+  "arista": {
+   "valor": [
+    1.1,
+    0.5,
+    0.4
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Biseles del cuerpo, del aro de la esfera y del fondo"
+  },
+  "aroEsfera": {
+   "valor": 2.4,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Alto del aro que rodea el cristal"
+  },
+  "fondo": {
+   "valor": [
+    1.2,
+    1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo que el fondo sobrepasa el hueco, y su grosor"
+  },
+  "cuerpoZ": {
+   "valor": [
+    2.0,
+    1.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo que el cuerpo queda por debajo del cristal y por encima del fondo"
+  },
+  "cristal": {
+   "valor": [
+    0.3,
+    0.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Desde el borde del aro"
+  },
+  "estriasCorona": {
+   "valor": 30,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "estriaCorona": {
+   "valor": 0.24,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lado de cada estría de la corona"
   }
  }
 }

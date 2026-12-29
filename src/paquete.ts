@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry } from 'three';
-import type { Metal } from './formas';
+import type { Metal } from './datos';
 import type { Curvas } from './mecanismos';
 import type { Obra } from './modelo';
 

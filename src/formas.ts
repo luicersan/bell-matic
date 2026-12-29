@@ -1,10 +1,8 @@
-import { type Cuerpo, type Datos, type Pieza } from './datos';
+import type { Cuerpo, Datos, Metal, Pieza } from './datos';
 import { circulo, corona, corta, mueve, radio, rectangulo, type Region, resta, sector, une } from './poligonos';
 
 const VUELTA = 2 * Math.PI, rad = (g: number): number => g * Math.PI / 180;
 
-/** `muelle`: espirales, que la vista enrolla y desenrolla. */
-export type Metal = 'laton' | 'acero' | 'niquel' | 'rubi' | 'muelle';
 /** Región extruida entre dos alturas, en ejes locales de la pieza. `barrido`: lo que ocupa al moverse. `gira`: parte dentada, que no se vacía. */
 export interface Prisma { area: Region; barrido: Region; z0: number; z1: number; metal: Metal; gira?: boolean }
 /** Cuerpo de eje horizontal: sus prismas se extruyen a lo largo del eje, con el origen en la posición de la pieza. */
@@ -91,18 +89,15 @@ function contorno(d: Datos, p: Pieza): Region {
   return resta(une(pasa(k.contorno)), une(...k.agujeros.map(pasa)));
 }
 
-/** Latón a la vista en las fotos: tercera y segundos (jpm16) y aro del volante (jpm12, b7021-20). Las demás ruedas que se ven son grises. La de centro y el anillo, supuestos. */
-const LATON = ['224805', '231660', '241805', '8608991'];
 /** Rueda de sierra: la cara recta de cada diente mira hacia atrás, que es por donde la empujan los ganchos. Hondura dibujada: medio paso. */
 function sierra(z: number, r: number): Region {
   const paso = VUELTA / z, ri = r * (1 - paso / 2); return [Array.from({ length: z }, (_, i) => [polar(ri, i * paso), polar(r, (i + 1) * paso)]).flat()];
 }
 
 function metal(p: Pieza, c: Cuerpo): Metal {
-  if (c.rubi || p.capa === 'rubíes') return 'rubi';
+  if (c.rubi) return 'rubi';
   if (c.tipo === 'espiral') return 'muelle';
-  if (p.vaciado) return 'niquel';
-  return p.ref === '310470' || (c.parte === 'rueda' && LATON.includes(p.ref)) ? 'laton' : 'acero';
+  return p.metalPartes?.[c.parte ?? '']?.valor ?? p.metal.valor;
 }
 
 /** Dientes triangulares hacia dentro, como los del disco de fecha. */

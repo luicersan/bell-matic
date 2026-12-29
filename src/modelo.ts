@@ -1,7 +1,7 @@
 import { type BufferGeometry, Group, Mesh, Quaternion, Vector3 } from 'three';
 import type { Modelo } from '../juez/contrato';
-import type { Datos } from './datos';
-import { forma, type Metal, type Prisma } from './formas';
+import type { Datos, Metal } from './datos';
+import { forma, type Prisma } from './formas';
 import { material } from './materiales';
 import type { EstadoReloj, Postura } from './simulacion';
 import { solido, tumba } from './solido';

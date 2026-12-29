@@ -76,12 +76,14 @@ export async function calidad(cap: Promise<Captura>): Promise<Resultado[]> {
   return a.filas;
 }
 
+/** La versión congelada, y lo que no puede cambiar desde ella. vite.config.ts decide qué pruebas se ejecutan. */
+const ETIQUETA = 'base-juez-2', VIGILADO = ['datos', 'juez', 'tests', 'tsconfig.json', 'vite.config.ts'];
 export async function integridad(): Promise<Resultado[]> {
-  const a = new Acta('Integridad');
-  try { await corre('git', ['rev-parse', '--verify', 'refs/tags/base-juez']); } catch { a.pendiente('datos/ y juez/ sin cambios desde base-juez', 'la etiqueta aún no existe'); return a.filas; }
-  const { stdout: x } = await corre('git', ['diff', '--name-only', 'base-juez', '--', 'datos', 'juez', 'tsconfig.json']);
-  const { stdout: y } = await corre('git', ['ls-files', '--others', '--exclude-standard', '--', 'datos', 'juez']);
+  const a = new Acta('Integridad'), nombre = `Datos, juez y pruebas sin cambios desde ${ETIQUETA}`;
+  try { await corre('git', ['rev-parse', '--verify', `refs/tags/${ETIQUETA}`]); } catch { a.pendiente(nombre, 'la etiqueta aún no existe'); return a.filas; }
+  const { stdout: x } = await corre('git', ['diff', '--name-only', ETIQUETA, '--', ...VIGILADO]);
+  const { stdout: y } = await corre('git', ['ls-files', '--others', '--exclude-standard', '--', ...VIGILADO]);
   const c = `${x}${y}`.split('\n').filter(Boolean);
-  a.mira('datos/ y juez/ sin cambios desde base-juez', c.length === 0, c.length ? lista(c) : 'idénticos');
+  a.mira(nombre, c.length === 0, c.length ? lista(c) : 'idénticos');
   return a.filas;
 }

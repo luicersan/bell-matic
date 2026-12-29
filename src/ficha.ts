@@ -1,9 +1,10 @@
-import type { Dato, Datos } from './datos';
+import type { Dato, Datos, Metal } from './datos';
 import { pieza } from './datos';
 import { CERTEZAS } from './materiales';
 
 const PARTES: Record<string, string> = { rueda: 'Dientes de la rueda', pinon: 'Dientes del piñón', estrella: 'Puntas de la estrella' };
 const MEDIDAS: Record<string, string> = { diametro: 'Diámetro', ancho: 'Ancho', alto: 'Largo', largo: 'Largo', radio: 'Radio', grosor: 'Grosor', rosca: 'Rosca', cana: 'Caña', cabeza: 'Alto de la cabeza', brazos: 'Brazos', diametroBarrilete: 'Diámetro del barrilete' };
+const METALES: Record<Metal, string> = { laton: 'latón', acero: 'acero', niquel: 'niquelado', rubi: 'rubí', muelle: 'acero de muelle' };
 const nodo = <K extends keyof HTMLElementTagNameMap>(t: K, texto = '', clase = ''): HTMLElementTagNameMap[K] => { const n = document.createElement(t); if (texto) n.textContent = texto; if (clase) n.className = clase; return n; };
 const num = (n: number): string => n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
 
@@ -22,6 +23,7 @@ export function pintaFicha(caja: HTMLElement, d: Datos, ref: string, elige: (ref
   fila('Posición', p.posicion.margen ? `± ${num(p.posicion.margen)} mm` : c0 ? 'en el eje central' : p.posicion.certeza === 'estimado' ? 'sin medir' : p.engranaCon?.length ? 'fijada por los engranes' : 'sin margen conocido', p.posicion);
   fila('Forma', d.contornos[ref] ? 'contorno del catálogo' : 'cuerpos sencillos', p.formaCuerpos); if (d.contornos[ref]) fila('Orientación', `${num(p.giro.valor)}°${p.giro.margen ? ` ± ${num(p.giro.margen)}` : ''}`, p.giro);
   fila('Altura', `de ${num(a)} a ${num(b)} mm`, p.altura);
+  fila('Metal', METALES[p.metal.valor], p.metal); for (const [k, m] of Object.entries(p.metalPartes ?? {})) fila(k === 'rueda' ? 'Metal de la rueda' : `Metal: ${k}`, METALES[m.valor], m);
   if (p.rubies) fila('Rubíes', String(p.rubies.valor), p.rubies);
   const cab = nodo('header'); cab.append(nodo('h2', p.nombre), nodo('p', `${p.sinReferencia ? 'Sin referencia propia' : /^[A-Z]/.test(p.ref) ? 'Sin referencia en la lista' : `Ref. ${p.ref}`} · ${p.nombreOriginal.valor}${p.cantidad > 1 ? ` · ${p.cantidad} unidades` : ''}`, 'tenue'));
   caja.replaceChildren(cab, nodo('p', p.funcion.valor), lista);

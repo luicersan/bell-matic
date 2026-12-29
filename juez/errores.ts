@@ -6,14 +6,15 @@ import { promisify } from 'node:util';
 import { datos as delVisor, type Datos } from '../src/datos';
 import { motor } from '../src/motor';
 import { datos as reales, pieza } from './calculo';
-import type { Motor } from './contrato';
+import type { Motor, Simulacion } from './contrato';
 import { choques, fidelidad, limitesEscena, type Parte } from './escena';
 import { certeza, completitud, engranes, limitesDatos, relaciones } from './estaticos';
 import { alarma, calendario } from './funciones';
+import { automatico, corona } from './mandos';
 import { motorDoble } from './pruebas/doble';
 import type { Contexto, Resultado } from './tipos';
 
-const BLOQUES: ((c: Contexto) => Resultado[])[] = [relaciones, engranes, choques, limitesDatos, limitesEscena, alarma, calendario, completitud, fidelidad, certeza];
+const BLOQUES: ((c: Contexto) => Resultado[])[] = [relaciones, engranes, choques, limitesDatos, limitesEscena, alarma, calendario, corona, automatico, completitud, fidelidad, certeza];
 const fallos = (d: Datos, m: Motor, visor: Datos): string[] => {
   const c: Contexto = { datos: d, motor: m, visor, instantes: 8 };
   return BLOQUES.flatMap((f): Resultado[] => { try { return f(c); } catch (e) { return [{ bloque: f.name, prueba: 'excepción', estado: 'FALLA', detalle: String(e) }]; } })
@@ -25,6 +26,11 @@ const sinRueda: Motor = { ...motorDoble(), crearModelo: (d) => { const m = motor
 const movida: Motor = { ...motorDoble(), crearModelo: (d) => { const m = motor.crearModelo(d), p = m.piezas.find((q) => q.ref === '251805'); if (p) p.objeto.position.x -= 0.3; return m; } };
 const menor: Motor = { ...motorDoble(), crearModelo: (d) => { const m = motor.crearModelo(d); m.piezas.find((q) => q.ref === '231660')?.objeto.scale.set(0.95, 0.95, 1); return m; } };
 
+/** Estos parten del motor real: el doble no tiene mandos ni automático. */
+const cambiada = (ref: string, f: (o: import('three').Object3D) => void): Motor => ({ ...motorDoble(), crearModelo: (d) => { const m = motor.crearModelo(d), p = m.piezas.find((q) => q.ref === ref); if (!p) throw new Error(`No hay ${ref}`); f(p.objeto); return m; } });
+const girada = (ref: string, g: number): Motor => cambiada(ref, (o) => { for (const h of o.children) h.rotation.z = g * Math.PI / 180; });
+const averiada = (f: (s: Simulacion) => Partial<Simulacion>): Motor => ({ ...motor, crearSimulacion: (d, i) => { const s = motor.crearSimulacion(d, i); return { ...s, ...f(s) }; } });
+const sinTija: Motor = averiada((s) => ({ estado: () => { const e = s.estado() as ReturnType<Simulacion['estado']> & { posturas: Record<string, object> }; return { ...e, posturas: { ...e.posturas, '354805': {} } } as never; } }));
 const hueca: Motor = { ...motorDoble(), crearModelo: (d) => { const m = motor.crearModelo(d); m.piezas.find((q) => q.ref === 'PLATINA')?.objeto.scale.set(1, 1, 0.5); return m; } };
 
 const ERRORES: { que: string; espera: string; datos?: Datos; motor?: Motor; visor?: Datos }[] = [
@@ -43,6 +49,14 @@ const ERRORES: { que: string; espera: string; datos?: Datos; motor?: Motor; viso
   { que: 'El visor retoca los datos al leerlos', espera: 'Completitud: El visor recibe', visor: cambia((d) => pon(pieza(d, '231660').dientes, 'rueda', 63)) },
   { que: 'La alarma salta 7 minutos tarde', espera: 'Alarma: Salta a la hora', motor: motorDoble({ retrasoAlarma: 7 }) },
   { que: 'La alarma ignora el botón', espera: 'Alarma: No salta desactivada', motor: motorDoble({ ignoraBoton: true }) },
+  { que: 'El rotor se dibuja del revés', espera: 'Fidelidad: Orientación', motor: girada('500808', 180) },
+  { que: 'El muelle sonoro se dibuja girado 4°', espera: 'Fidelidad: Orientación', motor: girada('941805', 4) },
+  { que: 'El disco de fecha es invisible', espera: 'Completitud: Toda pieza de la escena se ve', motor: cambiada('801805', (o) => { o.visible = false; }) },
+  { que: 'La corona da cuerda con el botón fuera', espera: 'Corona y botón: 1.ª posición', motor: averiada((s) => ({ girarCorona(x) { const antes = s.estado().alarma; s.girarCorona?.(x); if (antes?.armada && x > 0) s.ajustarAlarma?.(antes.hora, Math.min(1, antes.cuerda + x * 0.2)); } })) },
+  { que: 'La corona pone la hora un 10 % más deprisa', espera: 'Corona y botón: 3.ª posición', motor: averiada((s) => ({ girarCorona: (x) => s.girarCorona?.(x * 1.1) })) },
+  { que: 'La tija no sale al tirar de la corona', espera: 'Corona y botón: Las piezas', motor: sinTija },
+  { que: 'El rotor solo carga en un sentido', espera: 'Automático: Carga en los dos', motor: averiada((s) => ({ girarRotor: (x) => { if (x > 0) s.girarRotor?.(x); } })) },
+  { que: 'El rotor carga un 10 % de más', espera: 'Automático: La cuerda cuadra', motor: averiada((s) => ({ estado: () => { const e = s.estado(); return { ...e, cuerda: Math.min(1, (e.cuerda ?? 0) + 0.1 * Math.max(0, (e.cuerda ?? 0) - 0.5)) }; } })) },
   { que: 'La fecha cambia dos veces al día', espera: 'Calendario: La fecha', motor: motorDoble({ saltosFecha: 2 }) },
 ];
 
@@ -57,12 +71,12 @@ if (caso !== undefined) {
 const PARTES = 12, corre = promisify(execFile), salidas: string[][] = [], partes: Parte[] = [];
 const lanza = async (...a: string[]): Promise<unknown> => JSON.parse((await corre(process.execPath, [...process.execArgv, ...a], { maxBuffer: 1 << 24 })).stdout) as unknown;
 const tareas = [
-  ...Array.from({ length: PARTES }, (_, k) => async (): Promise<void> => { partes[k] = await lanza('juez/tramo.ts', String(k), String(PARTES), 'doble') as Parte; }),
+  ...Array.from({ length: PARTES }, (_, k) => async (): Promise<void> => { partes[k] = await lanza('juez/tramo.ts', String(k), String(PARTES)) as Parte; }),
   ...Array.from({ length: ERRORES.length + 1 }, (_, i) => async (): Promise<void> => { salidas[i] = await lanza('juez/errores.ts', String(i)) as string[]; }),
 ];
 const obrero = async (): Promise<void> => { for (let t = tareas.shift(); t; t = tareas.shift()) await t(); };
 await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() * 2 / 3)) }, obrero));
-const base = [...salidas[0] ?? ['la base no se ha ejecutado'], ...choques({ datos: reales, motor: motorDoble(), visor: delVisor }, partes).filter((r) => r.estado !== 'ok').map((r) => `${r.bloque}: ${r.prueba} → ${r.detalle}`)];
+const base = [...salidas[0] ?? ['la base no se ha ejecutado'], ...choques({ datos: reales, motor, visor: delVisor }, partes).filter((r) => r.estado !== 'ok').map((r) => `${r.bloque}: ${r.prueba} → ${r.detalle}`)];
 console.log(base.length ? `La base ya falla:\n  ${base.join('\n  ')}\n` : 'Base sin errores: ningún bloque falla.\n');
 let bien = base.length === 0, n = 0;
 const anota = (que: string, espera: string, f: string[]): void => {

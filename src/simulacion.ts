@@ -75,8 +75,11 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
   const bisagraL = { direccion: Math.atan2(-(tx - lx) / largoL, (ty - ly) / largoL), altura: ((lp.cuerpos[0]?.z?.[0] ?? 0) + (lp.cuerpos[0]?.z?.[1] ?? 0)) / 2 };
 
   // ---- automático
-  const A = d.calibre.rotor.amplitud.valor * RAD, T = d.calibre.rotor.periodo.valor, porVuelta = d.calibre.cuerdaPorVuelta.valor, vueltaMm = 4 * exc.radio, reserva = d.calibre.reservaHoras.valor * HORA;
+  const A = d.calibre.rotor.amplitud.valor * RAD, T = d.calibre.rotor.periodo.valor, reserva = d.calibre.reservaHoras.valor * HORA;
   const radioSierra = Math.max(...pieza(d, '505690').cuerpos.map((k) => k.radio ?? 0));
+  // Cada vuelta del rochete enrolla lo que el barrilete suelta en una de las suyas: toda la reserva son las que da en esas horas.
+  // La carga sale de los dientes y de la excéntrica; no es un dato aparte que pueda contradecirlos
+  const vueltasReserva = d.calibre.reservaHoras.valor * Math.abs(v.get('205805') ?? 0), porMm = Math.abs(automatico.get('285690') ?? 0) / (VUELTA * radioSierra) / vueltasReserva;
 
   // ---- estado
   let marcha = inicio, desfase = 0, cuerda = 1, modo: Modo = 'muñeca';
@@ -113,7 +116,7 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
   const rotor = (): number => rotor0 + A * Math.sin(VUELTA * tRotor / T);
   const mmSierra = (): number => sierra + vaiven(tRotor);
   const paraRotor = (): void => { sierra = mmSierra(); rotor0 = rotor(); tRotor = 0; };
-  const cargaPorSegundo = (): number => vaiven(T) / T / vueltaMm * porVuelta;
+  const cargaPorSegundo = (): number => vaiven(T) / T * porMm;
 
   /** Hace sonar la alarma durante `dt` segundos. */
   const suena = (dt: number): void => {
@@ -246,7 +249,7 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
       // Sigue sonando mientras la rueda de horas no se salga de los huecos
       if (sonando && phi(marcha + desfase) >= SUELTA) calla();
     },
-    girarRotor(x) { paraRotor(); const a = exc.recorrido(rotor0), b = exc.recorrido(rotor0 + VUELTA * x); sierra += Math.abs(b - a); rotor0 += VUELTA * x; cuerda = Math.min(1, cuerda + Math.abs(b - a) / vueltaMm * porVuelta); },
+    girarRotor(x) { paraRotor(); const a = exc.recorrido(rotor0), b = exc.recorrido(rotor0 + VUELTA * x); sierra += Math.abs(b - a); rotor0 += VUELTA * x; cuerda = Math.min(1, cuerda + Math.abs(b - a) * porMm); },
     ponerCalendario(fecha, dia) { const x = estado().calendario; masFecha += fecha - x.fecha; masDia += dia - x.dia; },
     modo(k) { if (k !== modo) { paraRotor(); modo = k; } },
     ponerCuerda(k) { cuerda = Math.min(1, Math.max(0, k)); },

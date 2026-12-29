@@ -1,6 +1,5 @@
 import { Color, type IUniform, MeshStandardMaterial } from 'three';
-import type { Certeza } from './datos';
-import type { Metal } from './formas';
+import type { Certeza, Metal } from './datos';
 
 const METALES: Record<Metal, { color: number; metalness: number; roughness: number }> = {
   laton: { color: 0xd9ab55, metalness: 0.95, roughness: 0.3 },

@@ -7,6 +7,7 @@ import { datos } from './calculo';
 import { choques, fidelidad, limitesEscena, type Parte } from './escena';
 import { certeza, completitud, engranes, limitesDatos, relaciones } from './estaticos';
 import { alarma, calendario } from './funciones';
+import { automatico, corona } from './mandos';
 import { calidad, captura, integridad, parecido } from './navegador';
 import { imprime } from './tabla';
 import type { Contexto, Resultado } from './tipos';
@@ -25,7 +26,7 @@ const abierto = await cap.catch(() => undefined);
 const partes = await barridos.catch((e: Error) => e);
 const filas = [
   ...bloque('Relaciones', relaciones), ...bloque('Engranes', engranes), ...bloque('Choques', (c) => { if (partes instanceof Error) throw partes; return choques(c, partes); }), ...bloque('Límites', limitesDatos), ...bloque('Límites', limitesEscena),
-  ...bloque('Alarma', alarma), ...bloque('Calendario', calendario), ...bloque('Completitud', completitud), ...bloque('Fidelidad', fidelidad), ...bloque('Certeza', certeza),
+  ...bloque('Alarma', alarma), ...bloque('Calendario', calendario), ...bloque('Corona y botón', corona), ...bloque('Automático', automatico), ...bloque('Completitud', completitud), ...bloque('Fidelidad', fidelidad), ...bloque('Certeza', certeza),
   ...parecido(abierto), ...await calidades, ...await integro,
 ];
 process.exitCode = imprime(filas, (performance.now() - t0) / 1000) ? 0 : 1;

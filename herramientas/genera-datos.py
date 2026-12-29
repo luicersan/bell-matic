@@ -1,7 +1,7 @@
 """Vuelca las mediciones de la fase 1 a datos/*.json. Ejes: x hacia las 3 (corona), y hacia las 12, vistos desde la esfera; z=0 lado esfera, 7,15 lado rotor."""
 import json,os,subprocess,sys,numpy as np
-if subprocess.run(['git','rev-parse','-q','--verify','refs/tags/base-juez'],capture_output=True).returncode==0 and '--forzar' not in sys.argv:
-    sys.exit('datos/ está congelada por la etiqueta base-juez. No se ha escrito nada.')
+if subprocess.run(['git','tag','-l','base-juez*'],capture_output=True).stdout.strip() and '--forzar' not in sys.argv:
+    sys.exit('datos/ está congelada por una etiqueta base-juez. No se ha escrito nada.')
 os.makedirs('trabajo/fase1',exist_ok=True)
 C=json.load(open('herramientas/contornos-catalogo.json'))
 dd=lambda px,py:np.array([(px-846)*.02232,-(py-660)*.02232])           # n123, lado esfera
@@ -317,6 +317,22 @@ for q in P:
     elif r=='952805': q['unidades']=D(n,doc,'guia',None,'Dos tornillos, uno por retén; los dos se ven en la foto jpm18')
     elif r=='022455': q['unidades']=D(n,med,'jpm25',0,'Uno por pata de la esfera')
     else: q['unidades']=D(n,doc,'guia-p23',None,'Superior e inferior')
+# ---- metal a la vista: lo que se distingue en las fotos es el color, no la aleación
+GRIS={'jpm16':['205805','251805'],'jpm12+b7021-20':['285690','290805','INTERMEDIA-ALARMA','CORONA-ALARMA'],'jpm22':['954805','254805','936805','943805','945805','803805']}
+NIQUEL={'jpm12+b7021-20':['112806','171805'],'jpm22':['PLATINA']}
+VISTO='Por su color en la foto; la aleación no consta'
+visto=lambda t:{r:f for f,v in t.items() for r in v}
+for q in P:
+    r=q['ref']
+    if q['capa']=='rubíes': q['metal']=D('rubi',doc,'guia-p23')
+    elif r in('401805','416805'): q['metal']=D('muelle',est,EST)
+    elif r=='310470': q['metal']=D('laton',med,'jpm12+b7021-20',None,VISTO+'. La espiral es de acero de muelle')
+    elif r=='8608991': q['metal']=D('laton',est,EST)
+    elif r in visto(GRIS): q['metal']=D('acero',med,visto(GRIS)[r],None,VISTO)
+    elif r in visto(NIQUEL): q['metal']=D('niquel',med,visto(NIQUEL)[r],None,VISTO)
+    else: q['metal']=D('niquel' if 'vaciado' in q else 'acero',est,EST)
+    if r in('231660','241805'): q['metalPartes']=dict(rueda=D('laton',med,'jpm16',None,VISTO))
+    if r=='224805': q['metalPartes']=dict(rueda=D('laton',est,EST,None,'Supuesto, como la tercera y los segundos'))
 # ---- mecanismos: pivotes, recorridos y posturas
 def Q(ref): return next(q for q in P if q['ref']==ref)
 def anclar(ref,p,cz,f,m,nota):
@@ -342,7 +358,7 @@ for q in P:
     if e: q['engranaCon']=e
 F={'guia':'Guía técnica Seiko 4006A (Plus9Time), págs. 1-17','guia-p18':'Catálogo Seiko 40-06-1, pág. 18: piezas a tamaño natural (27 rubíes)','guia-p19':'Catálogo Seiko 40-06-1, pág. 19: piezas a tamaño natural (27 rubíes); tornillos a 2:1','guia-p22':'Catálogo Seiko 40-06-2, pág. 22: piezas propias del 17 rubíes','guia-p23':'Lista de piezas del 17 rubíes, págs. 23-24','ranfft':'Base de datos Ranfft, ficha del 4006A',
  **{f'jpm{n:02d}':f'jpmoeller, 4006-7020 de 27 rubíes, foto {n:02d}' for n in(8,9,10,11,12,15,16,18,20,22,24,25,30)},'blue13':'Blue Bell, 4006-6029 de 17 rubíes, foto 13','blue18':'Blue Bell, foto 18','blue19':'Blue Bell, foto 19','blue26':'Blue Bell, foto 26','blue27':'Blue Bell, foto 27','b7021-20':'4006-7021 de 17 rubíes, foto 20','b7021-10':'4006-7021 de 17 rubíes, foto 10',
- 'video3':'Vídeo 3 de Luis: la alarma completa','relacion-12':'Cálculo: el minutero da 12 vueltas por cada una de la rueda de horas','vuelta-24h':'Cálculo: la rueda conductora de día y fecha da una vuelta en 24 h','relacion-60':'Cálculo: el segundero da 60 vueltas por cada una del minutero','alternancias':'Cálculo: 19.800 alternancias por hora con escape de 15 dientes','anillo':'Cálculo: el anillo de alarma y la rueda de desbloqueo giran a la vez, 1:1','dientes y distancia entre ejes':'Cálculo: módulo = 2 × distancia / suma de dientes','calculo':'Cálculo a partir de otros datos','criterio':'Sin fuente: elegido para que el modelo encaje'}
+ 'video3':'Vídeo propio 3: la alarma completa','relacion-12':'Cálculo: el minutero da 12 vueltas por cada una de la rueda de horas','vuelta-24h':'Cálculo: la rueda conductora de día y fecha da una vuelta en 24 h','relacion-60':'Cálculo: el segundero da 60 vueltas por cada una del minutero','alternancias':'Cálculo: 19.800 alternancias por hora con escape de 15 dientes','anillo':'Cálculo: el anillo de alarma y la rueda de desbloqueo giran a la vez, 1:1','dientes y distancia entre ejes':'Cálculo: módulo = 2 × distancia / suma de dientes','calculo':'Cálculo a partir de otros datos','criterio':'Sin fuente: elegido para que el modelo encaje'}
 F['jpm-mecanismo']='Foto jpm22 en vista cenital: pivotes y topes leídos sobre ella'
 F['watchguy']='Lista de ángulos de elevación de WatchGuy'
 cal=dict(nombre='Seiko 4006A, 17 rubíes',diametro=D(31.2,doc,'guia-p22'),altura=D(7.15,doc,'guia-p22'),alternanciasPorHora=D(19800,doc,'guia-p22'),anguloElevacion=D(58.4,doc,'ranfft+watchguy',None,'Sin fuente de Seiko'),reservaHoras=D(42,doc,'ranfft'),rubies=D(17,doc,'guia-p22'),amplitudMinima=D(180,doc,'guia'),
@@ -369,20 +385,22 @@ contactos=[dict(a='936805',b='254805',motivo='La estrella de alarma empuja las p
  dict(a='224805',b='225805',motivo='Roce del piñón de cañón'),dict(a='271805',b='948805',motivo='Los salientes caen en los huecos'),dict(a='948805',b='949805',motivo='El muelle la frena'),dict(a='821690',b='500808',motivo='El rotor va fijo al rodamiento'),dict(a='821690',b='835610',motivo='El soporte sujeta el rodamiento'),dict(a='838690',b='831610',motivo='Apoyo de la palanca'),dict(a='821690',b='831610',motivo='La excéntrica del rodamiento mueve la palanca'),dict(a='831610',b='839805',motivo='Apoyo'),dict(a='341805',b='310470',motivo='Los pasadores guían la espiral'),dict(a='345470',b='310470',motivo='Sujeta el pitón'),dict(a='014223',b='315470',motivo='Pivote'),dict(a='014244',b='315470',motivo='Pivote'),dict(a='867805',b='RUEDA-DIA',motivo='El pasador mueve la estrella del día'),dict(a='RUEDA-DIA',b='808805',motivo='Gira en la guarda'),dict(a='TRINQUETE-DIA',b='870805',motivo='El trinquete fija el disco del día'),dict(a='TRINQUETE-DIA',b='808805',motivo='Pivota en la guarda'),dict(a='867805',b='550805',motivo='Arandela'),dict(a='556805',b='550805',motivo='Arandela'),dict(a='934805',b='INTERMEDIA-TREN-ALARMA',motivo='La báscula lleva la rueda'),dict(a='803805',b='INTERMEDIA-AJUSTE',motivo='La báscula lleva la rueda'),dict(a='271805',b='945805',motivo='La rueda de horas pisa el talón de la palanca'),dict(a='942805',b='023155',motivo='El cerrojo gira sobre el tubo')]
 W=lambda n,o:json.dump(o,open(f'datos/{n}.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=1)
 W('piezas',P); W('engranes',Gg); W('fuentes',F); W('calibre',cal); W('contactos',contactos)
-# ---- exterior: lo que rodea al calibre. No son piezas del 4006A: salen de la foto del reloj de Luis
+# ---- exterior: lo que rodea al calibre. No son piezas del 4006A: salen de una foto propia del reloj
 F2='frontal'; fr=lambda v,m=.4,n=None:D(v,med,F2,m,n); es=lambda v,n=None:D(v,est,EST,None,n)
 W('exterior',dict(
  fuentes={F2:'Foto propia reloj-frontal.jpeg. Escala: el borde del disco del día, de 8,7 mm, cae en la línea que separa las dos ventanas (12,6 px/mm)'},
- esfera=dict(radio=fr(14.6),z=es([-.65,-.25],'Apoya en la arandela 491400'),color=es('#3b3e38','Leído en una foto con luz de interior'),referencia=D('4006-7080T',doc,F2,None,'Impresa en la esfera')),
+ esfera=dict(radio=fr(14.6),agujero=es(.95,'Radio del paso de las agujas'),z=es([-.65,-.25],'Apoya en la arandela 491400'),color=es('#3b3e38','Leído en una foto con luz de interior'),referencia=D('4006-7080T',doc,F2,None,'Impresa en la esfera')),
  textos=[dict(texto='SEIKO',y=fr(5.9),alto=fr(1.15,.2),relieve=True),dict(texto='BELL-MATIC',y=fr(-4.55),alto=fr(.85,.2),cursiva=True),dict(texto='17 JEWELS',y=fr(-5.95),alto=fr(.62,.2)),dict(texto='JAPAN 4006 - 7080T',y=fr(-12.3),alto=fr(.38,.15),arco=True)],
- indices=dict(interior=fr(9.2),exterior=fr(13.0),ancho=fr(1.0,.15),ancho12=fr(1.6,.2),z=es([-.95,-.65])),
- minutos=dict(interior=fr(13.65),exterior=fr(14.6),z=es([-1.1,-.65]),nota='Aro oscuro con las marcas de los minutos'),
- ventana=dict(x=fr([4.9,13.1]),alto=fr(4.1),hueco=fr([5.5,11.8]),altoHueco=fr(2.65),corte=D(8.8,ded,F2,.2,'Borde del disco del día')),
- manecillas=dict(hora=dict(largo=fr(7.7),cola=fr(2.6),ancho=fr(1.1,.15),z=es([-1.02,-.85])),minuto=dict(largo=fr(11.7),cola=fr(2.3),ancho=fr(1.05,.15),z=es([-1.42,-1.22])),
-  segundo=dict(largo=es(12.4),cola=es(3.5),ancho=es(.18),z=es([-1.85,-1.72]),nota='Al reloj de Luis le falta: su forma es inventada, solo para ver girar la rueda de segundos')),
- aro=dict(interior=fr(14.6),exterior=fr(16.8,.6),z=es([-1.5,-.3]),estrias=fr(180,40,'Contadas en un tramo'),triangulo=fr([3.2,1.9],.4,'Ancho y alto de la marca roja, con un triángulo claro dentro'),color=es('#b8202e')),
+ indices=dict(interior=fr(9.2),exterior=fr(13.0),ancho=fr(1.0,.15),ancho12=fr(1.6,.2),z=es([-.95,-.65]),esquina=es(.05),bisel=es(.08),luz=es([.75,.55],'Largo de la pasta luminosa y distancia de su centro a la punta')),
+ minutos=dict(interior=fr(13.65),exterior=fr(14.6),z=es([-1.1,-.65]),trazo=es([.09,.22],'Ancho de las marcas: minuto y cada cinco'),marcasEsfera=es([1.75,1.35],'Principio y final de las marcas de la esfera, desde su borde'),nota='Aro oscuro con las marcas de los minutos'),
+ ventana=dict(x=fr([4.9,13.1]),alto=fr(4.1),hueco=fr([5.5,11.8]),altoHueco=fr(2.65),corte=D(8.8,ded,F2,.2,'Borde del disco del día'),esquina=es([.45,.2],'Radio de las esquinas del marco, por fuera y por dentro'),bisel=es(.1),barra=es(.12,'Ancho de la barra que separa las dos ventanas'),zBarra=es([-.7,-.5])),
+ manecillas=dict(eje=es(.1,'Radio del agujero del cubo'),hora=dict(cubo=es(.95),luz=es([3.465,7.0],'De dónde a dónde llega la pasta luminosa'),largo=fr(7.7),cola=fr(2.6),ancho=fr(1.1,.15),z=es([-1.02,-.85])),minuto=dict(cubo=es(.9),luz=es([4.095,10.8],'De dónde a dónde llega la pasta luminosa'),largo=fr(11.7),cola=fr(2.3),ancho=fr(1.05,.15),z=es([-1.42,-1.22])),
+  segundo=dict(cubo=es(.45),largo=es(12.4),cola=es(3.5),ancho=es(.18),z=es([-1.85,-1.72]),nota='Al reloj fotografiado le falta: su forma es inventada, solo para ver girar la rueda de segundos')),
+ aro=dict(interior=fr(14.6),exterior=fr(16.8,.6),z=es([-1.5,-.3]),estrias=fr(180,40,'Contadas en un tramo'),estria=es([.26,.12],'Ancho y alto de cada estría'),bisel=es(.08),triangulo=fr([3.2,1.9],.4,'Ancho y alto de la marca roja, con un triángulo claro dentro'),trianguloClaro=es([.55,.75],'Parte del ancho y del alto de la marca roja'),zMarca=es([.14,.03],'Lo que sobresalen la marca roja y, sobre ella, el triángulo'),color=es('#b8202e')),
  fechas=dict(radio=D(10.3,med,'blue27',.3),alto=D(1.45,med,F2,.2)),dias=dict(radio=fr(7.08,.2),alto=fr(.98,.15),textos=dict(valor=['SUN','MON','TUE','WED','THU','FRI','SAT'],certeza=ded,fuente=F2,nota='En la foto solo se lee WED; el disco lleva la semana dos veces')),
- caja=dict(ancho=fr(39,1),alto=fr(45,1.5),bisel=fr(18.3,.6),z=es([-3.4,8.6],'Sin medir'),corona=fr([2.45,2.3],.3,'Radio y largo'),coronaX=fr(18.6,1),boton=fr([1.4,1.6],.3,'Radio y largo'),botonR=fr(19.2,1))))
+ caja=dict(ancho=fr(39,1),alto=fr(45,1.5),bisel=fr(18.3,.6),z=es([-3.4,8.6],'Sin medir'),corona=fr([2.45,2.3],.3,'Radio y largo'),coronaX=fr(18.6,1),boton=fr([1.4,1.6],.3,'Radio y largo'),botonR=fr(19.2,1),botonMontado=D(20.2,ded,'calculo',None,'Distancia al eje a la que se dibuja: el límite del margen de botonR. Más adentro lo taparía la caja, y en la foto sobresale'),
+  asas=dict(dentro=fr(9.6,.7,'Medio hueco entre las asas, en su punta'),fuera=fr(11.7,.7,'Medio ancho de la caja en la punta de las asas')),hueco=es(16.95,'Radio interior'),arista=es([1.1,.5,.4],'Biseles del cuerpo, del aro de la esfera y del fondo'),aroEsfera=es(2.4,'Alto del aro que rodea el cristal'),fondo=es([1.2,1.5],'Lo que el fondo sobrepasa el hueco, y su grosor'),cuerpoZ=es([2,1.6],'Lo que el cuerpo queda por debajo del cristal y por encima del fondo'),
+  cristal=es([.3,.6],'Desde el borde del aro'),estriasCorona=es(30),estriaCorona=es(.24,'Lado de cada estría de la corona'))))
 usa={q['ref'] for q in P if any(c['tipo']=='contorno' for c in q['cuerpos'])}
 W('contornos',{r:dict(ancho=o['ancho'],alto=o['alto'],certeza=med,fuente=f"guia-p{o['pag']}",margen=.1,contorno=o['contorno'],agujeros=[a for a in o['agujeros'] if len(a)>4 and r not in('191805','112806','500808','195806')]) for r,o in C.items() if r in usa})
 print(len(P),'piezas;',sum(q['cantidad'] for q in P),'unidades; rubies',sum(q['rubies']['valor'] for q in P if 'rubies' in q)); print({k:v.tolist() for k,v in A.items()}); print(M)

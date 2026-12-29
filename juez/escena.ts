@@ -2,6 +2,7 @@ import { Box3, type Object3D, Vector3 } from 'three';
 import type { Datos, Pieza } from '../src/datos';
 import { alturas, pieza } from './calculo';
 import type { Estado, Modelo, Simulacion } from './contrato';
+import { bordes, coincide } from './orientacion';
 import { choque, cuentaDientes, solido, type Solido, volumen } from './solidos';
 import { Acta, lista, T, type Contexto, type Resultado } from './tipos';
 
@@ -30,7 +31,7 @@ function barrido(d: Datos, m: Modelo, estados: Iterable<Estado>): Barrido {
   return { malas: [...malas.values()], vistos, peor };
 }
 
-type Tramo = 'hora' | 'alarma' | 'calendario';
+type Tramo = 'hora' | 'alarma' | 'calendario' | 'mandos' | 'rotor';
 /** Estados de cada barrido. `undefined`: la simulación aún no tiene esa función. */
 const RECORRIDOS: Record<Tramo, { instantes: number; nombre: string; falta: string; empieza(s: Simulacion): boolean; avanza(s: Simulacion, i: number, n: number): void }> = {
   // Instantes repartidos por toda la hora, sin coincidir con el paso del escape
@@ -41,11 +42,22 @@ const RECORRIDOS: Record<Tramo, { instantes: number; nombre: string; falta: stri
     avanza: (s) => s.avanzar(s.estado().alarma?.sonando ? 0.0937 : 5),
   },
   calendario: { instantes: 300, nombre: 'Cambio de fecha y día', falta: 'la simulación no declara «calendario»', empieza(s) { if (!s.funciones.has('calendario')) return false; s.ponerHora(3600 * 22); return true; }, avanza: (s) => s.avanzar(48.7) },
+  // Las tres posiciones de la corona con el botón fuera y dentro, 16 giros en cada una, y el botón a fondo
+  mandos: {
+    instantes: 100, nombre: 'Corona y botón', falta: 'la simulación no declara «corona»',
+    empieza(s) { if (!s.funciones.has('corona') || !s.corona || !s.girarCorona || !s.boton) return false; s.ponerHora(3600 * 9.2); s.corona(1); s.boton('fuera'); return true; },
+    avanza(s, i) {
+      if (i >= 95) { s.boton?.(i % 2 ? 'fondo' : 'dentro'); return; }
+      if (i % 16 === 15) { if (i === 47) s.boton?.('dentro'); s.corona?.(((Math.floor(i / 16) + 1) % 3 + 1) as 1 | 2 | 3); return; }
+      s.girarCorona?.((i % 16 < 10 ? 1 : -1) * (0.021 + 0.037 * (i % 5))); if (i % 4 === 0) s.avanzar(17);
+    },
+  },
+  rotor: { instantes: 90, nombre: 'Una vuelta del rotor', falta: 'la simulación no declara «automatico»', empieza: (s) => s.funciones.has('automatico') && !!s.girarRotor, avanza: (s) => s.girarRotor?.(1 / 90) },
 };
 const TRAMOS = Object.keys(RECORRIDOS) as Tramo[];
 export type Parte = Partial<Record<Tramo, Barrido>>;
 
-/** Los tres barridos, mirando 1 instante de cada `de` a partir de `k`. Con `instantes` se mira solo esa cantidad, repartida por todo el recorrido. */
+/** Los cinco barridos, mirando 1 instante de cada `de` a partir de `k`. Con `instantes` se mira solo esa cantidad, repartida por todo el recorrido. */
 export function barre({ datos: d, motor, instantes }: Contexto, k = 0, de = 1): Parte {
   const p: Parte = {}, m = motor.crearModelo(d);
   for (const t of TRAMOS) {
@@ -107,9 +119,9 @@ function volumenMacizo(d: Datos, p: Pieza): number {
 
 /** La escena no puede encoger, mover ni simplificar piezas para pasar las demás pruebas. */
 export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
-  const a = new Acta('Fidelidad'), pos: string[] = [], alt: string[] = [], dien: string[] = [], plan: string[] = [], mat: string[] = [], queda: string[] = [];
-  const m = motor.crearModelo(d); m.colocar(motor.crearSimulacion(d).estado());
-  const v = new Vector3(), w = new Vector3(); let nd = 0, np = 0;
+  const a = new Acta('Fidelidad'), pos: string[] = [], alt: string[] = [], dien: string[] = [], plan: string[] = [], mat: string[] = [], queda: string[] = [], ori: string[] = [];
+  const m = motor.crearModelo(d), estado = motor.crearSimulacion(d).estado(); m.colocar(estado);
+  const v = new Vector3(), w = new Vector3(); let nd = 0, np = 0, no = 0;
   for (const e of m.piezas) {
     const p = d.piezas.find((q) => q.ref === e.ref); if (!p) continue;
     const c = p.posicion.valor, [x, y] = Array.isArray(c[0]) ? (c[e.ejemplar] as number[] | undefined) ?? [] : (c as number[]);
@@ -127,6 +139,13 @@ export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
       for (let i = 0; i < s.puntos.length; i += 3) { w.set(s.puntos[i] ?? 0, s.puntos[i + 1] ?? 0, s.puntos[i + 2] ?? 0).applyMatrix4(e.objeto.matrixWorld); r = Math.max(r, Math.hypot(w.x - v.x, w.y - v.y)); }
       if (Math.abs(r - debe) > T.planta) plan.push(`${e.ref}: radio ${r.toFixed(2)}, debe ser ${debe.toFixed(2)}`);
     }
+    const angulo = estado.angulos[e.ref] ?? 0, [g0 = -Infinity, g1 = Infinity] = p.oscila ? [-p.oscila.valor, p.oscila.valor] : p.posturas ? p.recorrido?.valor ?? [] : [], g = angulo * 180 / Math.PI;
+    if (g < g0 - 0.05 || g > g1 + 0.05) ori.push(`${e.ref}: arranca girada ${g.toFixed(1)}°, fuera de su recorrido`);
+    const puntos = bordes(d, p, e.ejemplar, [x ?? NaN, y ?? NaN]);
+    if (puntos.length) {
+      const k = (gr: number): number => coincide(s, e.objeto, puntos, [x ?? NaN, y ?? NaN], angulo + gr * Math.PI / 180), bien = k(0), mejor = [3, -3, 10, -10, 25, -25, 90, 180, 270].map((gr) => ({ gr, c: k(gr) })).sort((i, j) => j.c - i.c)[0]; no++;
+      if (bien < T.orientacion || (mejor && mejor.c > bien)) ori.push(`${e.ref} ${p.nombre}: coincide el ${(bien * 100).toFixed(0)} % de su borde${mejor && mejor.c > bien ? `, y girada ${mejor.gr}°, el ${(mejor.c * 100).toFixed(0)} %` : ''}`);
+    }
     if (!p.centros) for (const q of p.cuerpos) {
       if (q.tipo !== 'engrane' || !q.parte || !q.z) continue;
       const n = p.dientes?.[q.parte]?.valor ?? 0, k = cuentaDientes(s, q.z[0] ?? 0, q.z[1] ?? 0); nd++;
@@ -136,6 +155,7 @@ export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
   a.mira('Posición de cada pieza', pos.length === 0, pos.length ? lista(pos) : `${m.piezas.length} piezas`);
   a.mira('Altura de cada pieza', alt.length === 0, alt.length ? lista(alt) : `${m.piezas.length} piezas`);
   a.mira('Tamaño en planta de cada pieza', plan.length === 0, plan.length ? lista(plan) : `${np} piezas`);
+  a.mira('Orientación de cada pieza', ori.length === 0 && no > 0, ori.length ? lista(ori) : `${no} piezas; en las demás el giro no se nota o lo fijan los engranes`);
   a.mira('Material de la platina y los puentes', mat.length === 0 && queda.length > 0, mat.length ? lista(mat) : lista(queda, 9));
   a.mira('Dientes contados en la geometría', dien.length === 0, dien.length ? lista(dien) : `${nd} ruedas y piñones`);
   return a.filas;

@@ -2,7 +2,7 @@ import type { Object3D } from 'three';
 import type { Datos } from '../src/datos';
 
 /**
- * Lo que el visor debe ofrecer al juez. Se congela con la etiqueta base-juez.
+ * Lo que el visor debe ofrecer al juez. Se congela con la etiqueta del juez.
  * Ejes de la escena: +x hacia las 3, +y hacia las 12, +z hacia la esfera; milímetros. Alto en datos z = -z de escena.
  * Ángulos en radianes, positivos en sentido antihorario visto desde la esfera.
  */
@@ -32,8 +32,11 @@ export interface Simulacion {
   /** dentro = martillo bloqueado; fuera = armada; fondo = avanza la fecha. */
   boton?(posicion: 'dentro' | 'fuera' | 'fondo'): void;
   corona?(posicion: 1 | 2 | 3): void;
+  /** Positivo: en sentido horario mirando la corona de frente. */
   girarCorona?(vueltas: number): void;
   girarRotor?(vueltas: number): void;
+  /** Sobre la mesa nadie mueve el rotor. Al empezar, el muelle está lleno. */
+  modo?(m: 'muñeca' | 'mesa'): void;
 }
 
 export interface PiezaEscena { ref: string; ejemplar: number; objeto: Object3D }

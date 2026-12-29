@@ -44,4 +44,4 @@ MECANISMOS=dict(
  martillo=dict(amplitud=D(6.5,est,EST,1.5,'Grados a cada lado; los topes de jpm22 dan unos 13° en total'),fase=D(160,est,EST,None,'Grados de adelanto del martillo respecto a la estrella: con él, las paletas la rozan sin atravesarla'),centro=D(GM,ded,'calculo',1)),
  corona=dict(pasoLibre=D(3,est,EST,None,'Posiciones de la tija')),
  rotor=dict(amplitud=D(110,est,EST,None,'Grados a cada lado con el reloj puesto: dibujado, no medido'),periodo=D(2.6,est,EST,None,'Segundos por vaivén con el reloj puesto: dibujado')),
- cuerdaPorVuelta=D(.0033,est,EST,None,'Parte del muelle real que carga cada vuelta del rotor'))
+ cuerdaCompleta=D(8,doc,'guia',None,'Vueltas del rochete; la guía (pág. 13) dice «8 or more», con el muelle suelto del todo. Las 42 h de marcha gastan 6: el resto, por deducción, es lo que conserva un reloj ya parado'))

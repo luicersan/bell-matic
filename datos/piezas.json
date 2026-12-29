@@ -96,6 +96,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
   }
  },
  {
@@ -188,6 +194,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
   }
  },
  {
@@ -267,6 +279,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -346,6 +363,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -437,6 +459,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
   }
  },
  {
@@ -552,6 +580,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -632,6 +665,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -752,6 +790,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm16",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "engranaCon": [
    "224805"
   ]
@@ -837,6 +881,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -923,6 +972,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "muelle",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -1075,6 +1129,19 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "metalPartes": {
+   "rueda": {
+    "valor": "laton",
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "nota": "Supuesto, como la tercera y los segundos"
+   }
+  },
   "engranaCon": [
    "205805",
    "231660"
@@ -1183,6 +1250,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "261805"
@@ -1327,6 +1399,19 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "metalPartes": {
+   "rueda": {
+    "valor": "laton",
+    "certeza": "medido",
+    "fuente": "jpm16",
+    "nota": "Por su color en la foto; la aleación no consta"
+   }
   },
   "engranaCon": [
    "224805",
@@ -1476,6 +1561,19 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "metalPartes": {
+   "rueda": {
+    "valor": "laton",
+    "certeza": "medido",
+    "fuente": "jpm16",
+    "nota": "Por su color en la foto; la aleación no consta"
+   }
+  },
   "engranaCon": [
    "231660",
    "251805"
@@ -1621,6 +1719,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm16",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "engranaCon": [
    "241805",
    "301660"
@@ -1756,6 +1860,11 @@
    "certeza": "deducido",
    "fuente": "guia-p23"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "251805"
   ]
@@ -1866,6 +1975,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "laton",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta. La espiral es de acero de muelle"
   }
  },
  {
@@ -1964,6 +2079,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -2057,6 +2177,11 @@
    "valor": 1,
    "certeza": "deducido",
    "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -2139,6 +2264,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -2230,6 +2360,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -2342,6 +2477,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "225805",
@@ -2669,6 +2809,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "261805",
    "820805"
@@ -2764,6 +2909,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "261805",
    "INTERMEDIA-AJUSTE"
@@ -2857,6 +3007,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "271805",
@@ -2970,6 +3125,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "820805",
@@ -3118,6 +3278,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "817805"
   ]
@@ -3202,6 +3367,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -3282,6 +3452,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -3369,6 +3544,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "fase": {
    "valor": {
@@ -3469,6 +3649,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "RUEDA-DIA"
@@ -3611,6 +3796,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -3703,6 +3893,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "fase": {
    "valor": {
@@ -3806,6 +4001,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "posturas": {
    "valor": {
     "baja": 0,
@@ -3905,6 +4105,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "posturas": {
    "valor": {
     "baja": 0,
@@ -3991,6 +4196,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -4075,6 +4285,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "origen": {
    "valor": [
@@ -4182,6 +4397,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -4273,6 +4493,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "desliza": {
    "valor": [
@@ -4375,6 +4600,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "282805",
    "INTERMEDIA-AJUSTE"
@@ -4452,6 +4682,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -4571,6 +4806,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "desliza": {
    "valor": [
     0.0,
@@ -4666,6 +4906,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "CORONA-ALARMA"
@@ -4763,6 +5008,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
   },
   "origen": {
    "valor": [
@@ -4885,6 +5136,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "arrastre": {
    "valor": {
     "pivote": [
@@ -4976,6 +5232,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "origen": {
    "valor": [
@@ -5074,6 +5335,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -5145,6 +5411,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "origen": {
    "valor": [
@@ -5246,6 +5517,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -5317,6 +5593,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "origen": {
    "valor": [
@@ -5415,6 +5696,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -5505,6 +5791,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -5595,6 +5886,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
   },
   "engranaCon": [
    "INTERMEDIA-ALARMA",
@@ -5687,6 +5984,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "engranaCon": [
    "290805",
    "CORONA-ALARMA"
@@ -5776,6 +6079,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "engranaCon": [
    "283805",
    "INTERMEDIA-ALARMA"
@@ -5861,6 +6170,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -5937,6 +6251,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "muelle",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -6011,6 +6330,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -6104,6 +6428,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "origen": {
    "valor": [
@@ -6254,6 +6583,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "arrastre": {
    "valor": {
     "pivote": [
@@ -6391,6 +6725,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
   },
   "fase": {
    "valor": {
@@ -6560,6 +6900,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "origen": {
    "valor": [
     3.85,
@@ -6670,6 +7016,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -6774,6 +7125,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "origen": {
    "valor": [
     -0.761,
@@ -6874,6 +7230,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "origen": {
    "valor": [
     -1.154,
@@ -6972,6 +7334,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -7056,6 +7423,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
   },
   "origen": {
    "valor": [
@@ -7174,6 +7547,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -7253,6 +7631,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -7363,6 +7746,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "950805",
    "CONEXION-ALARMA"
@@ -7439,6 +7827,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -7529,6 +7922,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "948805",
    "INTERMEDIA-AJUSTE"
@@ -7617,6 +8015,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "948805",
@@ -7731,6 +8134,12 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "nota": "Por su color en la foto; la aleación no consta"
+  },
   "engranaCon": [
    "8608991",
    "CONEXION-ALARMA"
@@ -7824,6 +8233,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "laton",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "engranaCon": [
    "954805"
@@ -7937,6 +8351,11 @@
    "certeza": "documentado",
    "fuente": "guia",
    "nota": "Dos tornillos, uno por retén; los dos se ven en la foto jpm18"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -8015,6 +8434,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "desliza": {
    "valor": [
@@ -8103,6 +8527,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "desliza": {
    "valor": [
@@ -8211,6 +8640,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "medido",
+   "fuente": "jpm12+b7021-20",
+   "nota": "Por su color en la foto; la aleación no consta"
   },
   "engranaCon": [
    "505690"
@@ -8365,6 +8800,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "posturas": {
    "valor": {
     "baja": 0,
@@ -8513,6 +8953,11 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
   "engranaCon": [
    "285690"
   ]
@@ -8609,6 +9054,11 @@
    "valor": 1,
    "certeza": "deducido",
    "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   },
   "recorrido": {
    "valor": [
@@ -8725,6 +9175,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "niquel",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -8819,6 +9274,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -8910,6 +9370,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -8983,6 +9448,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9109,6 +9579,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9194,6 +9669,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9279,6 +9759,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9404,6 +9889,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9478,6 +9968,11 @@
    "valor": 1,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9552,6 +10047,11 @@
    "valor": 1,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9656,6 +10156,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9733,6 +10238,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9817,6 +10327,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -9927,6 +10442,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10082,6 +10602,11 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10192,6 +10717,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10302,6 +10832,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10456,6 +10991,11 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10845,6 +11385,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "2 del puente de centro + 1 + 1 + 1 + 3 de la platina de calendario"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -10995,6 +11540,11 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11183,6 +11733,11 @@
    "valor": 3,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11293,6 +11848,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11530,6 +12090,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "3 del puente de barrilete + 1 del puente del volante"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11683,6 +12248,11 @@
    "fuente": "jpm25",
    "margen": 0,
    "nota": "Uno por pata de la esfera"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11793,6 +12363,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -11903,6 +12478,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12013,6 +12593,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12123,6 +12708,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12311,6 +12901,11 @@
    "valor": 3,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12421,6 +13016,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12531,6 +13131,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12641,6 +13246,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12751,6 +13361,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -12939,6 +13554,11 @@
    "valor": 3,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13042,6 +13662,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "Uno por tornillo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13170,6 +13795,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "Uno por tornillo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13317,6 +13947,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "Uno por tornillo: 1 + 3"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13396,6 +14031,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13475,6 +14115,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13593,6 +14238,11 @@
    "certeza": "deducido",
    "fuente": "guia",
    "nota": "Uno por tornillo"
+  },
+  "metal": {
+   "valor": "acero",
+   "certeza": "estimado",
+   "fuente": "criterio"
   }
  },
  {
@@ -13690,6 +14340,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "rubi",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
   }
  },
  {
@@ -13763,6 +14418,11 @@
   },
   "rubies": {
    "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "rubi",
    "certeza": "documentado",
    "fuente": "guia-p23"
   }
@@ -13840,6 +14500,11 @@
    "valor": 1,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "rubi",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
   }
  },
  {
@@ -13913,6 +14578,11 @@
   },
   "rubies": {
    "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "metal": {
+   "valor": "rubi",
    "certeza": "documentado",
    "fuente": "guia-p23"
   }
@@ -14013,6 +14683,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "rubi",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
   }
  },
  {
@@ -14111,6 +14786,11 @@
    "certeza": "documentado",
    "fuente": "guia-p23",
    "nota": "Superior e inferior"
+  },
+  "metal": {
+   "valor": "rubi",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
   }
  }
 ]
