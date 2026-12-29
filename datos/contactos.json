@@ -1,0 +1,297 @@
+[
+ {
+  "a": "936805",
+  "b": "254805",
+  "motivo": "La estrella de alarma empuja las paletas del martillo"
+ },
+ {
+  "a": "936805",
+  "b": "941805",
+  "motivo": "El martillo golpea el muelle sonoro"
+ },
+ {
+  "a": "936805",
+  "b": "942805",
+  "motivo": "El cerrojo sujeta el martillo"
+ },
+ {
+  "a": "936805",
+  "b": "945805",
+  "motivo": "La palanca de desconexión retiene el martillo"
+ },
+ {
+  "a": "945805",
+  "b": "946805",
+  "motivo": "El muelle empuja la palanca"
+ },
+ {
+  "a": "251805",
+  "b": "301660",
+  "motivo": "Escape"
+ },
+ {
+  "a": "301660",
+  "b": "331610",
+  "motivo": "Impulso al volante"
+ },
+ {
+  "a": "331610",
+  "b": "315470",
+  "motivo": "El platillo va calado en el eje"
+ },
+ {
+  "a": "310470",
+  "b": "315470",
+  "motivo": "El volante va calado en el eje"
+ },
+ {
+  "a": "505690",
+  "b": "831610",
+  "motivo": "Los ganchos de la palanca empujan la rueda de sierra"
+ },
+ {
+  "a": "867805",
+  "b": "556805",
+  "motivo": "La rueda arrastra el dedo"
+ },
+ {
+  "a": "556805",
+  "b": "801805",
+  "motivo": "El dedo avanza el disco de fecha"
+ },
+ {
+  "a": "810720",
+  "b": "801805",
+  "motivo": "El trinquete fija el disco"
+ },
+ {
+  "a": "810720",
+  "b": "811720",
+  "motivo": "El muelle empuja el trinquete"
+ },
+ {
+  "a": "880805",
+  "b": "883805",
+  "motivo": "El muelle empuja el corrector"
+ },
+ {
+  "a": "880805",
+  "b": "801805",
+  "motivo": "El corrector avanza el disco de fecha"
+ },
+ {
+  "a": "384805",
+  "b": "282805",
+  "motivo": "La báscula mueve la rueda deslizante"
+ },
+ {
+  "a": "384805",
+  "b": "385610",
+  "motivo": "El muelle empuja la báscula"
+ },
+ {
+  "a": "383805",
+  "b": "354805",
+  "motivo": "El tirete entra en la garganta de la tija"
+ },
+ {
+  "a": "383805",
+  "b": "384805",
+  "motivo": "El tirete empuja la báscula"
+ },
+ {
+  "a": "383805",
+  "b": "388805",
+  "motivo": "El muelle marca las posiciones"
+ },
+ {
+  "a": "383805",
+  "b": "390805",
+  "motivo": "Pivote"
+ },
+ {
+  "a": "354805",
+  "b": "282805",
+  "motivo": "La rueda desliza sobre la tija"
+ },
+ {
+  "a": "354805",
+  "b": "283805",
+  "motivo": "El piñón gira sobre la tija"
+ },
+ {
+  "a": "282805",
+  "b": "283805",
+  "motivo": "Dientes de rueda contra piñón al dar cuerda"
+ },
+ {
+  "a": "942805",
+  "b": "944805",
+  "motivo": "El muelle empuja el cerrojo"
+ },
+ {
+  "a": "943805",
+  "b": "942805",
+  "motivo": "La palanca mueve el cerrojo"
+ },
+ {
+  "a": "943805",
+  "b": "947805",
+  "motivo": "El muelle marca las posiciones"
+ },
+ {
+  "a": "943805",
+  "b": "023968",
+  "motivo": "El empujador mueve la palanca"
+ },
+ {
+  "a": "8999984",
+  "b": "023968",
+  "motivo": "El botón empuja"
+ },
+ {
+  "a": "855805",
+  "b": "803805",
+  "motivo": "La báscula de cambio orienta la de puesta en hora"
+ },
+ {
+  "a": "875400",
+  "b": "803805",
+  "motivo": "El muelle empuja la báscula"
+ },
+ {
+  "a": "205805",
+  "b": "213805",
+  "motivo": "El árbol gira dentro del barrilete"
+ },
+ {
+  "a": "205805",
+  "b": "401805",
+  "motivo": "El muelle va dentro"
+ },
+ {
+  "a": "213805",
+  "b": "401805",
+  "motivo": "El muelle engancha en el árbol"
+ },
+ {
+  "a": "213805",
+  "b": "285690",
+  "motivo": "Cuadrado del árbol"
+ },
+ {
+  "a": "218805",
+  "b": "416805",
+  "motivo": "El muelle engancha en el árbol"
+ },
+ {
+  "a": "218805",
+  "b": "290805",
+  "motivo": "Cuadrado del árbol"
+ },
+ {
+  "a": "381610",
+  "b": "285690",
+  "motivo": "El trinquete frena el rochete"
+ },
+ {
+  "a": "281805",
+  "b": "480805",
+  "motivo": "Gira sobre su casquillo"
+ },
+ {
+  "a": "803805",
+  "b": "480805",
+  "motivo": "La báscula pivota en el casquillo"
+ },
+ {
+  "a": "803805",
+  "b": "281805",
+  "motivo": "Comparten eje"
+ },
+ {
+  "a": "224805",
+  "b": "225805",
+  "motivo": "Roce del piñón de cañón"
+ },
+ {
+  "a": "271805",
+  "b": "948805",
+  "motivo": "Los salientes caen en los huecos"
+ },
+ {
+  "a": "948805",
+  "b": "949805",
+  "motivo": "El muelle la frena"
+ },
+ {
+  "a": "821690",
+  "b": "500808",
+  "motivo": "El rotor va fijo al rodamiento"
+ },
+ {
+  "a": "821690",
+  "b": "835610",
+  "motivo": "El soporte sujeta el rodamiento"
+ },
+ {
+  "a": "838690",
+  "b": "831610",
+  "motivo": "Apoyo de la palanca"
+ },
+ {
+  "a": "821690",
+  "b": "831610",
+  "motivo": "La excéntrica del rodamiento mueve la palanca"
+ },
+ {
+  "a": "831610",
+  "b": "839805",
+  "motivo": "Apoyo"
+ },
+ {
+  "a": "341805",
+  "b": "310470",
+  "motivo": "Los pasadores guían la espiral"
+ },
+ {
+  "a": "345470",
+  "b": "310470",
+  "motivo": "Sujeta el pitón"
+ },
+ {
+  "a": "014223",
+  "b": "315470",
+  "motivo": "Pivote"
+ },
+ {
+  "a": "014244",
+  "b": "315470",
+  "motivo": "Pivote"
+ },
+ {
+  "a": "808805",
+  "b": "870805",
+  "motivo": "La estrella mueve el disco del día"
+ },
+ {
+  "a": "867805",
+  "b": "808805",
+  "motivo": "El pasador del dedo mueve la estrella del día"
+ },
+ {
+  "a": "867805",
+  "b": "550805",
+  "motivo": "Arandela"
+ },
+ {
+  "a": "556805",
+  "b": "550805",
+  "motivo": "Arandela"
+ },
+ {
+  "a": "254805",
+  "b": "934805",
+  "motivo": "Engrane"
+ }
+]

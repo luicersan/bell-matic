@@ -1,0 +1,299 @@
+[
+ {
+  "a": {
+   "ref": "205805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "224805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "224805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "231660",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "231660",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "241805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "241805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "251805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "225805",
+   "parte": "pinon"
+  },
+  "b": {
+   "ref": "261805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "261805",
+   "parte": "pinon"
+  },
+  "b": {
+   "ref": "271805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "271805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "820805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "820805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "817805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "817805",
+   "parte": "pinon"
+  },
+  "b": {
+   "ref": "867805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "261805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "957805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "281805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "803805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "803805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "950805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "950805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "948805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "948805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "CONEXION-ALARMA",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "CONEXION-ALARMA",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "954805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "954805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "8608991",
+   "parte": "rueda"
+  },
+  "tipo": "interior"
+ },
+ {
+  "a": {
+   "ref": "CORONA-ALARMA",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "INTERMEDIA-ALARMA",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "INTERMEDIA-ALARMA",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "290805",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "290805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "934805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "934805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "254805",
+   "parte": "pinon"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "505690",
+   "parte": "pinon"
+  },
+  "b": {
+   "ref": "285690",
+   "parte": "rueda"
+  },
+  "tipo": "exterior"
+ },
+ {
+  "a": {
+   "ref": "282805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "281805",
+   "parte": "rueda"
+  },
+  "tipo": "angulo"
+ },
+ {
+  "a": {
+   "ref": "283805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "CORONA-ALARMA",
+   "parte": "rueda"
+  },
+  "tipo": "angulo"
+ },
+ {
+  "a": {
+   "ref": "803805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "957805",
+   "parte": "rueda"
+  },
+  "tipo": "basculante"
+ },
+ {
+  "a": {
+   "ref": "808805",
+   "parte": "estrellaDia"
+  },
+  "b": {
+   "ref": "870805",
+   "parte": "rueda"
+  },
+  "tipo": "estrella"
+ },
+ {
+  "a": {
+   "ref": "251805",
+   "parte": "rueda"
+  },
+  "b": {
+   "ref": "301660",
+   "parte": "paletas"
+  },
+  "tipo": "escape"
+ },
+ {
+  "a": {
+   "ref": "254805",
+   "parte": "estrella"
+  },
+  "b": {
+   "ref": "936805",
+   "parte": "paletas"
+  },
+  "tipo": "escape"
+ }
+]

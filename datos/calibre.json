@@ -1,0 +1,94 @@
+{
+ "nombre": "Seiko 4006A, 17 rubíes",
+ "diametro": {
+  "valor": 31.2,
+  "certeza": "documentado",
+  "fuente": "guia-p22"
+ },
+ "altura": {
+  "valor": 7.15,
+  "certeza": "documentado",
+  "fuente": "guia-p22"
+ },
+ "alternanciasPorHora": {
+  "valor": 19800,
+  "certeza": "documentado",
+  "fuente": "guia-p22"
+ },
+ "anguloElevacion": {
+  "valor": 58.4,
+  "certeza": "documentado",
+  "fuente": "ranfft+watchguy",
+  "nota": "Sin fuente de Seiko"
+ },
+ "reservaHoras": {
+  "valor": 42,
+  "certeza": "documentado",
+  "fuente": "ranfft"
+ },
+ "rubies": {
+  "valor": 17,
+  "certeza": "documentado",
+  "fuente": "guia-p22"
+ },
+ "amplitudMinima": {
+  "valor": 180,
+  "certeza": "documentado",
+  "fuente": "guia"
+ },
+ "fecha": {
+  "salto": {
+   "valor": 24.0,
+   "certeza": "documentado",
+   "fuente": "guia",
+   "margen": 0.5,
+   "nota": "Hora del reloj; la guía dice «hacia medianoche»"
+  }
+ },
+ "dia": {
+  "salto": {
+   "valor": 25.0,
+   "certeza": "documentado",
+   "fuente": "guia",
+   "margen": 0.75,
+   "nota": "Hacia la 1:00"
+  }
+ },
+ "alarma": {
+  "duracion": {
+   "valor": 9.0,
+   "certeza": "medido",
+   "fuente": "video3",
+   "margen": 0.3
+  },
+  "golpesInicio": {
+   "valor": 59,
+   "certeza": "medido",
+   "fuente": "video3",
+   "margen": 2
+  },
+  "golpesFin": {
+   "valor": 32,
+   "certeza": "medido",
+   "fuente": "video3",
+   "margen": 2
+  },
+  "tonos": {
+   "valor": [
+    2000.0,
+    4750.0,
+    5500.0,
+    10700.0
+   ],
+   "certeza": "medido",
+   "fuente": "video3",
+   "margen": 350
+  },
+  "precisionMinutos": {
+   "valor": 5,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Requisito de SPEC.md"
+  }
+ }
+}

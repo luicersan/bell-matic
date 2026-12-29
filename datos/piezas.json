@@ -1,0 +1,9149 @@
+[
+ {
+  "ref": "PLATINA",
+  "nombre": "Platina principal",
+  "nombreOriginal": {
+   "valor": "Main plate",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "No figura en la lista: no se vendía suelta"
+  },
+  "funcion": {
+   "valor": "Soporta todo el mecanismo",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "platina",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 31.2,
+    "certeza": "documentado",
+    "fuente": "guia-p22"
+   }
+  },
+  "altura": {
+   "valor": [
+    1.5,
+    3.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 15.6,
+    "z": [
+     1.5,
+     3.6
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "sinReferencia": true
+ },
+ {
+  "ref": "112806",
+  "nombre": "Puente de barrilete y rodaje",
+  "nombreOriginal": {
+   "valor": "Barrel & train-wheel bridge",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta por arriba el barrilete, la tercera, la segundera, el escape y la cuerda de alarma. Propio del 17 rubíes",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "puentes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    3.874,
+    -0.251
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.4,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.042"
+  },
+  "giro": {
+   "valor": 260.9,
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 25.19,
+    "certeza": "medido",
+    "fuente": "guia-p22",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 18.39,
+    "certeza": "medido",
+    "fuente": "guia-p22",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    4.92,
+    5.34
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     4.92,
+     5.34
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "propiaDel17": true
+ },
+ {
+  "ref": "122805",
+  "nombre": "Puente de la rueda de centro",
+  "nombreOriginal": {
+   "valor": "Center wheel bridge",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta por arriba la rueda de centro; el muelle de alarma apoya en su costado",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "puentes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    1.347,
+    -2.819
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.03"
+  },
+  "giro": {
+   "valor": 262.0,
+   "certeza": "medido",
+   "fuente": "jpm16",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.13,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 9.96,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.62,
+    3.97
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     3.62,
+     3.97
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  }
+ },
+ {
+  "ref": "161805",
+  "nombre": "Puente del áncora",
+  "nombreOriginal": {
+   "valor": "Pallet cock",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta por arriba el áncora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "puentes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.088,
+    3.235
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.997"
+  },
+  "giro": {
+   "valor": 260.1,
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 10.87,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.21,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.75,
+    4.1
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     3.75,
+     4.1
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  }
+ },
+ {
+  "ref": "171805",
+  "nombre": "Puente del volante",
+  "nombreOriginal": {
+   "valor": "Balance cock",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta por arriba el volante; lleva la escala F-S",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "puentes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.465,
+    8.004
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.011"
+  },
+  "giro": {
+   "valor": 263.7,
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.41,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 6.5,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.75,
+    6.08
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     5.75,
+     6.08
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  }
+ },
+ {
+  "ref": "191805",
+  "nombre": "Armazón del automático",
+  "nombreOriginal": {
+   "valor": "Framework for automatic device",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva el rodamiento del rotor y el rubí superior de la rueda de transmisión",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.182,
+    -0.205
+   ],
+   "certeza": "medido",
+   "fuente": "jpm11",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.004"
+  },
+  "giro": {
+   "valor": 266.7,
+   "certeza": "medido",
+   "fuente": "jpm11",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 21.43,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 15.95,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    6.0,
+    6.24
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     6.0,
+     6.24
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  }
+ },
+ {
+  "ref": "195806",
+  "nombre": "Platina de calendario",
+  "nombreOriginal": {
+   "valor": "Calendar plate",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Cubre la minutería y sirve de base al calendario. Propia del 17 rubíes: sin 6 rubíes de apoyo del disco",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "deducido",
+   "fuente": "guia-p22",
+   "margen": 0.3,
+   "nota": "Concéntrica"
+  },
+  "giro": {
+   "valor": 270,
+   "certeza": "deducido",
+   "fuente": "guia-p22+jpm24",
+   "margen": 3.0,
+   "nota": "El alojamiento de la 867 coincide con su eje"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 28.24,
+    "certeza": "medido",
+    "fuente": "guia-p22",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 27.83,
+    "certeza": "medido",
+    "fuente": "guia-p22",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.7,
+    1.45
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     0.7,
+     1.45
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "propiaDel17": true
+ },
+ {
+  "ref": "205805",
+  "nombre": "Barrilete completo",
+  "nombreOriginal": {
+   "valor": "Complete barrel with arbor",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Contiene el muelle real y mueve la rueda de centro",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.986,
+    6.486
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 12.9,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 13.0,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.0,
+    4.35
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     3.02,
+     3.36
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 6.1,
+    "z": [
+     3.36,
+     4.35
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 71,
+    "certeza": "medido",
+    "fuente": "blue18+guia-p18",
+    "margen": 1,
+    "nota": "Macro oblicua con hueco; el catálogo da 71"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1763,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "224805"
+  ]
+ },
+ {
+  "ref": "213805",
+  "nombre": "Árbol del barrilete",
+  "nombreOriginal": {
+   "valor": "Barrel arbor",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Enrolla el muelle por dentro; lo gira el rochete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.986,
+    6.486
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.15,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.76,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.6,
+    5.62
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.75,
+    "z": [
+     2.6,
+     3.0
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.75,
+    "z": [
+     4.35,
+     5.62
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "401805",
+  "nombre": "Muelle real",
+  "nombreOriginal": {
+   "valor": "Mainspring with slipping attachment",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Almacena la energía de la marcha; patina al llenarse",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.986,
+    6.486
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 0.95,
+    "certeza": "documentado",
+    "fuente": "ranfft",
+    "nota": "Una sola fuente"
+   },
+   "grosor": {
+    "valor": 0.12,
+    "certeza": "documentado",
+    "fuente": "ranfft"
+   },
+   "largo": {
+    "valor": 400,
+    "certeza": "documentado",
+    "fuente": "ranfft"
+   },
+   "diametroBarrilete": {
+    "valor": 10.5,
+    "certeza": "documentado",
+    "fuente": "ranfft"
+   }
+  },
+  "altura": {
+   "valor": [
+    3.2,
+    4.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "espiral",
+    "z": [
+     3.2,
+     4.15
+    ],
+    "dentroDe": "205805"
+   }
+  ]
+ },
+ {
+  "ref": "224805",
+  "nombre": "Rueda y piñón de centro",
+  "nombreOriginal": {
+   "valor": "Center wheel & pinion with cannon pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da una vuelta por hora y lleva el minutero",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.42,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.42,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.75,
+    3.62
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "interior": 0.32,
+    "z": [
+     2.75,
+     2.87
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "interior": 0.32,
+    "z": [
+     2.92,
+     3.55
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.55,
+    "interior": 0.32,
+    "z": [
+     -1.0,
+     2.75
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 75,
+    "certeza": "deducido",
+    "fuente": "relacion-60+b7021-20+blue19",
+    "nota": "Relación 60:1 con las demás ruedas ya contadas: solución única. Medido por fase en dos arcos: 75 ± 4"
+   },
+   "pinon": {
+    "valor": 10,
+    "certeza": "deducido",
+    "fuente": "guia-p18+jpm16",
+    "margen": 1,
+    "nota": "Contado en el catálogo; lo confirma la distancia barrilete-centro"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.0976,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.1763,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sobresale": {
+   "valor": 1.0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "El tubo asoma por la esfera para llevar la aguja"
+  },
+  "engranaCon": [
+   "205805",
+   "231660"
+  ]
+ },
+ {
+  "ref": "225805",
+  "nombre": "Piñón de cañón",
+  "nombreOriginal": {
+   "valor": "Cannon pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva el minutero y mueve la minutería; roza sobre el centro para poner la hora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "minutería",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.03,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.67,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    -1.3,
+    1.82
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "interior": 0.57,
+    "z": [
+     1.5,
+     1.8
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.85,
+    "interior": 0.57,
+    "z": [
+     -1.3,
+     1.5
+    ]
+   }
+  ],
+  "dientes": {
+   "pinon": {
+    "valor": 15,
+    "certeza": "medido",
+    "fuente": "jpm08",
+    "margen": 0,
+    "nota": "Una foto y la relación 12:1"
+   }
+  },
+  "modulos": {
+   "pinon": {
+    "valor": 0.1298,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sobresale": {
+   "valor": 1.3,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "engranaCon": [
+   "261805"
+  ]
+ },
+ {
+  "ref": "231660",
+  "nombre": "Rueda y piñón de tercera",
+  "nombreOriginal": {
+   "valor": "Third wheel & pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Transmite del centro a la segundera",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    3.209,
+    -2.474
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm20",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.21,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.31,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.4,
+    5.1
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     2.7,
+     2.95
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.28,
+    "z": [
+     2.95,
+     4.4
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     4.42,
+     4.54
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.12,
+    "z": [
+     4.54,
+     5.1
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.12,
+    "z": [
+     2.4,
+     2.7
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 64,
+    "certeza": "medido",
+    "fuente": "jpm16+jpm20",
+    "margen": 0,
+    "nota": "Un tramo tapado en cada foto"
+   },
+   "pinon": {
+    "valor": 8,
+    "certeza": "medido",
+    "fuente": "jpm16+jpm20",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1095,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.0976,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "224805",
+   "241805"
+  ]
+ },
+ {
+  "ref": "241805",
+  "nombre": "Rueda y piñón de segundos",
+  "nombreOriginal": {
+   "valor": "Sweep second wheel & pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da una vuelta por minuto y lleva el segundero central",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rodaje",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.62,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.72,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    -1.8,
+    5.1
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.13,
+    "z": [
+     -1.8,
+     4.36
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     4.36,
+     4.62
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     4.68,
+     4.8
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.12,
+    "z": [
+     4.8,
+     5.1
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 88,
+    "certeza": "deducido",
+    "fuente": "jpm16+jpm20+alternancias",
+    "nota": "Medido 88 ± 1; 88 es el único valor que da 19.800 con escape de 15"
+   },
+   "pinon": {
+    "valor": 10,
+    "certeza": "deducido",
+    "fuente": "relacion-60",
+    "nota": "Relación 60:1 con las demás ruedas ya contadas: solución única"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.0838,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.1095,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sobresale": {
+   "valor": 1.8,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "engranaCon": [
+   "231660",
+   "251805"
+  ]
+ },
+ {
+  "ref": "251805",
+  "nombre": "Rueda y piñón de escape",
+  "nombreOriginal": {
+   "valor": "Escape wheel & pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Entrega la energía al áncora diente a diente",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -3.869,
+    -1.102
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm20",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.79,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.69,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.6,
+    5.1
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     3.25,
+     3.37
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     3.42,
+     4.9
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.1,
+    "z": [
+     4.9,
+     5.1
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.1,
+    "z": [
+     2.6,
+     3.25
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 15,
+    "certeza": "medido",
+    "fuente": "jpm16+guia-p18",
+    "margen": 0
+   },
+   "pinon": {
+    "valor": 8,
+    "certeza": "deducido",
+    "fuente": "alternancias",
+    "nota": "Con 88 ± 1 y escape de 15, solo vale 8"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.38,
+    "certeza": "deducido",
+    "fuente": "guia-p18",
+    "margen": 0.02,
+    "nota": "Diámetro exterior / dientes"
+   },
+   "pinon": {
+    "valor": 0.0838,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "241805",
+   "301660"
+  ]
+ },
+ {
+  "ref": "301660",
+  "nombre": "Áncora con paletas",
+  "nombreOriginal": {
+   "valor": "Jewelled pallet fork & staff",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Frena y suelta la rueda de escape, e impulsa el volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -6.038,
+    1.126
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 150,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.96,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.57,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.2,
+    3.7
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     3.22,
+     3.4
+    ]
+   }
+  ],
+  "rubies": {
+   "valor": 2,
+   "certeza": "deducido",
+   "fuente": "guia-p23"
+  },
+  "engranaCon": [
+   "251805"
+  ]
+ },
+ {
+  "ref": "310470",
+  "nombre": "Volante completo con pitón",
+  "nombreOriginal": {
+   "valor": "Balance complete with stud",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Oscila a 19.800 alternancias por hora: es el que mide el tiempo",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 11.17,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    4.95,
+    5.72
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 5.59,
+    "interior": 5.2,
+    "z": [
+     4.95,
+     5.4
+    ]
+   },
+   {
+    "tipo": "brazo",
+    "ancho": 0.7,
+    "largo": 10.4,
+    "z": [
+     5.1,
+     5.3
+    ]
+   },
+   {
+    "tipo": "espiral",
+    "radio": 2.6,
+    "z": [
+     5.5,
+     5.65
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "315470",
+  "nombre": "Eje del volante",
+  "nombreOriginal": {
+   "valor": "Balance staff",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Eje sobre el que oscila el volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.52,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.74,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.0,
+    5.74
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.2,
+    "z": [
+     3.0,
+     3.45
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     3.75,
+     5.74
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "331610",
+  "nombre": "Platillo con elipse",
+  "nombreOriginal": {
+   "valor": "Roller with jewel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Recibe el impulso del áncora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.83,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.12,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.2,
+    3.72
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.9,
+    "z": [
+     3.48,
+     3.72
+    ]
+   }
+  ],
+  "rubies": {
+   "valor": 1,
+   "certeza": "deducido",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "341805",
+  "nombre": "Raqueta",
+  "nombreOriginal": {
+   "valor": "Regulator",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Adelanta o atrasa variando el largo útil de la espiral",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -7.396,
+    3.817
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Origen del contorno; su anillo queda centrado en el volante"
+  },
+  "giro": {
+   "valor": 200,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.6,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.37,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    6.1,
+    6.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     6.1,
+     6.2
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "345470",
+  "nombre": "Portapitón",
+  "nombreOriginal": {
+   "valor": "Stud holder",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta el extremo exterior de la espiral",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -7.481,
+    2.849
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Origen del contorno; su anillo queda centrado en el volante"
+  },
+  "giro": {
+   "valor": 150,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.91,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.67,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    6.22,
+    6.32
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     6.22,
+     6.32
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "261805",
+  "nombre": "Rueda minutera",
+  "nombreOriginal": {
+   "valor": "Minute wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce del minutero a la hora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "minutería",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    1.403,
+    -3.282
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.38,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.38,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.0,
+    1.76
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.56,
+     1.76
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     1.05,
+     1.54
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 40,
+    "certeza": "medido",
+    "fuente": "jpm08",
+    "margen": 0,
+    "nota": "Una foto y la relación 12:1"
+   },
+   "pinon": {
+    "valor": 8,
+    "certeza": "medido",
+    "fuente": "jpm08",
+    "margen": 0,
+    "nota": "Una foto y la relación 12:1"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1298,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "225805",
+   "271805",
+   "957805"
+  ]
+ },
+ {
+  "ref": "271805",
+  "nombre": "Rueda de horas",
+  "nombreOriginal": {
+   "valor": "Hour wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva la aguja horaria; sus tres salientes caen en los huecos de la rueda de desbloqueo a la hora de la alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "minutería",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.89,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.89,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    -0.9,
+    1.38
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "interior": 0.9,
+    "z": [
+     1.18,
+     1.38
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.15,
+    "interior": 0.9,
+    "z": [
+     -0.9,
+     1.18
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 36,
+    "certeza": "medido",
+    "fuente": "jpm09+guia-p18",
+    "margen": 0,
+    "nota": "Y la relación 12:1"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sobresale": {
+   "valor": 0.9,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "recorridoAlarma": {
+   "valor": 0.12,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se desplaza hacia la esfera al caer los salientes"
+  },
+  "engranaCon": [
+   "261805",
+   "820805"
+  ]
+ },
+ {
+  "ref": "957805",
+  "nombre": "Rueda intermedia de minutería",
+  "nombreOriginal": {
+   "valor": "Intermediate minute wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Une la puesta en hora con la minutera",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "minutería",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    5.006,
+    -2.804
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.56,
+    1.76
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.56,
+     1.76
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 16,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 1,
+    "nota": "Solo catálogo; rueda loca: no altera ninguna relación"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1298,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "261805",
+   "803805"
+  ]
+ },
+ {
+  "ref": "820805",
+  "nombre": "Intermedia conductora de fecha",
+  "nombreOriginal": {
+   "valor": "Intermediate date driving wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Toma el giro de la rueda de horas",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -2.243,
+    2.982
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22+jpm09",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.03,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.93,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.18,
+    1.38
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.18,
+     1.38
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 10,
+    "certeza": "medido",
+    "fuente": "jpm09+jpm08",
+    "margen": 0,
+    "nota": "Rueda loca"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "271805",
+   "817805"
+  ]
+ },
+ {
+  "ref": "817805",
+  "nombre": "Intermedia de fecha",
+  "nombreOriginal": {
+   "valor": "Intermediate date wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce a la mitad de la rueda de horas",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -2.989,
+    5.127
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22+jpm09",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.15,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.15,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.96,
+    1.38
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.18,
+     1.38
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     0.96,
+     1.16
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 18,
+    "certeza": "medido",
+    "fuente": "jpm09+jpm08",
+    "margen": 0
+   },
+   "pinon": {
+    "valor": 8,
+    "certeza": "medido",
+    "fuente": "jpm09+jpm24",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "820805",
+   "867805"
+  ]
+ },
+ {
+  "ref": "867805",
+  "nombre": "Rueda conductora de día y fecha",
+  "nombreOriginal": {
+   "valor": "Day & date driving wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da una vuelta en 24 horas y empuja el dedo de fecha y el día",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.121,
+    6.051
+   ],
+   "certeza": "medido",
+   "fuente": "jpm24",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.79,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.79,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.7,
+    1.14
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.0,
+     1.14
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.0,
+    "z": [
+     0.7,
+     1.0
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 32,
+    "certeza": "medido",
+    "fuente": "jpm24",
+    "margen": 0,
+    "nota": "Tres dientes tapados; lo confirma la vuelta en 24 h"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1622,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "817805"
+  ]
+ },
+ {
+  "ref": "556805",
+  "nombre": "Dedo de fecha",
+  "nombreOriginal": {
+   "valor": "Date finger",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Salta y avanza el disco de fecha hacia medianoche",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.121,
+    6.051
+   ],
+   "certeza": "medido",
+   "fuente": "jpm24",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.66,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.05,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.46,
+    0.62
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     0.46,
+     0.62
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "550805",
+  "nombre": "Arandela",
+  "nombreOriginal": {
+   "valor": "Date finger washer / Setting wheel rocker washer",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Separa el dedo de fecha y el báscula de puesta en hora",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    0.121,
+    6.051
+   ],
+   "certeza": "medido",
+   "fuente": "jpm24",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.34,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.64,
+    0.7
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.1,
+    "interior": 0.6,
+    "z": [
+     0.64,
+     0.7
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "801805",
+  "nombre": "Disco de fecha",
+  "nombreOriginal": {
+   "valor": "Date dial",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Muestra el día del mes",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 23.8,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.44,
+    0.62
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 11.9,
+    "interior": 8.95,
+    "z": [
+     0.44,
+     0.62
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 31,
+    "certeza": "documentado",
+    "fuente": "guia-p19",
+    "nota": "31 posiciones"
+   }
+  },
+  "modulos": {}
+ },
+ {
+  "ref": "870805",
+  "nombre": "Disco del día con estrella",
+  "nombreOriginal": {
+   "valor": "Day star with dial disk",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Muestra el día de la semana; la semana va dos veces",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 17.4,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    0.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 8.7,
+    "interior": 1.7,
+    "z": [
+     0,
+     0.1
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 2.1,
+    "interior": 1.7,
+    "z": [
+     0.1,
+     0.2
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 14,
+    "certeza": "deducido",
+    "fuente": "guia-p19",
+    "nota": "14 posiciones: la semana dos veces"
+   }
+  },
+  "modulos": {},
+  "engranaCon": [
+   "808805"
+  ]
+ },
+ {
+  "ref": "808805",
+  "nombre": "Guarda del disco de fecha",
+  "nombreOriginal": {
+   "valor": "Date dial guard",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Retiene el disco de fecha; lleva la rueda conductora del día y su trinquete",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -0.174,
+    -0.098
+   ],
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 0.4,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.992"
+  },
+  "giro": {
+   "valor": 294.2,
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 17.78,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 17.88,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.24,
+    0.4
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     0.24,
+     0.4
+    ]
+   },
+   {
+    "tipo": "estrella",
+    "parte": "estrellaDia",
+    "radio": 2.0,
+    "centro": [
+     -2.1,
+     3.95
+    ],
+    "z": [
+     0.11,
+     0.2
+    ]
+   }
+  ],
+  "dientes": {
+   "estrellaDia": {
+    "valor": 9,
+    "certeza": "medido",
+    "fuente": "blue27+jpm25",
+    "margen": 0
+   }
+  },
+  "modulos": {},
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "engranaCon": [
+   "870805"
+  ]
+ },
+ {
+  "ref": "810720",
+  "nombre": "Trinquete de fecha",
+  "nombreOriginal": {
+   "valor": "Date jumper",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Fija el disco de fecha en su sitio",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    6.6,
+    -5.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "giro": {
+   "valor": 140,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.3,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.73,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.44,
+    0.69
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     0.44,
+     0.69
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "811720",
+  "nombre": "Muelle del trinquete de fecha",
+  "nombreOriginal": {
+   "valor": "Date jumper spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Empuja el trinquete de fecha",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    3.2,
+    -6.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.2,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.16,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.64,
+    0.69
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     0.64,
+     0.69
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "880805",
+  "nombre": "Corrector de fecha",
+  "nombreOriginal": {
+   "valor": "Date corrector",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Avanza la fecha al apretar el botón a fondo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    7.702,
+    6.602
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.924"
+  },
+  "giro": {
+   "valor": 218.3,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.62,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.28,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.47,
+    1.64
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.47,
+     1.64
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "883805",
+  "nombre": "Muelle del corrector de fecha",
+  "nombreOriginal": {
+   "valor": "Date corrector spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Devuelve el corrector a su sitio",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -1.964,
+    7.791
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.023"
+  },
+  "giro": {
+   "valor": 354.5,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 19.2,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.28,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.66,
+    1.8
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.66,
+     1.8
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "354805",
+  "nombre": "Tija",
+  "nombreOriginal": {
+   "valor": "Winding stem",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Eje de la corona",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    14.2,
+    0.0
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Centro de la pieza; eje según x"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 16.46,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.42,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.85,
+    3.95
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 0.55,
+    "largo": 16.4,
+    "alturaEje": 3.4
+   }
+  ],
+  "sobresaleRadial": {
+   "valor": 6.8,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  }
+ },
+ {
+  "ref": "281805",
+  "nombre": "Rueda de transmisión de puesta en hora",
+  "nombreOriginal": {
+   "valor": "Setting wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "La mueve la rueda deslizante con la corona sacada",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    6.384,
+    0.112
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.74,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.74,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.56,
+    2.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.56,
+     2.5
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 20,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 1,
+    "nota": "Solo catálogo; no altera ninguna relación"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "282805",
+   "803805"
+  ]
+ },
+ {
+  "ref": "480805",
+  "nombre": "Casquillo de la rueda de puesta en hora",
+  "nombreOriginal": {
+   "valor": "Setting wheel ring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Eje de la rueda de puesta en hora",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    6.384,
+    0.112
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.93,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.63,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.54,
+    2.52
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "z": [
+     1.54,
+     2.52
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "282805",
+  "nombre": "Rueda deslizante",
+  "nombreOriginal": {
+   "valor": "Clutch wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Se desliza por la tija: da cuerda o pone en hora",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    9.35,
+    0.0
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.93,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.45,
+    4.35
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 0.95,
+    "largo": 2.2,
+    "alturaEje": 3.4
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 14,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 3,
+    "nota": "No se cuenta en ninguna imagen"
+   }
+  },
+  "modulos": {},
+  "engranaCon": [
+   "281805"
+  ]
+ },
+ {
+  "ref": "283805",
+  "nombre": "Piñón de remontuar",
+  "nombreOriginal": {
+   "valor": "Winding pinion",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da cuerda a la alarma a través de la rueda de corona",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    11.0,
+    0.0
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22+jpm16",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.15,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.25,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.8,
+    5.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 1.6,
+    "largo": 0.55,
+    "alturaEje": 3.4
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 22,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 1,
+    "nota": "Solo catálogo"
+   }
+  },
+  "modulos": {},
+  "engranaCon": [
+   "CORONA-ALARMA"
+  ]
+ },
+ {
+  "ref": "803805",
+  "nombre": "Báscula de puesta en hora completa",
+  "nombreOriginal": {
+   "valor": "Setting wheel lever complete",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva la rueda que engrana con la minutería o con el ajuste de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    5.886,
+    0.332
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.036"
+  },
+  "giro": {
+   "valor": 92.4,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.89,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.28,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.34,
+    1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.34,
+     1.5
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.56,
+     1.76
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 15,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 1,
+    "nota": "Solo catálogo; rueda loca"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "centros": {
+   "rueda": {
+    "valor": [
+     4.102,
+     -0.109
+    ],
+    "certeza": "medido",
+    "fuente": "jpm22",
+    "margen": 0.15
+   }
+  },
+  "engranaCon": [
+   "281805",
+   "950805",
+   "957805"
+  ]
+ },
+ {
+  "ref": "855805",
+  "nombre": "Báscula de cambio",
+  "nombreOriginal": {
+   "valor": "Setting wheel rocker",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Elige entre poner en hora y ajustar la alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    11.234,
+    2.944
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.978"
+  },
+  "giro": {
+   "valor": 292.2,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.33,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.98,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.54,
+    1.7
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.54,
+     1.7
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "875400",
+  "nombre": "Muelle de la báscula de puesta en hora",
+  "nombreOriginal": {
+   "valor": "Setting wheel lever spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Empuja la báscula",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    10.1,
+    -5.3
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "giro": {
+   "valor": 240,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.91,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.15,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.72,
+    2.8
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.72,
+     2.8
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "383805",
+  "nombre": "Tirete",
+  "nombreOriginal": {
+   "valor": "Setting lever",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Fija la tija en cada posición",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    12.534,
+    2.931
+   ],
+   "certeza": "estimado",
+   "fuente": "jpm22",
+   "margen": 0.5,
+   "nota": "Casi tapado: solo asoman sus pasadores"
+  },
+  "giro": {
+   "valor": 146.5,
+   "certeza": "estimado",
+   "fuente": "jpm22"
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.38,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.06,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.34,
+    2.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.34,
+     2.5
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "390805",
+  "nombre": "Eje del tirete",
+  "nombreOriginal": {
+   "valor": "Setting lever axle",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Pivote del tirete",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    12.03,
+    1.786
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.07,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 2.64,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    1.7,
+    3.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.45,
+    "z": [
+     2.52,
+     3.2
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "384805",
+  "nombre": "Báscula de la rueda deslizante",
+  "nombreOriginal": {
+   "valor": "Yoke (Clutch lever)",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Mueve la rueda deslizante",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    9.614,
+    -1.413
+   ],
+   "certeza": "estimado",
+   "fuente": "jpm22",
+   "margen": 0.6
+  },
+  "giro": {
+   "valor": 277.5,
+   "certeza": "estimado",
+   "fuente": "jpm22"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 9.45,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.73,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.54,
+    2.7
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.54,
+     2.7
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "385610",
+  "nombre": "Muelle de la báscula deslizante",
+  "nombreOriginal": {
+   "valor": "Yoke spring (Clutch lever spring)",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Empuja la báscula",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    7.2,
+    2.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "giro": {
+   "valor": 90,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.89,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.56,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.54,
+    2.68
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.54,
+     2.68
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "388805",
+  "nombre": "Muelle del tirete",
+  "nombreOriginal": {
+   "valor": "Setting lever spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Marca las tres posiciones de la corona",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    10.903,
+    -1.916
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.012"
+  },
+  "giro": {
+   "valor": 247.3,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.21,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 8.03,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "grosor": {
+    "valor": 0.25,
+    "certeza": "documentado",
+    "fuente": "guia",
+    "nota": "La guía lo iguala a la arandela de esfera"
+   }
+  },
+  "altura": {
+   "valor": [
+    2.02,
+    2.27
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.02,
+     2.27
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "290805",
+  "nombre": "Rochete de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm ratchet wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tensa el muelle de alarma y mueve el tren de alarma al soltarse",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.865,
+    -7.959
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.1,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 6.1,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.4,
+    5.58
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     5.4,
+     5.58
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 40,
+    "certeza": "medido",
+    "fuente": "jpm12+jpm30",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1504,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "934805",
+   "INTERMEDIA-ALARMA"
+  ]
+ },
+ {
+  "ref": "INTERMEDIA-ALARMA",
+  "nombre": "Rueda intermedia de cuerda de alarma",
+  "nombreOriginal": {
+   "valor": "(montada en el puente)",
+   "certeza": "deducido",
+   "fuente": "guia-p22",
+   "nota": "Va remachada al puente: no tiene referencia propia"
+  },
+  "funcion": {
+   "valor": "Une la rueda de corona con el rochete de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    8.118,
+    -5.027
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm30",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 6.3,
+    "certeza": "medido",
+    "fuente": "jpm12",
+    "margen": 0.15
+   }
+  },
+  "altura": {
+   "valor": [
+    5.4,
+    5.58
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     5.4,
+     5.58
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 40,
+    "certeza": "medido",
+    "fuente": "jpm12+jpm30",
+    "margen": 0,
+    "nota": "40 y 41 en dos fotos; a ojo 40"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1504,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sinReferencia": true,
+  "engranaCon": [
+   "290805",
+   "CORONA-ALARMA"
+  ]
+ },
+ {
+  "ref": "CORONA-ALARMA",
+  "nombre": "Rueda de corona de alarma",
+  "nombreOriginal": {
+   "valor": "(montada en el puente)",
+   "certeza": "deducido",
+   "fuente": "guia-p22",
+   "nota": "Va remachada al puente: no tiene referencia propia"
+  },
+  "funcion": {
+   "valor": "Recibe el giro del piñón de remontuar",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    8.743,
+    -0.179
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm30",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 4.05,
+    "certeza": "medido",
+    "fuente": "jpm12",
+    "margen": 0.15
+   }
+  },
+  "altura": {
+   "valor": [
+    4.75,
+    5.58
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     4.75,
+     5.58
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 25,
+    "certeza": "medido",
+    "fuente": "jpm12+jpm30",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1504,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sinReferencia": true,
+  "engranaCon": [
+   "283805",
+   "INTERMEDIA-ALARMA"
+  ]
+ },
+ {
+  "ref": "218805",
+  "nombre": "Árbol del barrilete de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm barrel arbor",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Enrolla el muelle de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.865,
+    -7.959
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.34,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.56,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.45,
+    5.4
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.85,
+    "z": [
+     2.45,
+     5.4
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "416805",
+  "nombre": "Muelle de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm mainspring (self-greasing)",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da la energía del timbre; se aloja en la platina, sin barrilete",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.865,
+    -7.959
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.43,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 8.43,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.55,
+    3.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "espiral",
+    "radio": 4.2,
+    "z": [
+     2.55,
+     3.5
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "419805",
+  "nombre": "Asiento del muelle de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm mainspring seat",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tapa el alojamiento del muelle",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.865,
+    -7.959
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.84,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 8.84,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.52,
+    3.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 4.4,
+    "interior": 0.95,
+    "z": [
+     3.52,
+     3.6
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "934805",
+  "nombre": "Báscula de la intermedia de alarma",
+  "nombreOriginal": {
+   "valor": "Intermediate wheel rocker for alarm",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva la rueda que multiplica del rochete de alarma a la rueda de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -1.291,
+    -6.662
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm15",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.998"
+  },
+  "giro": {
+   "valor": 191.9,
+   "certeza": "medido",
+   "fuente": "jpm12+jpm15",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.43,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.88,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.62,
+    5.78
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     5.08,
+     5.24
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     5.27,
+     5.58
+    ]
+   },
+   {
+    "tipo": "placa",
+    "radio": 0.9,
+    "desde": [
+     -1.291,
+     -6.662
+    ],
+    "z": [
+     5.62,
+     5.78
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 34,
+    "certeza": "estimado",
+    "fuente": "jpm15",
+    "margen": 2,
+    "nota": "33,8 en un arco de 195°; el catálogo da 32. Sin segunda foto"
+   },
+   "pinon": {
+    "valor": 15,
+    "certeza": "deducido",
+    "fuente": "jpm15+jpm12",
+    "nota": "Paso visible de 24° y distancia al rochete"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.1055,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.1504,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "centros": {
+   "rueda": {
+    "valor": [
+     -1.191,
+     -7.15
+    ],
+    "certeza": "medido",
+    "fuente": "jpm12+jpm15",
+    "margen": 0.15,
+    "nota": "Dirección medida; distancia ajustada a los dientes"
+   },
+   "pinon": {
+    "valor": [
+     -1.191,
+     -7.15
+    ],
+    "certeza": "medido",
+    "fuente": "jpm12+jpm15",
+    "margen": 0.15,
+    "nota": "Dirección medida; distancia ajustada a los dientes"
+   }
+  },
+  "engranaCon": [
+   "254805",
+   "290805"
+  ]
+ },
+ {
+  "ref": "254805",
+  "nombre": "Rueda de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Su estrella hace oscilar el martillo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -2.55,
+    -9.096
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 4.88,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.98,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.9,
+    5.26
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "estrella",
+    "z": [
+     2.0,
+     2.2
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     2.25,
+     5.24
+    ]
+   }
+  ],
+  "dientes": {
+   "estrella": {
+    "valor": 10,
+    "certeza": "medido",
+    "fuente": "jpm10+guia-p19",
+    "margen": 0
+   },
+   "pinon": {
+    "valor": 11,
+    "certeza": "estimado",
+    "fuente": "jpm10",
+    "margen": 1,
+    "nota": "Contado en una sola foto: no llega a «medido»"
+   }
+  },
+  "modulos": {
+   "estrella": {
+    "valor": 0.41,
+    "certeza": "deducido",
+    "fuente": "guia-p19",
+    "margen": 0.02,
+    "nota": "Diámetro exterior / puntas"
+   },
+   "pinon": {
+    "valor": 0.1055,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "934805",
+   "936805"
+  ]
+ },
+ {
+  "ref": "936805",
+  "nombre": "Martillo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm hammer",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Golpea el muelle sonoro",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -4.386,
+    -11.205
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.0"
+  },
+  "giro": {
+   "valor": 151.2,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 14.83,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.79,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.84,
+    2.42
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.84,
+     2.42
+    ]
+   }
+  ],
+  "engranaCon": [
+   "254805"
+  ]
+ },
+ {
+  "ref": "941805",
+  "nombre": "Muelle sonoro",
+  "nombreOriginal": {
+   "valor": "Sounding spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Suena al recibir los golpes del martillo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.082,
+    -2.231
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.4,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.069"
+  },
+  "giro": {
+   "valor": 227.3,
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 27.22,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 26.31,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    4.55,
+    4.9
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     4.55,
+     4.9
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "942805",
+  "nombre": "Cerrojo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm bolt yoke",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Bloquea o libera el martillo según el botón",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    8.381,
+    -9.374
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.0"
+  },
+  "giro": {
+   "valor": 230,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 15.64,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.86,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.52,
+    1.68
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.52,
+     1.68
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "943805",
+  "nombre": "Palanca de ajuste de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm setting lever",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Transmite la posición del botón al cerrojo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    12.61,
+    1.799
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.4,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.017"
+  },
+  "giro": {
+   "valor": 270.6,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.0,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.08,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.84,
+    2.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.84,
+     2.0
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "944805",
+  "nombre": "Muelle del cerrojo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm bolt yoke spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Empuja el cerrojo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    7.12,
+    -5.803
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.4
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.59,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.67,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.7,
+    1.82
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.7,
+     1.82
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "945805",
+  "nombre": "Palanca de desconexión",
+  "nombreOriginal": {
+   "valor": "Disconnecting lever",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Suelta el martillo cuando baja la rueda de horas",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -1.941,
+    -0.65
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.969"
+  },
+  "giro": {
+   "valor": 45.1,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": -1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.82,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.57,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.84,
+    1.98
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.84,
+     1.98
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "946805",
+  "nombre": "Muelle de la palanca de desconexión",
+  "nombreOriginal": {
+   "valor": "Disconnecting lever spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Empuja la palanca",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.091,
+    -7.326
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.997"
+  },
+  "giro": {
+   "valor": 319.7,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 10.16,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.63,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.24,
+    2.36
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.24,
+     2.36
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "947805",
+  "nombre": "Muelle de la palanca de ajuste",
+  "nombreOriginal": {
+   "valor": "Alarm setting lever spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Marca las posiciones del botón",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    13.18,
+    2.31
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.0"
+  },
+  "giro": {
+   "valor": 268.8,
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 3.0
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 9.75,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.96,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.72,
+    1.8
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     1.72,
+     1.8
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "948805",
+  "nombre": "Rueda de desbloqueo",
+  "nombreOriginal": {
+   "valor": "Unlocking wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sus tres huecos marcan la hora de la alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.52,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.62,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.74,
+    0.98
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "interior": 1.25,
+    "z": [
+     0.76,
+     0.98
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 56,
+    "certeza": "deducido",
+    "fuente": "jpm24+blue26+anillo",
+    "nota": "Medido 56 ± 1 en dos fotos; solo 56 da un anillo 1:1 con dientes enteros"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "950805",
+   "CONEXION-ALARMA"
+  ]
+ },
+ {
+  "ref": "949805",
+  "nombre": "Muelle de fricción de la rueda de desbloqueo",
+  "nombreOriginal": {
+   "valor": "Friction spring for unlocking wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Mantiene la rueda de desbloqueo en su sitio y empuja la de horas",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.69,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.28,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.62,
+    0.72
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 2.6,
+    "interior": 1.3,
+    "z": [
+     0.62,
+     0.72
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "950805",
+  "nombre": "Rueda intermedia de desbloqueo",
+  "nombreOriginal": {
+   "valor": "Intermediate unlocking wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Lleva el ajuste de la corona a la rueda de desbloqueo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    4.222,
+    1.787
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22+jpm24",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.34,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.76,
+    1.76
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     0.76,
+     1.76
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 14,
+    "certeza": "medido",
+    "fuente": "jpm09+jpm24",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "803805",
+   "948805"
+  ]
+ },
+ {
+  "ref": "CONEXION-ALARMA",
+  "nombre": "Rueda de conexión del ajuste de alarma",
+  "nombreOriginal": {
+   "valor": "Connecting wheel",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "funcion": {
+   "valor": "Une la rueda de desbloqueo con la intermedia de ajuste",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -5.685,
+    -0.951
+   ],
+   "certeza": "estimado",
+   "fuente": "guia",
+   "margen": 0.8,
+   "nota": "Nombrada en la guía; no se ve en ninguna foto"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 4.45,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.76,
+    0.96
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     0.76,
+     0.96
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 32,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 8,
+    "nota": "Rueda loca: no altera la relación"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sinReferencia": true,
+  "engranaCon": [
+   "948805",
+   "954805"
+  ]
+ },
+ {
+  "ref": "954805",
+  "nombre": "Rueda intermedia de ajuste de alarma",
+  "nombreOriginal": {
+   "valor": "Intermediate alarm setting wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Mueve el anillo de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -9.126,
+    -0.491
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 11.38,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 11.28,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    0.76,
+    1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     1.34,
+     1.5
+    ]
+   },
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     0.76,
+     1.32
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 54,
+    "certeza": "medido",
+    "fuente": "jpm22+blue13",
+    "margen": 0
+   },
+   "pinon": {
+    "valor": 21,
+    "certeza": "medido",
+    "fuente": "jpm09+jpm08+jpm10",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.2031,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   },
+   "pinon": {
+    "valor": 0.131,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "8608991",
+   "CONEXION-ALARMA"
+  ]
+ },
+ {
+  "ref": "8608991",
+  "nombre": "Anillo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm setting wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Su triángulo marca la hora de la alarma alrededor de la esfera",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 30.6,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.3,
+    "nota": "Medido en el 8608998 del 27 rubíes"
+   }
+  },
+  "altura": {
+   "valor": [
+    1.34,
+    1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "anillo",
+    "parte": "rueda",
+    "exterior": 15.5,
+    "z": [
+     1.34,
+     1.5
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 144,
+    "certeza": "deducido",
+    "fuente": "anillo",
+    "nota": "Giro 1:1 con la rueda de desbloqueo: 56 × 54 / 21"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.2031,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sobresale": {
+   "valor": 1.5,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "El aro visible queda por encima de la esfera"
+  },
+  "engranaCon": [
+   "954805"
+  ]
+ },
+ {
+  "ref": "952805",
+  "nombre": "Retén del anillo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm setting wheel holder",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta el anillo al movimiento",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [
+    [
+     15.2,
+     6.3
+    ],
+    [
+     -14.6,
+     7.5
+    ],
+    [
+     -1.5,
+     -16.4
+    ]
+   ],
+   "certeza": "estimado",
+   "fuente": "b7021-10",
+   "margen": 2,
+   "nota": "Tres alrededor del borde"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 4.06,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.56,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.4,
+    3.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "caja",
+    "ancho": 0.25,
+    "z": [
+     1.4,
+     3.6
+    ]
+   }
+  ],
+  "sobresaleRadial": {
+   "valor": 0.4,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  }
+ },
+ {
+  "ref": "8999984",
+  "nombre": "Eje del botón",
+  "nombreOriginal": {
+   "valor": "Button axle",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Transmite el botón de las 2 al mecanismo",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    15.3,
+    8.6
+   ],
+   "certeza": "estimado",
+   "fuente": "jpm22",
+   "margen": 0.6,
+   "nota": "Centro de la pieza; radial hacia las 2"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 7.72,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.4,
+    4.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 0.7,
+    "largo": 7.7,
+    "alturaEje": 3.0,
+    "angulo": 30
+   }
+  ],
+  "sobresaleRadial": {
+   "valor": 6,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  }
+ },
+ {
+  "ref": "023968",
+  "nombre": "Empujador del botón de desbloqueo",
+  "nombreOriginal": {
+   "valor": "Pusher for unlocking button",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Recibe el empuje del eje del botón",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    11.138,
+    8.035
+   ],
+   "certeza": "estimado",
+   "fuente": "jpm22",
+   "margen": 0.6
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.64,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.73,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    2.1,
+    2.9
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "z": [
+     2.1,
+     2.9
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "285690",
+  "nombre": "Rochete",
+  "nombreOriginal": {
+   "valor": "Ratchet wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Da cuerda al muelle real desde el automático",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.986,
+    6.486
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 9.55,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 9.55,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.4,
+    5.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     5.4,
+     5.6
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 51,
+    "certeza": "medido",
+    "fuente": "jpm12+jpm30",
+    "margen": 0,
+    "nota": "El catálogo muestra 53, sin explicar"
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.18,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "505690"
+  ]
+ },
+ {
+  "ref": "381610",
+  "nombre": "Trinquete",
+  "nombreOriginal": {
+   "valor": "Click",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Impide que el rochete retroceda",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    3.575,
+    11.91
+   ],
+   "certeza": "estimado",
+   "fuente": "jpm11",
+   "margen": 1
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.61,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.03,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.4,
+    5.55
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "muelle",
+    "z": [
+     5.4,
+     5.55
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "505690",
+  "nombre": "Rueda de transmisión",
+  "nombreOriginal": {
+   "valor": "Transmission wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Rueda de dientes de sierra que mueve la palanca de trinquete; su piñón gira el rochete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    7.044,
+    2.788
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 6.2,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 6.3,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.38,
+    5.98
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "pinon",
+    "z": [
+     5.38,
+     5.78
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 3.1,
+    "z": [
+     5.82,
+     5.95
+    ]
+   }
+  ],
+  "dientes": {
+   "pinon": {
+    "valor": 10,
+    "certeza": "medido",
+    "fuente": "guia-p18+jpm12",
+    "margen": 1,
+    "nota": "Contado en el catálogo; lo confirma la distancia al rochete"
+   },
+   "rueda": {
+    "valor": 100,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 30,
+    "nota": "Dientes de sierra demasiado finos para contarlos"
+   }
+  },
+  "modulos": {
+   "pinon": {
+    "valor": 0.18,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "engranaCon": [
+   "285690"
+  ]
+ },
+ {
+  "ref": "831610",
+  "nombre": "Palanca de trinquete",
+  "nombreOriginal": {
+   "valor": "Pawl lever with jewel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Convierte el giro del rotor, en los dos sentidos, en avance de la rueda de transmisión",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    1.2,
+    0.4
+   ],
+   "certeza": "estimado",
+   "fuente": "guia",
+   "margen": 0.8
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 9.35,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.62,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.82,
+    5.95
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "trinqueteDoble",
+    "z": [
+     5.82,
+     5.95
+    ]
+   }
+  ],
+  "excentricidad": {
+   "valor": 0.45,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "rubies": {
+   "valor": 1,
+   "certeza": "deducido",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "839805",
+  "nombre": "Sujeción de rueda de transmisión y palanca",
+  "nombreOriginal": {
+   "valor": "Holder for transmission wheel & pawl lever",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta por abajo la rueda de transmisión y la palanca",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    2.6,
+    0.6
+   ],
+   "certeza": "estimado",
+   "fuente": "guia-p18",
+   "margen": 1.5
+  },
+  "giro": {
+   "valor": 90,
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 13.0,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 7.21,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.63,
+    5.76
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     5.63,
+     5.76
+    ]
+   }
+  ],
+  "vaciado": {
+   "valor": 0.08,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  }
+ },
+ {
+  "ref": "821690",
+  "nombre": "Rodamiento del rotor",
+  "nombreOriginal": {
+   "valor": "Ball-bearing for oscillating weight",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Eje del rotor",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 5.69,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 5.59,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    6.0,
+    6.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 2.8,
+    "z": [
+     6.0,
+     6.5
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "835610",
+  "nombre": "Portarrodamiento",
+  "nombreOriginal": {
+   "valor": "Ball-bearing holder",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta el rodamiento al armazón",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 8.03,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 8.13,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    6.26,
+    6.36
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 4.0,
+    "interior": 2.85,
+    "z": [
+     6.26,
+     6.36
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "838690",
+  "nombre": "Asiento de la palanca",
+  "nombreOriginal": {
+   "valor": "Pawl lever seat",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Apoyo de la palanca de trinquete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 4.77,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 4.77,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.78,
+    5.8
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 2.4,
+    "z": [
+     5.78,
+     5.8
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "500808",
+  "nombre": "Rotor",
+  "nombreOriginal": {
+   "valor": "Oscillating weight",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Gira con la muñeca y carga el muelle real. Propio del 17 rubíes por su grabado",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "automático",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "radio": {
+    "valor": 14.6,
+    "certeza": "medido",
+    "fuente": "guia-p22",
+    "margen": 0.15
+   }
+  },
+  "altura": {
+   "valor": [
+    6.52,
+    7.02
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "sector",
+    "radio": 14.6,
+    "interior": 11.0,
+    "z": [
+     6.42,
+     7.02
+    ]
+   },
+   {
+    "tipo": "sector",
+    "radio": 11.0,
+    "interior": 0,
+    "z": [
+     6.62,
+     6.82
+    ]
+   }
+  ],
+  "propiaDel17": true
+ },
+ {
+  "ref": "014223",
+  "nombre": "Montura superior antichoque",
+  "nombreOriginal": {
+   "valor": "Diashock upper frame",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Aloja los rubíes superiores del volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 3.35,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 3.25,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.76,
+    6.06
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.65,
+    "interior": 0.5,
+    "z": [
+     5.76,
+     6.06
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "014244",
+  "nombre": "Montura inferior antichoque",
+  "nombreOriginal": {
+   "valor": "Diashock lower frame",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Aloja los rubíes inferiores del volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.95,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.84,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.5,
+    2.95
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.45,
+    "interior": 0.5,
+    "z": [
+     2.5,
+     2.95
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "014285",
+  "nombre": "Rubí de paso antichoque con montura",
+  "nombreOriginal": {
+   "valor": "Diashock hole jewel with frame",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Guía el pivote del volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.93,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 1.83,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.6,
+    5.95
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011205",
+  "nombre": "Contrarrubí superior antichoque",
+  "nombreOriginal": {
+   "valor": "Diashock upper cap jewel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Limita el juego axial del volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.2,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 0.3
+   }
+  },
+  "altura": {
+   "valor": [
+    5.95,
+    6.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011210",
+  "nombre": "Contrarrubí inferior antichoque",
+  "nombreOriginal": {
+   "valor": "Diashock lower cap jewel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Limita el juego axial del volante",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.2,
+    "certeza": "estimado",
+    "fuente": "guia-p18",
+    "margen": 0.3
+   }
+  },
+  "altura": {
+   "valor": [
+    2.55,
+    2.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "014217",
+  "nombre": "Muelle antichoque",
+  "nombreOriginal": {
+   "valor": "Diashock spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta los rubíes y cede en un golpe",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "escape",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    -8.477,
+    3.424
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 2.13,
+    "certeza": "medido",
+    "fuente": "guia-p18",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    2.5,
+    6.08
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": []
+ },
+ {
+  "ref": "491400",
+  "nombre": "Arandela de esfera",
+  "nombreOriginal": {
+   "valor": "Dial washer",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Separa la esfera del movimiento",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 4.37,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "grosor": {
+    "valor": 0.25,
+    "certeza": "documentado",
+    "fuente": "guia"
+   }
+  },
+  "altura": {
+   "valor": [
+    -0.25,
+    0.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 2.18,
+    "interior": 1.25,
+    "z": [
+     -0.25,
+     0
+    ]
+   }
+  ],
+  "sobresale": {
+   "valor": 0.25,
+   "certeza": "documentado",
+   "fuente": "guia"
+  }
+ },
+ {
+  "ref": "8133006",
+  "nombre": "Muelle de encaje en caja",
+  "nombreOriginal": {
+   "valor": "Casing spring",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Sujeta el movimiento dentro de la caja",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "caja",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 31.19,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   },
+   "alto": {
+    "valor": 31.9,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    3.2,
+    3.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [],
+  "sobresaleRadial": {
+   "valor": 0.4,
+   "certeza": "medido",
+   "fuente": "guia-p19",
+   "margen": 0.1
+  }
+ },
+ {
+  "ref": "022150",
+  "nombre": "Tornillo del pitón",
+  "nombreOriginal": {
+   "valor": "Stud screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del pitón",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     -7.617,
+     0.271
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 0.61,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.22,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "345470"
+  ]
+ },
+ {
+  "ref": "022250",
+  "nombre": "Tornillo de la sujeción de transmisión",
+  "nombreOriginal": {
+   "valor": "Holder screw for transmission wheel & pawl lever",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de la sujeción de transmisión",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     5.166,
+     5.474
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm11",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 0.97,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 0.91,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "839805"
+  ]
+ },
+ {
+  "ref": "022251",
+  "nombre": "Tornillo del trinquete",
+  "nombreOriginal": {
+   "valor": "Click screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del trinquete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     -1.115,
+     12.902
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 0.86,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.37,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "381610"
+  ]
+ },
+ {
+  "ref": "022254",
+  "nombre": "Tornillo del muelle de desconexión",
+  "nombreOriginal": {
+   "valor": "Disconnecting lever spring screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del muelle de desconexión",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     1.607,
+     -8.482
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.07,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.12,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "946805"
+  ]
+ },
+ {
+  "ref": "022256",
+  "nombre": "Tornillo del puente del áncora",
+  "nombreOriginal": {
+   "valor": "Pallet cock screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del puente del áncora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    [
+     -5.568,
+     4.918
+    ],
+    [
+     -10.361,
+     -0.52
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.57,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.32,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "161805"
+  ]
+ },
+ {
+  "ref": "022257",
+  "nombre": "Tornillo común",
+  "nombreOriginal": {
+   "valor": "Center wheel bridge / setting lever spring / date corrector spring / calendar plate / alarm setting lever spring screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo común",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 9,
+  "posicion": {
+   "valor": [
+    [
+     -1.739,
+     -4.776
+    ],
+    [
+     4.702,
+     -1.102
+    ],
+    [
+     11.472,
+     -7.366
+    ],
+    [
+     -8.325,
+     7.522
+    ],
+    [
+     14.106,
+     2.969
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.57,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.52,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "122805",
+   "388805",
+   "883805",
+   "195806",
+   "947805"
+  ]
+ },
+ {
+  "ref": "022266",
+  "nombre": "Tornillo del retén del anillo",
+  "nombreOriginal": {
+   "valor": "Alarm setting wheel holder screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del retén del anillo",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Posición sin determinar"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.42,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.68,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "952805"
+  ]
+ },
+ {
+  "ref": "022268",
+  "nombre": "Tornillo del armazón del automático",
+  "nombreOriginal": {
+   "valor": "Framework screw for automatic device",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del armazón del automático",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [
+    [
+     7.724,
+     -4.973
+    ],
+    [
+     -4.526,
+     -8.585
+    ],
+    [
+     -3.921,
+     8.875
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm11",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.17,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.78,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "191805"
+  ]
+ },
+ {
+  "ref": "022365",
+  "nombre": "Tornillo del muelle sonoro",
+  "nombreOriginal": {
+   "valor": "Sounding spring screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del muelle sonoro",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     -11.751,
+     -3.445
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.08,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 2.9,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "941805"
+  ]
+ },
+ {
+  "ref": "022450",
+  "nombre": "Tornillo de puente",
+  "nombreOriginal": {
+   "valor": "Bridge screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de puente",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 4,
+  "posicion": {
+   "valor": [
+    [
+     11.002,
+     3.558
+    ],
+    [
+     -3.954,
+     -10.921
+    ],
+    [
+     -3.278,
+     11.162
+    ],
+    [
+     -7.451,
+     10.752
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.42,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "112806",
+   "171805"
+  ]
+ },
+ {
+  "ref": "022455",
+  "nombre": "Tornillo de esfera",
+  "nombreOriginal": {
+   "valor": "Dial screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de esfera",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Posición sin determinar"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.52,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 2.08,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "ESFERA"
+  ]
+ },
+ {
+  "ref": "022458",
+  "nombre": "Tornillo del rotor",
+  "nombreOriginal": {
+   "valor": "Screw for oscillating weight",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del rotor",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.29,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 0.91,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "500808"
+  ]
+ },
+ {
+  "ref": "022462",
+  "nombre": "Tornillo del rochete",
+  "nombreOriginal": {
+   "valor": "Ratchet wheel screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del rochete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     2.986,
+     6.486
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.78,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 2.13,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "285690"
+  ]
+ },
+ {
+  "ref": "022464",
+  "nombre": "Tornillo del cerrojo de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm bolt yoke screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del cerrojo de alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     6.45,
+     -8.593
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.29,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.12,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "942805"
+  ]
+ },
+ {
+  "ref": "022466",
+  "nombre": "Tornillo de la báscula de alarma",
+  "nombreOriginal": {
+   "valor": "Intermediate wheel rocker screw for alarm",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de la báscula de alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     -4.254,
+     -6.165
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.18,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.37,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "934805"
+  ]
+ },
+ {
+  "ref": "022474",
+  "nombre": "Tornillo de la guarda de fecha",
+  "nombreOriginal": {
+   "valor": "Date dial guard screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de la guarda de fecha",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Posición sin determinar"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.42,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.57,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "808805"
+  ]
+ },
+ {
+  "ref": "022573",
+  "nombre": "Tornillo de la rueda de día y fecha",
+  "nombreOriginal": {
+   "valor": "Screw for day & date driving wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de la rueda de día y fecha",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     0.121,
+     6.051
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "blue27",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.73,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.22,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "867805"
+  ]
+ },
+ {
+  "ref": "022574",
+  "nombre": "Tornillo de la báscula de puesta en hora",
+  "nombreOriginal": {
+   "valor": "Setting wheel lever screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo de la báscula de puesta en hora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     6.384,
+     0.112
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.08,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.73,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "803805"
+  ]
+ },
+ {
+  "ref": "022575",
+  "nombre": "Tornillo del rochete de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm ratchet wheel screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del rochete de alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     2.865,
+     -7.959
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 2.23,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.78,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "290805"
+  ]
+ },
+ {
+  "ref": "022662",
+  "nombre": "Tornillo escalonado del muelle del tirete",
+  "nombreOriginal": {
+   "valor": "Setting lever spring screw (Step screw)",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo escalonado del muelle del tirete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     7.008,
+     -4.397
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 1.47,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.83,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "388805"
+  ]
+ },
+ {
+  "ref": "022776",
+  "nombre": "Tornillo del portarrodamiento",
+  "nombreOriginal": {
+   "valor": "Ball-bearing holder screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tornillo del portarrodamiento",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tornillos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [
+    [
+     2.561,
+     -2.017
+    ],
+    [
+     0.581,
+     3.279
+    ],
+    [
+     -3.014,
+     -1.166
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm11",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "ancho": {
+    "valor": 0.97,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   },
+   "alto": {
+    "valor": 1.02,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "835610"
+  ]
+ },
+ {
+  "ref": "023150",
+  "nombre": "Tubo del tornillo del puente del áncora",
+  "nombreOriginal": {
+   "valor": "Tube for pallet cock screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo del tornillo del puente del áncora",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    [
+     -5.568,
+     4.918
+    ],
+    [
+     -10.361,
+     -0.52
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "023151",
+  "nombre": "Tubo del puente de centro y de la palanca de ajuste",
+  "nombreOriginal": {
+   "valor": "Tube for center wheel bridge screw / alarm setting lever screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo del puente de centro y de la palanca de ajuste",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [
+    [
+     -1.739,
+     -4.776
+    ],
+    [
+     4.702,
+     -1.102
+    ],
+    [
+     14.106,
+     2.969
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "023155",
+  "nombre": "Tubo del muelle del tirete y de la platina de calendario",
+  "nombreOriginal": {
+   "valor": "Tube for setting lever spring screw / calendar plate screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo del muelle del tirete y de la platina de calendario",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 5,
+  "posicion": {
+   "valor": [
+    [
+     11.472,
+     -7.366
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "023168",
+  "nombre": "Tubo de la báscula de alarma",
+  "nombreOriginal": {
+   "valor": "Tube for alarm intermediate wheel rocker screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo de la báscula de alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     -4.254,
+     -6.165
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "023169",
+  "nombre": "Tubo del cerrojo de alarma",
+  "nombreOriginal": {
+   "valor": "Tube for alarm bolt yoke screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo del cerrojo de alarma",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    [
+     6.45,
+     -8.593
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "023177",
+  "nombre": "Tubo del puente de barrilete",
+  "nombreOriginal": {
+   "valor": "Tube for barrel & train-wheel bridge screw",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Tubo del puente de barrilete",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "tubos",
+  "cantidad": 3,
+  "posicion": {
+   "valor": [
+    [
+     11.002,
+     3.558
+    ],
+    [
+     -3.954,
+     -10.921
+    ],
+    [
+     -3.278,
+     11.162
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm16+jpm22",
+   "margen": 0.3
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {},
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Se asienta sobre la pieza que sujeta"
+  },
+  "cuerpos": [],
+  "sujeta": [
+   "PLATINA"
+  ]
+ },
+ {
+  "ref": "011145",
+  "nombre": "Rubí del centro",
+  "nombreOriginal": {
+   "valor": "Upper / lower hole jewel for center wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Eje central del calibre"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm12",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011405",
+  "nombre": "Rubí inferior de tercera",
+  "nombreOriginal": {
+   "valor": "Lower hole jewel for 3rd wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    3.209,
+    -2.474
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm20",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm16",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011312",
+  "nombre": "Rubí superior de escape",
+  "nombreOriginal": {
+   "valor": "Upper hole jewel for escape wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -3.869,
+    -1.102
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm20",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm16",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011406",
+  "nombre": "Rubí inferior de escape",
+  "nombreOriginal": {
+   "valor": "Lower hole jewel for escape wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -3.869,
+    -1.102
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm20",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm16",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 1,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011503",
+  "nombre": "Rubí del áncora",
+  "nombreOriginal": {
+   "valor": "Upper / lower hole jewel for pallet",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    -6.038,
+    1.126
+   ],
+   "certeza": "medido",
+   "fuente": "jpm16+jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm12",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ },
+ {
+  "ref": "011112",
+  "nombre": "Rubí de la rueda de transmisión",
+  "nombreOriginal": {
+   "valor": "Upper / lower hole jewel for transmission wheel",
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  },
+  "funcion": {
+   "valor": "Reduce el roce del pivote",
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Deducida del nombre oficial y del funcionamiento descrito"
+  },
+  "capa": "rubíes",
+  "cantidad": 2,
+  "posicion": {
+   "valor": [
+    7.044,
+    2.788
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "medido",
+    "fuente": "jpm12",
+    "margen": 0.2
+   }
+  },
+  "altura": {
+   "valor": [
+    0.0,
+    7.15
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Encastrado en la pieza que lo lleva"
+  },
+  "cuerpos": [],
+  "rubies": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23"
+  }
+ }
+]
