@@ -1,0 +1,18 @@
+{
+  "relacion": { "valor": 1e-9, "motivo": "Los dientes son enteros: la relación es exacta" },
+  "modulo": { "valor": 0.005, "motivo": "Diferencia relativa máxima entre los módulos de una pareja" },
+  "distanciaEjes": { "valor": 0.02, "motivo": "mm entre la distancia real y la suma de radios primitivos" },
+  "diametroExterior": { "valor": 0.06, "motivo": "Diferencia relativa entre módulo × (dientes + 2) y el diámetro medido en el catálogo (el catálogo se desvía hasta un 4 %)" },
+  "diametroMinimo": { "valor": 0.15, "motivo": "mm: en ruedas de unos 2 mm manda el error de lectura del catálogo (±0,1 mm), no el porcentaje" },
+  "choque": { "valor": 0.01, "motivo": "mm de penetración entre piezas sin contacto previsto" },
+  "engrane": { "valor": 0.03, "motivo": "mm de penetración entre dientes: el perfil es dibujado, no el de Seiko" },
+  "contacto": { "valor": 0.1, "motivo": "mm de penetración en contactos declarados" },
+  "limite": { "valor": 0.02, "motivo": "mm sobre 31,2 × 7,15" },
+  "alarmaMinutos": { "valor": 5, "motivo": "SPEC.md" },
+  "alarmaDuracion": { "valor": 2, "motivo": "segundos sobre lo medido en el vídeo 3 (9,0 s); SPEC.md pide unos 10 s" },
+  "alarmaCadencia": { "valor": 6, "motivo": "golpes por segundo sobre lo medido (59 al empezar, 32 al acabar)" },
+  "saltoCalendario": { "valor": 1, "motivo": "horas alrededor del salto documentado" },
+  "ejesFoto": { "valor": 0.35, "motivo": "mm entre un eje de la escena y el leído en la foto: dos fotos del mismo eje llegan a diferir 0,3 mm por perspectiva" },
+  "instantes": { "valor": 240, "motivo": "momentos de una hora en los que se buscan choques" },
+  "muestra": { "valor": 0.2, "motivo": "mm entre puntos de prueba sobre la superficie de cada pieza" }
+}

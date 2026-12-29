@@ -90,5 +90,49 @@
    "fuente": "criterio",
    "nota": "Requisito de SPEC.md"
   }
+ },
+ "perfilDiente": {
+  "cabeza": {
+   "valor": 1.0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  },
+  "pie": {
+   "valor": 1.45,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  },
+  "grosorRueda": {
+   "valor": 1.35,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  },
+  "grosorPinon": {
+   "valor": 1.0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  },
+  "llanta": {
+   "valor": 3.2,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  },
+  "brazo": {
+   "valor": 4.0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos"
+  },
+  "cubo": {
+   "valor": 8.0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "En módulos; perfil de dibujo, no el de Seiko"
+  }
  }
 }

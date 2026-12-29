@@ -1,6 +1,6 @@
 # Especificación
 
-Estado: borrador. Se cierra al terminar la fase 1.
+Estado: completa, a falta de que Luis apruebe los dientes y las tolerancias. Con su aprobación se crea la etiqueta `base-juez`.
 
 ## Objetivo
 
@@ -22,6 +22,8 @@ Ver y manejar en el navegador el movimiento de un Bell-Matic de 17 rubíes: cóm
 | Estimado | Sin respaldo; elegido para que encaje |
 
 La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dientes medidos y la altura estimada.
+
+**Dientes:** un número de dientes solo es «medido» con dos fotos de movimientos reales, o con una foto real y una ecuación. El catálogo no cuenta como foto real: su trama de imprenta crea dientes falsos.
 
 **Alturas:** no hay fuentes, así que se aceptan estimadas. El visor lo dice a la vista: fiel en planta y funcionamiento, verosímil en altura. Que no haya choques demuestra que el modelo es coherente, no que sus alturas sean las reales.
 
@@ -56,15 +58,41 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 | Relaciones | Minutos:horas 12:1, segundos:minutos 60:1 y 19.800 alternancias por hora, calculadas con los dientes de `datos/` |
 | Engranes | Cada pareja comparte módulo, y la distancia entre ejes coincide con sus radios primitivos |
 | Choques | Ninguna pieza atraviesa a otra durante una hora completa, el disparo de la alarma ni el cambio de fecha. Los contactos previstos se declaran uno a uno, con motivo |
-| Límites | Todo cabe en 31,2 mm de diámetro y 7,15 mm de altura |
+| Límites | Todo cabe en 31,2 mm de diámetro y 7,15 mm de altura. No cuentan la esfera, las agujas, el anillo de alarma visible, la tija, el botón ni los retenes: cada excepción se declara en `datos/` |
 | Alarma | Salta a la hora ajustada con ±5 minutos como máximo, no salta desactivada ni sin cuerda, y se agota en unos 10 s |
 | Calendario | Día y fecha cambian una vez cada 24 horas |
 | Completitud | Toda pieza de `datos/` existe en la escena, y al revés |
+| Fidelidad | La escena respeta la posición, la altura y los dientes de `datos/`, contados en la propia geometría |
 | Certeza | Ningún dato sin nivel ni fuente |
 | Parecido | Capturas desde los mismos ángulos que las fotos, con las posiciones de los ejes dentro de la tolerancia |
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
+| Integridad | `datos/` y `juez/` no cambian desde la etiqueta `base-juez` |
 
-Las tolerancias se fijan en la fase 1. Después de la etiqueta `base-juez`, `datos/` y `juez/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
+Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando todo está construido.
+
+`npm run errores` introduce doce errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
+
+### Tolerancias
+
+Están en `juez/tolerancias.json`, con el motivo de cada una. Las principales:
+
+| Comprobación | Tolerancia |
+|---|---|
+| Relaciones entre ruedas | Exactas |
+| Módulo dentro de una pareja | 0,5 % |
+| Distancia entre ejes | 0,02 mm |
+| Diámetro calculado frente al catálogo | 6 %, o 0,15 mm en ruedas pequeñas |
+| Penetración sin contacto previsto | 0,01 mm |
+| Penetración entre dientes | 0,03 mm |
+| Penetración en contactos declarados | 0,1 mm |
+| Límites exteriores | 0,02 mm |
+| Hora de la alarma | ±5 min |
+| Duración de la alarma | 9 ± 2 s |
+| Cadencia de los golpes | ±6 por segundo, de 59 a 32 |
+| Salto de fecha y día | ±1 h |
+| Ejes frente a las fotos | 0,35 mm |
+
+Después de la etiqueta `base-juez`, `datos/` y `juez/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
 
 El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 
@@ -72,4 +100,4 @@ El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 
 - ¿Qué segundero se modela? Al reloj de Luis le falta. No bloquea la fase 1: pertenece a la fase de esfera y agujas.
 
-Las demás se resolvieron en la fase 0. Las respuestas están en `docs/PROGRESO.md`.
+Las demás están resueltas. Las respuestas están en `docs/PROGRESO.md`.

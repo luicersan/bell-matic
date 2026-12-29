@@ -15,3 +15,12 @@ Los requisitos están en `SPEC.md` y las fuentes en `docs/FUENTES.md`. Lee ambos
 - Haz un commit por cada avance que funcione. No hagas push.
 - Mantén `docs/PROGRESO.md` al día: qué está hecho, qué falta y qué se intentó sin éxito. Una sesión nueva debe poder continuar solo con eso.
 - Trabaja únicamente dentro de esta carpeta. No uses SSH ni unidades de red.
+
+## Energía
+
+Antes de una tarea larga sin nadie delante, evita que el equipo se suspenda, y déjalo como estaba al acabar:
+
+1. Mira el valor actual: `powercfg /query SCHEME_CURRENT SUB_SLEEP STANDBYIDLE`. Si ya es 0 con corriente, no toques nada.
+2. Apunta el valor original, en segundos, en `trabajo/energia-original.txt`. Si el archivo ya existe, una sesión anterior se cortó: restaura primero ese valor.
+3. Desactiva solo la suspensión con corriente: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP STANDBYIDLE 0` y `powercfg /setactive SCHEME_CURRENT`. No cambies la de batería.
+4. Antes de terminar, aunque algo haya fallado, restaura el valor original con las mismas órdenes, compruébalo con la consulta del paso 1 y borra el archivo.

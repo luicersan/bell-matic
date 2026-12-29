@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bell-Matic 3D · tren de rodaje</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+  <canvas id="lienzo" aria-label="Tren de rodaje del Seiko 4006A en 3D"></canvas>
+  <header>
+    <h1>Seiko 4006A</h1>
+    <p>Tren de rodaje. Prueba de la fase 1.</p>
+  </header>
+  <output id="hora" aria-label="Hora simulada">10:08:00</output>
+  <section id="mandos" aria-label="Mandos">
+    <button id="marcha" type="button">Pausa</button>
+    <label>Velocidad
+      <select id="velocidad">
+        <option value="0.1">Lenta, 1/10</option>
+        <option value="1" selected>Real</option>
+        <option value="60">60 veces</option>
+        <option value="600">600 veces</option>
+      </select>
+    </label>
+    <button id="cara" type="button">Ver desde la esfera</button>
+  </section>
+  <aside id="ficha" aria-live="polite"></aside>
+  <footer>Fiel en planta y funcionamiento. Las alturas son estimadas: no hay fuente que las dé.</footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

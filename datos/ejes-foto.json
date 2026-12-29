@@ -1,0 +1,142 @@
+[
+ {
+  "vista": "n108",
+  "foto": "jpm16",
+  "origen": [
+   783,
+   695
+  ],
+  "escala": 0.02449,
+  "giro": 0,
+  "cara": "puentes",
+  "certeza": "medido",
+  "fuente": "jpm16",
+  "ejes": {
+   "231660": [
+    914,
+    594
+   ],
+   "251805": [
+    625,
+    650
+   ],
+   "205805": [
+    905,
+    960
+   ],
+   "290805": [
+    900,
+    370
+   ],
+   "310470": [
+    437,
+    838
+   ],
+   "301660": [
+    540,
+    745
+   ]
+  },
+  "nota": "Píxeles leídos en el recorte; cada eje es donde se ve el centro de la rueda"
+ },
+ {
+  "vista": "n104",
+  "foto": "jpm12",
+  "origen": [
+   796,
+   803
+  ],
+  "escala": 0.0247,
+  "giro": 62.4,
+  "cara": "puentes",
+  "certeza": "medido",
+  "fuente": "jpm12",
+  "ejes": {
+   "231660": [
+    763,
+    645
+   ],
+   "251805": [
+    681,
+    915
+   ],
+   "205805": [
+    1088,
+    818
+   ],
+   "290805": [
+    557,
+    553
+   ],
+   "310470": [
+    757,
+    1170
+   ],
+   "301660": [
+    718,
+    1042
+   ],
+   "505690": [
+    1028,
+    602
+   ],
+   "INTERMEDIA-ALARMA": [
+    764,
+    420
+   ],
+   "CORONA-ALARMA": [
+    951,
+    485
+   ]
+  },
+  "nota": "Píxeles leídos en el recorte; cada eje es donde se ve el centro de la rueda"
+ },
+ {
+  "vista": "n123",
+  "foto": "jpm22",
+  "origen": [
+   846,
+   660
+  ],
+  "escala": 0.02232,
+  "giro": 0,
+  "cara": "esfera",
+  "certeza": "medido",
+  "fuente": "jpm22",
+  "ejes": {
+   "954805": [
+    437,
+    682
+   ],
+   "817805": [
+    712,
+    430
+   ],
+   "820805": [
+    749,
+    531
+   ],
+   "261805": [
+    911,
+    812
+   ],
+   "950805": [
+    1035,
+    580
+   ],
+   "957805": [
+    1075,
+    785
+   ],
+   "254805": [
+    737,
+    1060
+   ],
+   "281805": [
+    1132,
+    655
+   ]
+  },
+  "nota": "Píxeles leídos en el recorte; cada eje es donde se ve el centro de la rueda"
+ }
+]

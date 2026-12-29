@@ -1,0 +1,59 @@
+import calibre from '../datos/calibre.json';
+import contactos from '../datos/contactos.json';
+import contornos from '../datos/contornos.json';
+import engranes from '../datos/engranes.json';
+import fuentes from '../datos/fuentes.json';
+import piezas from '../datos/piezas.json';
+
+export type Certeza = 'documentado' | 'medido' | 'deducido' | 'estimado';
+export interface Dato<T> { valor: T; certeza: Certeza; fuente: string; margen?: number; nota?: string }
+export type Par = [number, number];
+
+export interface Cuerpo {
+  tipo: string; z?: number[]; parte?: string; radio?: number; interior?: number; exterior?: number;
+  largo?: number; ancho?: number; alturaEje?: number; angulo?: number; centro?: number[]; desde?: number[]; dentroDe?: string;
+}
+export interface Pieza {
+  ref: string; nombre: string; nombreOriginal: Dato<string>; funcion: Dato<string>; capa: string; cantidad: number;
+  posicion: Dato<number[] | number[][]>; giro: Dato<number>; cara: number; medidas: Record<string, Dato<number>>;
+  altura: Dato<number[]>; cuerpos: Cuerpo[]; formaCuerpos: Dato<string>;
+  dientes?: Record<string, Dato<number>>; modulos?: Record<string, Dato<number>>; centros?: Record<string, Dato<number[]>>;
+  engranaCon?: string[]; sujeta?: string[]; rubies?: Dato<number>; vaciado?: Dato<number>;
+  sobresale?: Dato<number>; sobresaleRadial?: Dato<number>; sinReferencia?: boolean; propiaDel17?: boolean;
+}
+export interface Extremo { ref: string; parte: string }
+export interface Engrane { a: Extremo; b: Extremo; tipo: string }
+export interface Contorno { ancho: number; alto: number; certeza: string; fuente: string; margen: number; contorno: number[][]; agujeros: number[][][] }
+export interface Datos {
+  calibre: typeof calibre; piezas: Pieza[]; engranes: Engrane[]; contactos: { a: string; b: string; motivo: string }[];
+  contornos: Record<string, Contorno>; fuentes: Record<string, string>;
+}
+
+export const datos: Datos = {
+  calibre, engranes, contactos, fuentes,
+  piezas: piezas as unknown as Pieza[],
+  contornos: contornos as Record<string, Contorno>,
+};
+
+export function pieza(d: Datos, ref: string): Pieza {
+  const p = d.piezas.find((q) => q.ref === ref);
+  if (!p) throw new Error(`No existe la pieza ${ref} en datos/`);
+  return p;
+}
+export function dientes(d: Datos, e: Extremo): number {
+  const n = pieza(d, e.ref).dientes?.[e.parte]?.valor;
+  if (n === undefined) throw new Error(`Sin dientes: ${e.ref}/${e.parte}`);
+  return n;
+}
+export function modulo(d: Datos, e: Extremo): number {
+  const m = pieza(d, e.ref).modulos?.[e.parte]?.valor;
+  if (m === undefined) throw new Error(`Sin módulo: ${e.ref}/${e.parte}`);
+  return m;
+}
+/** Centro de una parte dentada, en mm, visto desde la esfera (x a las 3, y a las 12). */
+export function centro(d: Datos, e: Extremo): Par {
+  const p = pieza(d, e.ref);
+  const c = p.centros?.[e.parte]?.valor ?? p.posicion.valor;
+  if (typeof c[0] !== 'number' || typeof c[1] !== 'number') throw new Error(`${e.ref} tiene varias posiciones`);
+  return [c[0], c[1]];
+}

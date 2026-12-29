@@ -1,0 +1,20 @@
+:root { color-scheme: dark; --fondo: #14181d; --texto: #e9ecef; --tenue: #a7b0ba; --linea: #38414b; --laton: #e2bf6a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--fondo); color: var(--texto); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+header { position: fixed; top: 20px; left: 24px; pointer-events: none; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; }
+header p { margin: 2px 0 0; color: var(--tenue); }
+#hora { position: fixed; top: 20px; right: 24px; font-size: 26px; font-variant-numeric: tabular-nums; }
+#mandos { position: fixed; left: 24px; bottom: 56px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+label { display: grid; gap: 3px; color: var(--tenue); font-size: 13px; }
+button, select { min-height: 40px; padding: 0 14px; color: var(--texto); background: #20262d; border: 1px solid var(--linea); border-radius: 6px; font: inherit; }
+button:hover, select:hover { border-color: var(--laton); }
+:focus-visible { outline: 2px solid var(--laton); outline-offset: 2px; }
+#ficha { position: fixed; right: 24px; top: 76px; width: 270px; }
+#ficha:empty { display: none; }
+#ficha h2 { margin: 0 0 6px; font-size: 16px; color: var(--laton); }
+#ficha dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+#ficha dt { color: var(--tenue); } #ficha dd { margin: 0; }
+footer { position: fixed; left: 24px; right: 24px; bottom: 18px; color: var(--tenue); font-size: 13px; }
+@media (max-width: 700px) { #ficha { top: auto; bottom: 150px; left: 24px; width: auto; } header p { display: none; } }

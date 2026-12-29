@@ -65,7 +65,13 @@
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
   },
-  "sinReferencia": true
+  "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "112806",
@@ -139,7 +145,13 @@
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
   },
-  "propiaDel17": true
+  "propiaDel17": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "122805",
@@ -212,6 +224,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -285,6 +303,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -358,6 +382,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -431,6 +461,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -505,7 +541,13 @@
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
   },
-  "propiaDel17": true
+  "propiaDel17": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "205805",
@@ -556,7 +598,7 @@
   },
   "altura": {
    "valor": [
-    3.0,
+    3.02,
     4.35
    ],
    "certeza": "estimado",
@@ -598,6 +640,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "224805"
@@ -677,7 +725,13 @@
      5.62
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "401805",
@@ -754,7 +808,13 @@
     ],
     "dentroDe": "205805"
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "224805",
@@ -800,12 +860,18 @@
     "certeza": "medido",
     "fuente": "guia-p18",
     "margen": 0.1
+   },
+   "brazos": {
+    "valor": 5,
+    "certeza": "medido",
+    "fuente": "b7021-20+guia-p18",
+    "margen": 0
    }
   },
   "altura": {
    "valor": [
-    2.75,
-    3.62
+    -1.0,
+    3.55
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -876,6 +942,12 @@
    "fuente": "criterio",
    "nota": "El tubo asoma por la esfera para llevar la aguja"
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "205805",
    "231660"
@@ -930,7 +1002,7 @@
   "altura": {
    "valor": [
     -1.3,
-    1.82
+    1.8
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -978,6 +1050,12 @@
    "valor": 1.3,
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "261805"
@@ -1028,6 +1106,12 @@
     "certeza": "medido",
     "fuente": "guia-p18",
     "margen": 0.1
+   },
+   "brazos": {
+    "valor": 5,
+    "certeza": "medido",
+    "fuente": "jpm16+jpm20",
+    "margen": 0
    }
   },
   "altura": {
@@ -1111,6 +1195,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "224805",
    "241805"
@@ -1160,6 +1250,12 @@
     "certeza": "medido",
     "fuente": "guia-p18",
     "margen": 0.1
+   },
+   "brazos": {
+    "valor": 6,
+    "certeza": "medido",
+    "fuente": "jpm16+jpm20",
+    "margen": 0
    }
   },
   "altura": {
@@ -1239,6 +1335,12 @@
    "certeza": "estimado",
    "fuente": "criterio"
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "231660",
    "251805"
@@ -1289,6 +1391,12 @@
     "certeza": "medido",
     "fuente": "guia-p18",
     "margen": 0.1
+   },
+   "brazos": {
+    "valor": 4,
+    "certeza": "medido",
+    "fuente": "jpm16+guia-p18",
+    "margen": 0
    }
   },
   "altura": {
@@ -1364,6 +1472,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "241805",
    "301660"
@@ -1417,8 +1531,8 @@
   },
   "altura": {
    "valor": [
-    3.2,
-    3.7
+    3.22,
+    3.4
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1434,6 +1548,12 @@
     ]
    }
   ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 2,
    "certeza": "deducido",
@@ -1487,7 +1607,7 @@
   "altura": {
    "valor": [
     4.95,
-    5.72
+    5.65
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1521,7 +1641,13 @@
      5.65
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "315470",
@@ -1597,7 +1723,13 @@
      5.74
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "331610",
@@ -1648,7 +1780,7 @@
   },
   "altura": {
    "valor": [
-    3.2,
+    3.48,
     3.72
    ],
    "certeza": "estimado",
@@ -1666,6 +1798,12 @@
     ]
    }
   ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "deducido",
@@ -1736,7 +1874,13 @@
      6.2
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "345470",
@@ -1802,7 +1946,13 @@
      6.32
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "261805",
@@ -1853,7 +2003,7 @@
   },
   "altura": {
    "valor": [
-    1.0,
+    1.05,
     1.76
    ],
    "certeza": "estimado",
@@ -1908,6 +2058,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "225805",
@@ -2019,6 +2175,12 @@
    "fuente": "criterio",
    "nota": "Se desplaza hacia la esfera al caer los salientes"
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "261805",
    "820805"
@@ -2108,6 +2270,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "261805",
    "803805"
@@ -2195,6 +2363,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "271805",
@@ -2303,6 +2477,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "820805",
    "867805"
@@ -2399,6 +2579,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "817805"
   ]
@@ -2467,7 +2653,13 @@
      0.62
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "550805",
@@ -2535,7 +2727,13 @@
      0.7
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "801805",
@@ -2605,7 +2803,13 @@
     "nota": "31 posiciones"
    }
   },
-  "modulos": {}
+  "modulos": {},
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "870805",
@@ -2648,7 +2852,7 @@
   },
   "altura": {
    "valor": [
-    0.0,
+    0,
     0.2
    ],
    "certeza": "estimado",
@@ -2685,6 +2889,12 @@
    }
   },
   "modulos": {},
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "808805"
   ]
@@ -2737,7 +2947,7 @@
   },
   "altura": {
    "valor": [
-    0.24,
+    0.11,
     0.4
    ],
    "certeza": "estimado",
@@ -2781,6 +2991,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "870805"
@@ -2847,7 +3063,13 @@
      0.69
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "811720",
@@ -2910,7 +3132,13 @@
      0.69
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "880805",
@@ -2976,7 +3204,13 @@
      1.64
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "883805",
@@ -3042,7 +3276,13 @@
      1.8
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "354805",
@@ -3112,6 +3352,12 @@
    "valor": 6.8,
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -3197,6 +3443,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "282805",
    "803805"
@@ -3267,7 +3519,13 @@
      2.52
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "282805",
@@ -3342,6 +3600,12 @@
    }
   },
   "modulos": {},
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "281805"
   ]
@@ -3419,6 +3683,12 @@
    }
   },
   "modulos": {},
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "CORONA-ALARMA"
   ]
@@ -3472,7 +3742,7 @@
   "altura": {
    "valor": [
     1.34,
-    1.5
+    1.76
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -3523,6 +3793,12 @@
     "fuente": "jpm22",
     "margen": 0.15
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "281805",
@@ -3594,7 +3870,13 @@
      1.7
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "875400",
@@ -3657,7 +3939,13 @@
      2.8
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "383805",
@@ -3722,7 +4010,13 @@
      2.5
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "390805",
@@ -3771,7 +4065,7 @@
   },
   "altura": {
    "valor": [
-    1.7,
+    2.52,
     3.2
    ],
    "certeza": "estimado",
@@ -3788,7 +4082,13 @@
      3.2
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "384805",
@@ -3852,7 +4152,13 @@
      2.7
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "385610",
@@ -3915,7 +4221,13 @@
      2.68
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "388805",
@@ -3987,7 +4299,13 @@
      2.27
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "290805",
@@ -4070,6 +4388,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "934805",
@@ -4155,6 +4479,12 @@
    }
   },
   "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "290805",
    "CORONA-ALARMA"
@@ -4238,6 +4568,12 @@
    }
   },
   "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "283805",
    "INTERMEDIA-ALARMA"
@@ -4308,7 +4644,13 @@
      5.4
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "416805",
@@ -4375,7 +4717,13 @@
      3.5
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "419805",
@@ -4443,7 +4791,13 @@
      3.6
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "934805",
@@ -4493,7 +4847,7 @@
   },
   "altura": {
    "valor": [
-    5.62,
+    5.08,
     5.78
    ],
    "certeza": "estimado",
@@ -4582,6 +4936,12 @@
     "nota": "Dirección medida; distancia ajustada a los dientes"
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "254805",
    "290805"
@@ -4635,8 +4995,8 @@
   },
   "altura": {
    "valor": [
-    1.9,
-    5.26
+    2.0,
+    5.24
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4690,6 +5050,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "934805",
@@ -4761,6 +5127,12 @@
     ]
    }
   ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "254805"
   ]
@@ -4829,7 +5201,13 @@
      4.9
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "942805",
@@ -4895,7 +5273,13 @@
      1.68
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "943805",
@@ -4961,7 +5345,13 @@
      2.0
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "944805",
@@ -5025,7 +5415,13 @@
      1.82
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "945805",
@@ -5091,7 +5487,13 @@
      1.98
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "946805",
@@ -5157,7 +5559,13 @@
      2.36
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "947805",
@@ -5223,7 +5631,13 @@
      1.8
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "948805",
@@ -5272,7 +5686,7 @@
   },
   "altura": {
    "valor": [
-    0.74,
+    0.76,
     0.98
    ],
    "certeza": "estimado",
@@ -5306,6 +5720,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "950805",
@@ -5377,7 +5797,13 @@
      0.72
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "950805",
@@ -5460,6 +5886,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "803805",
@@ -5544,6 +5976,12 @@
    }
   },
   "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "948805",
    "954805"
@@ -5651,6 +6089,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "8608991",
    "CONEXION-ALARMA"
@@ -5739,6 +6183,12 @@
    "fuente": "criterio",
    "nota": "El aro visible queda por encima de la esfera"
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "954805"
   ]
@@ -5823,6 +6273,12 @@
    "valor": 0.4,
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -5873,8 +6329,8 @@
   },
   "altura": {
    "valor": [
-    2.4,
-    4.2
+    2.3,
+    3.7
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -5894,6 +6350,12 @@
    "valor": 6,
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -5960,7 +6422,13 @@
      2.9
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "285690",
@@ -6046,6 +6514,12 @@
     "margen": 0.004
    }
   },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "engranaCon": [
    "505690"
   ]
@@ -6114,7 +6588,13 @@
      5.55
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "505690",
@@ -6166,7 +6646,7 @@
   "altura": {
    "valor": [
     5.38,
-    5.98
+    5.95
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6214,6 +6694,12 @@
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
    }
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
    "285690"
@@ -6287,6 +6773,12 @@
    "valor": 0.45,
    "certeza": "estimado",
    "fuente": "criterio"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "rubies": {
    "valor": 1,
@@ -6363,6 +6855,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -6430,7 +6928,13 @@
      6.5
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "835610",
@@ -6498,7 +7002,13 @@
      6.36
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "838690",
@@ -6565,7 +7075,13 @@
      5.8
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "500808",
@@ -6609,7 +7125,7 @@
   },
   "altura": {
    "valor": [
-    6.52,
+    6.42,
     7.02
    ],
    "certeza": "estimado",
@@ -6637,7 +7153,13 @@
     ]
    }
   ],
-  "propiaDel17": true
+  "propiaDel17": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "014223",
@@ -6706,7 +7228,13 @@
      6.06
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "014244",
@@ -6775,7 +7303,13 @@
      2.95
     ]
    }
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "014285",
@@ -6835,6 +7369,12 @@
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 2,
    "certeza": "documentado",
@@ -6893,6 +7433,12 @@
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "documentado",
@@ -6951,6 +7497,12 @@
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "documentado",
@@ -7014,7 +7566,13 @@
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": []
+  "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "491400",
@@ -7063,7 +7621,7 @@
   "altura": {
    "valor": [
     -0.25,
-    0.0
+    0
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -7085,6 +7643,12 @@
    "valor": 0.25,
    "certeza": "documentado",
    "fuente": "guia"
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -7149,6 +7713,12 @@
    "certeza": "medido",
    "fuente": "guia-p19",
    "margen": 0.1
+  },
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   }
  },
  {
@@ -7211,7 +7781,13 @@
   "cuerpos": [],
   "sujeta": [
    "345470"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022250",
@@ -7273,7 +7849,13 @@
   "cuerpos": [],
   "sujeta": [
    "839805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022251",
@@ -7335,7 +7917,13 @@
   "cuerpos": [],
   "sujeta": [
    "381610"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022254",
@@ -7397,7 +7985,13 @@
   "cuerpos": [],
   "sujeta": [
    "946805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022256",
@@ -7463,7 +8057,13 @@
   "cuerpos": [],
   "sujeta": [
    "161805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022257",
@@ -7545,7 +8145,13 @@
    "883805",
    "195806",
    "947805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022266",
@@ -7602,7 +8208,13 @@
   "cuerpos": [],
   "sujeta": [
    "952805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022268",
@@ -7672,7 +8284,13 @@
   "cuerpos": [],
   "sujeta": [
    "191805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022365",
@@ -7734,7 +8352,13 @@
   "cuerpos": [],
   "sujeta": [
    "941805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022450",
@@ -7809,7 +8433,13 @@
   "sujeta": [
    "112806",
    "171805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022455",
@@ -7866,7 +8496,13 @@
   "cuerpos": [],
   "sujeta": [
    "ESFERA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022458",
@@ -7928,7 +8564,13 @@
   "cuerpos": [],
   "sujeta": [
    "500808"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022462",
@@ -7990,7 +8632,13 @@
   "cuerpos": [],
   "sujeta": [
    "285690"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022464",
@@ -8052,7 +8700,13 @@
   "cuerpos": [],
   "sujeta": [
    "942805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022466",
@@ -8114,7 +8768,13 @@
   "cuerpos": [],
   "sujeta": [
    "934805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022474",
@@ -8171,7 +8831,13 @@
   "cuerpos": [],
   "sujeta": [
    "808805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022573",
@@ -8233,7 +8899,13 @@
   "cuerpos": [],
   "sujeta": [
    "867805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022574",
@@ -8295,7 +8967,13 @@
   "cuerpos": [],
   "sujeta": [
    "803805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022575",
@@ -8357,7 +9035,13 @@
   "cuerpos": [],
   "sujeta": [
    "290805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022662",
@@ -8419,7 +9103,13 @@
   "cuerpos": [],
   "sujeta": [
    "388805"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "022776",
@@ -8489,7 +9179,13 @@
   "cuerpos": [],
   "sujeta": [
    "835610"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023150",
@@ -8542,7 +9238,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023151",
@@ -8599,7 +9301,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023155",
@@ -8648,7 +9356,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023168",
@@ -8697,7 +9411,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023169",
@@ -8746,7 +9466,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "023177",
@@ -8803,7 +9529,13 @@
   "cuerpos": [],
   "sujeta": [
    "PLATINA"
-  ]
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
  },
  {
   "ref": "011145",
@@ -8855,6 +9587,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 2,
    "certeza": "documentado",
@@ -8912,6 +9650,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "documentado",
@@ -8969,6 +9713,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "documentado",
@@ -9026,6 +9776,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 1,
    "certeza": "documentado",
@@ -9083,6 +9839,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 2,
    "certeza": "documentado",
@@ -9140,6 +9902,12 @@
    "nota": "Encastrado en la pieza que lo lleva"
   },
   "cuerpos": [],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
   "rubies": {
    "valor": 2,
    "certeza": "documentado",
