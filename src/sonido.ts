@@ -1,6 +1,6 @@
 import type { Datos } from './datos';
 
-/** Timbre y tictac sintetizados. Los tonos están medidos en el vídeo 3; su reparto y su caída son de oído. */
+/** Timbre y tictac sintetizados. Los tonos del timbre están medidos en el vídeo 3; su reparto, su caída y todo el tictac son inventados. */
 export class Sonido {
   activo = false;
   private ctx?: AudioContext; private salida?: AudioNode; private golpe?: AudioBuffer; private tic?: AudioBuffer;

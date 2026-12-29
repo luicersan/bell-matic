@@ -1,4 +1,4 @@
-import { ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, OrthographicCamera, PerspectiveCamera, Raycaster, Scene, Vector2, Vector3, WebGLRenderer } from 'three';
+import { ACESFilmicToneMapping, AmbientLight, Color, DirectionalLight, OrthographicCamera, PerspectiveCamera, Raycaster, Scene, Spherical, Vector2, Vector3, WebGLRenderer } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Ventana } from '../juez/contrato';
 import { Aspecto, type Criterio, objetoDe } from './aspecto';
@@ -12,7 +12,7 @@ import { siembraCurvas } from './mecanismos';
 import { crearModelo, siembraObra } from './modelo';
 import { desempaqueta } from './paquete';
 import { type Recorrido, RECORRIDOS } from './recorridos';
-import { type Boton, crearSimulacion, type Mandos, type Modo } from './simulacion';
+import { type Boton, crearSimulacion, type Mandos, type Modo, type Reloj } from './simulacion';
 import { Sonido } from './sonido';
 
 declare global { interface Window { bellmatic: Ventana } }
@@ -32,14 +32,15 @@ async function descarga(): Promise<void> {
 
 function arranca(): void {
   const lienzo = el<HTMLCanvasElement>('lienzo'), pinta = new WebGLRenderer({ canvas: lienzo, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  const estrecho = matchMedia('(max-width: 760px)');
+  const estrecho = matchMedia('(max-width: 760px) and (max-aspect-ratio: 5/4)'), bajo = matchMedia('(max-height: 480px)');
   pinta.setPixelRatio(Math.min(devicePixelRatio, 2)); pinta.toneMapping = ACESFilmicToneMapping; pinta.toneMappingExposure = 0.95;
   const escena = new Scene(); escena.background = new Color(0x15181c);
   escena.environment = estudio(pinta); escena.environmentIntensity = 0.85;
   escena.add(new AmbientLight(0xffffff, 0.12));
   for (const [x, y, z, i] of [[-18, 24, -26, 0.55], [-18, 24, 26, 0.55]] as const) { const l = new DirectionalLight(0xfff3e0, i); l.position.set(x, y, z); escena.add(l); }
 
-  const sim = crearSimulacion(datos, 10 * 3600 + 8 * 60), modelo = crearModelo(datos), exterior = crearExterior(datos, modelo), aspecto = new Aspecto(datos, modelo, exterior), sonido = new Sonido(datos);
+  let sim = crearSimulacion(datos, 10 * 3600 + 8 * 60);
+  const modelo = crearModelo(datos), exterior = crearExterior(datos, modelo), aspecto = new Aspecto(datos, modelo, exterior), sonido = new Sonido(datos);
   escena.add(modelo.raiz); sim.ponerCalendario(1, 3); aspecto.exteriorVisible(); exterior.segundero.visible = false; // como en la foto: miércoles 1
 
   const camara = new PerspectiveCamera(28, 1, 0.5, 400), orbita = new OrbitControls(camara, lienzo), vuelo = new Vuelo(camara, orbita);
@@ -54,8 +55,9 @@ function arranca(): void {
   const hueco = (): { x: number; y: number; dx: number; dy: number } => {
     const w = innerWidth, h = innerHeight, guiado = document.body.classList.contains('guiado'), alto = (id: string): number => { const e = el(id); return e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed' ? 0 : e.offsetHeight; };
     if (estrecho.matches) { const abajo = Math.max(guiado ? alto('guia') : alto('mesa'), guiado ? 0 : alto('ficha')), arriba = 56; return { x: 1, y: (h - abajo - arriba) / h, dx: 0, dy: (abajo - arriba) / 2 }; }
+    if (guiado && h <= 480) { const izq = el('guia').offsetWidth + 24; return { x: (w - izq) / w, y: (h - 50) / h, dx: -izq / 2, dy: -20 }; }
     if (guiado) { const abajo = alto('guia') + 60, arriba = 50; return { x: 1, y: (h - abajo - arriba) / h, dx: 0, dy: (abajo - arriba) / 2 }; }
-    const izq = panel ? 352 : 0, der = el('ficha').hidden ? 0 : 336; return { x: (w - izq - der) / w, y: (h - 70) / h, dx: (der - izq) / 2, dy: 0 };
+    const izq = panel ? el('mesa').offsetWidth + 16 : 0, der = el('ficha').hidden ? 0 : el('ficha').offsetWidth + 16; return { x: (w - izq - der) / w, y: (h - 70) / h, dx: (der - izq) / 2, dy: 0 };
   };
   const encuadra = (deprisa = false): void => { const k = aspecto.despiece; vuelo.mira(k > 0.3 ? 'perfil' : lado, k > 0.3 ? [0, 0, 5 * k] : undefined, (exterior.caja.visible ? 46 : 36) + 40 * k, hueco(), deprisa); };
   addEventListener('resize', talla);
@@ -64,7 +66,7 @@ function arranca(): void {
   const pestanas = [...document.querySelectorAll<HTMLButtonElement>('#pestanas button')];
   const abre = (cual: string | undefined): void => {
     panel = cual; for (const b of pestanas) { const si = b.dataset.panel === cual; b.setAttribute('aria-expanded', String(si)); el(`panel-${b.dataset.panel}`).hidden = !si; }
-    document.body.classList.toggle('abierto', !!cual); if (cual && estrecho.matches) cierraFicha(); talla();
+    document.body.classList.toggle('abierto', !!cual); if (cual && (estrecho.matches || bajo.matches)) cierraFicha(); talla();
   };
   for (const b of pestanas) b.addEventListener('click', () => { abre(panel === b.dataset.panel ? undefined : b.dataset.panel); });
   const radios = (grupo: string, f: (v: string) => void): void => { el(grupo).addEventListener('change', (e) => { f((e.target as HTMLInputElement).value); }); };
@@ -78,10 +80,17 @@ function arranca(): void {
   };
 
   // ---- marcha
-  let marcha = true, velocidad = 1;
-  const ponMarcha = (si: boolean): void => { marcha = si; el('marcha').textContent = si ? 'Pausa' : 'Marcha'; }, ponVelocidad = (v: number): void => { velocidad = v; marca('velocidad', String(v)); };
-  el('marcha').addEventListener('click', () => { ponMarcha(!marcha); });
-  radios('velocidad', (v) => { velocidad = Number(v); });
+  let marcha = true, velocidad = 1, frenada = 0, golpes = 0, alternancias = 0;
+  const ponMarcha = (si: boolean): void => { marcha = si; for (const b of ['marcha', 'guia-pausa']) el(b).textContent = si ? 'Pausa' : 'Marcha'; }, ponVelocidad = (v: number): void => { velocidad = v; marca('velocidad', String(v)); };
+  for (const b of ['marcha', 'guia-pausa']) el(b).addEventListener('click', () => { ponMarcha(!marcha); });
+  radios('velocidad', (v) => { velocidad = Number(v); frenada = 0; });
+  /** A más velocidad que la real, la alarma pasaría en un parpadeo: el reloj frena mientras suena y luego recupera su ritmo. */
+  const pasoDe = (dt: number): number => {
+    const e = sim.estado(), a = e.alarma; if (frenada && !a.sonando) { velocidad = frenada; frenada = 0; }
+    if (velocidad <= 1 || !a.armada || a.cuerda <= 0) return dt * velocidad;
+    const falta = ((a.hora * 3600 - e.tiempo) % 43200 + 43200) % 43200; if (!a.sonando && falta > dt * velocidad) return dt * velocidad;
+    frenada = velocidad; velocidad = 1; return a.sonando ? dt : falta + 0.01;
+  };
   const horaEntrada = el<HTMLInputElement>('pon-hora');
   horaEntrada.addEventListener('change', () => { const [h, m] = horaEntrada.value.split(':').map(Number); if (h !== undefined && m !== undefined && !Number.isNaN(h + m)) sim.ponerHora(Math.floor(sim.estado().tiempo / 86400) * 86400 + h * 3600 + m * 60); });
   const ponModo = (m: Modo): void => { sim.modo(m); marca('modo', m); (el('rotor') as HTMLButtonElement).disabled = m === 'muñeca'; };
@@ -96,12 +105,12 @@ function arranca(): void {
     el('gira-menos').textContent = e.corona === 1 ? 'Girar en vacío' : 'Atrasar'; el('gira-mas').textContent = e.corona === 1 ? 'Dar cuerda' : 'Adelantar'; (el('gira-mas') as HTMLButtonElement).disabled = e.corona === 1 && e.boton === 'fuera';
   };
   const pulsa = (b: Boton): void => { sim.boton(b); vuelve = b === 'fondo' ? 0.9 : 0; refresca(); }, saca = (c: 1 | 2 | 3): void => { sim.corona(c); refresca(); };
-  radios('boton', (b) => { pulsa(b as Boton); }); radios('corona', (c) => { saca(Number(c) as 1 | 2 | 3); });
+  radios('boton', (b) => { pulsa(b as Boton); }); el('fondo').addEventListener('click', () => { pulsa('fondo'); }); radios('corona', (c) => { saca(Number(c) as 1 | 2 | 3); });
   // En la 3.ª posición, girar en sentido horario atrasa las agujas
   const RITMO = { 1: 0.9, 2: 0.35, 3: 0.6 } as const, gira = (s: number) => (dt: number): void => { const c = sim.estado().corona; sim.girarCorona((c === 3 ? -s : s) * RITMO[c] * dt); if (c === 1 && s > 0) vista.cuerda = 1; };
   mantiene('gira-mas', gira(1)); mantiene('gira-menos', gira(-1));
-  const caja = el<HTMLInputElement>('sonido'), ponSonido = (si: boolean): void => { caja.checked = si; if (si) void sonido.enciende(); else sonido.apaga(); };
-  caja.addEventListener('change', () => { ponSonido(caja.checked); });
+  const cajas = [el<HTMLInputElement>('sonido'), el<HTMLInputElement>('guia-sonido')], ponSonido = (si: boolean): void => { for (const c of cajas) c.checked = si; if (si) void sonido.enciende(); else sonido.apaga(); };
+  for (const c of cajas) c.addEventListener('change', () => { ponSonido(c.checked); });
   el('prueba').addEventListener('click', () => { ponSonido(true); ponMarcha(true); ponVelocidad(1); saca(1); pulsa('fuera'); sim.ajustarAlarma(((sim.estado().tiempo + 1.2) / 3600) % 12, 1); });
 
   // ---- vista
@@ -121,7 +130,7 @@ function arranca(): void {
   const cierraFicha = (): void => { if (el('ficha').hidden && !elegida) return; elegida = undefined; el('ficha').hidden = true; aspecto.elige(undefined); aspecto.aisla(undefined); talla(); };
   const elige = (ref: string | undefined): void => {
     if (!ref) { cierraFicha(); return; }
-    elegida = ref; if (estrecho.matches) abre(undefined); el('ficha').hidden = false; el('ficha').scrollTop = 0; pintaFicha(el('ficha-datos'), datos, ref, elige);
+    elegida = ref; if (estrecho.matches || bajo.matches) abre(undefined); el('ficha').hidden = false; el('ficha').scrollTop = 0; pintaFicha(el('ficha-datos'), datos, ref, elige);
     aspecto.elige(ref); if (aspecto.aisladas) aspecto.aisla(vecinas(ref)); el('aisla').textContent = aspecto.aisladas ? 'Ver todas' : 'Aislar'; talla();
   };
   const vecinas = (ref: string): string[] => [ref, ...pieza(datos, ref).engranaCon ?? []];
@@ -148,35 +157,45 @@ function arranca(): void {
   const visible = (o: { visible: boolean; parent: unknown }): boolean => { for (let q: typeof o | null = o; q; q = q.parent as typeof o | null) if (!q.visible) return false; return true; };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (guia) sale(); else cierraFicha(); } });
 
+  // Con el teclado, las flechas giran la escena alrededor de su centro
+  lienzo.addEventListener('keydown', (e) => {
+    const g = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key]; if (!g) return; e.preventDefault();
+    const s = new Spherical().setFromVector3(camara.position.clone().sub(orbita.target)); s.theta += g[0] * 0.12; s.phi += g[1] * 0.12; camara.position.setFromSpherical(s.makeSafe()).add(orbita.target);
+  });
+
   // ---- recorridos
-  let guia: { r: Recorrido; i: number; velocidad: number } | undefined;
+  let guia: { r: Recorrido; i: number; velocidad: number; marcha: boolean; sim: Reloj; luego?: { segundos: number; haz: (s: Reloj) => void } } | undefined;
+  /** El recorrido usa su propio reloj: al salir, el del usuario sigue como estaba. */
+  const cambiaReloj = (s: Reloj): void => { sim = s; const e = s.estado(); golpes = e.alarma.golpes; alternancias = e.alternancias; frenada = 0; vuelve = 0; };
   const paso = (i: number): void => {
     if (!guia) return; const s = guia.r.pasos[i]; if (!s) { sale(); return; } guia.i = i;
     el('guia-donde').textContent = `${guia.r.nombre} · ${i + 1} de ${guia.r.pasos.length}`; el('guia-titulo').textContent = s.titulo; el('guia-texto').textContent = s.texto;
     (el('guia-antes') as HTMLButtonElement).disabled = i === 0; el('guia-despues').textContent = i + 1 === guia.r.pasos.length ? 'Terminar' : 'Siguiente';
-    s.prepara?.(sim); vuelve = sim.estado().boton === 'fondo' ? 1.6 : 0; ponModo(sim.estado().modo); refresca(); ponVelocidad(s.velocidad); ponMarcha(true); aspecto.aisla(s.piezas); talla(); lado = s.lado; vuelo.mira(s.lado, s.centro, s.ancho ?? 34, hueco());
+    guia.luego = s.luego && { ...s.luego }; s.prepara?.(sim); vuelve = sim.estado().boton === 'fondo' ? 1.6 : 0; ponModo(sim.estado().modo); refresca(); ponVelocidad(s.velocidad); ponMarcha(true); aspecto.aisla(s.piezas); talla(); lado = s.lado; vuelo.mira(s.lado, s.centro, s.ancho ?? 34, hueco());
   };
-  const entra = (r: Recorrido): void => { cierraFicha(); quiere = 0; deslizador.value = '0'; guia = { r, i: 0, velocidad }; document.body.classList.add('guiado'); el('guia').hidden = false; paso(0); el('guia-despues').focus(); };
-  const sale = (): void => { if (!guia) return; ponVelocidad(guia.velocidad); guia = undefined; document.body.classList.remove('guiado'); el('guia').hidden = true; aspecto.aisla(undefined); talla(); encuadra(); };
+  const entra = (r: Recorrido): void => { cierraFicha(); quiere = 0; deslizador.value = '0'; guia = { r, i: 0, velocidad: frenada || velocidad, marcha, sim };
+    const e = sim.estado(), otro = crearSimulacion(datos, e.tiempo); otro.ponerCalendario(e.calendario.fecha, e.calendario.dia); cambiaReloj(otro); document.body.classList.add('guiado'); el('guia').hidden = false; paso(0); el('guia-despues').focus(); };
+  const sale = (): void => { if (!guia) return; cambiaReloj(guia.sim); ponVelocidad(guia.velocidad); ponMarcha(guia.marcha); marca('modo', sim.estado().modo); (el('rotor') as HTMLButtonElement).disabled = sim.estado().modo === 'muñeca'; refresca(); guia = undefined; document.body.classList.remove('guiado'); el('guia').hidden = true; aspecto.aisla(undefined); talla(); encuadra(); };
   for (const r of RECORRIDOS) { const li = nodo('li'), b = nodo('button'); b.type = 'button'; b.append(nodo('span', r.nombre), nodo('small', r.resumen)); b.addEventListener('click', () => { entra(r); }); li.append(b); el('recorridos').append(li); }
   el('guia-antes').addEventListener('click', () => { if (guia) paso(guia.i - 1); }); el('guia-despues').addEventListener('click', () => { if (guia) paso(guia.i + 1); }); el('guia-cierra').addEventListener('click', sale);
 
   // ---- bucle
   const dos = (n: number): string => String(Math.floor(n)).padStart(2, '0'), escribe = (id: string, t: string): void => { const e = el(id); if (e.textContent !== t) e.textContent = t; };
   const hacia = (x: number, a: number, v: number): number => (x < a ? Math.min(a, x + v) : Math.max(a, x - v));
-  let antes = performance.now(), golpes = 0, alternancias = 0;
+  let antes = performance.now();
   const cuadro = (ahora: number): void => {
     // El primer cuadro puede traer una marca anterior al arranque, y un tirón de la pestaña no debe convertirse en un salto del reloj
     const dt = Math.min(0.1, Math.max(0, ahora - antes) / 1000); antes = ahora;
     if (!foto) {
-      for (const f of pulsados.values()) f(dt); if (marcha) sim.avanzar(dt * velocidad);
+      for (const f of pulsados.values()) f(dt); if (marcha) sim.avanzar(pasoDe(dt));
+      if (guia?.luego && marcha && (guia.luego.segundos -= dt) <= 0) { guia.luego.haz(sim); delete guia.luego; refresca(); }
       if (vuelve > 0 && (vuelve -= dt) <= 0) { sim.boton('dentro'); refresca(); }
     }
     const meta = sim.mandos(); vista.corona = hacia(vista.corona, meta.corona, dt * 3); vista.boton = hacia(vista.boton, meta.boton, dt * 3.5); vista.cuerda = hacia(vista.cuerda, pulsados.has(el('gira-mas')) && meta.corona === 1 ? 1 : 0, dt * 6);
     const e = sim.estado(foto ? meta : vista); modelo.colocar(e); exterior.coloca(e); aspecto.muelles(e);
     if (abierto !== quiere) { abierto = hacia(abierto, quiere, dt * 1.6); aspecto.despieza(abierto); } if (encuadraDespues > 0 && (encuadraDespues -= dt) <= 0) encuadra();
     if (marcha && velocidad <= 1) { if (e.alarma.golpes > golpes) sonido.golpes(e.alarma.golpes - golpes, dt); else if (e.alternancias > alternancias && !e.alarma.sonando) sonido.tictac(e.alternancias % 2 === 0); } golpes = e.alarma.golpes; alternancias = e.alternancias;
-    const t = ((e.tiempo % 86400) + 86400) % 86400, a = e.alarma; escribe('hora', `${dos(t / 3600)}:${dos(t / 60 % 60)}:${dos(t % 60)}`); escribe('fecha', `${DIAS[e.calendario.dia]} ${e.calendario.fecha}${a.sonando ? ' · sonando' : a.armada && a.cuerda > 0 ? ' · alarma armada' : ''}`);
+    const t = ((e.tiempo % 86400) + 86400) % 86400, a = e.alarma; escribe('hora', `${dos(t / 3600)}:${dos(t / 60 % 60)}:${dos(t % 60)}`); escribe('fecha', `${DIAS[e.calendario.dia]} ${e.calendario.fecha}${a.sonando ? (frenada ? ' · sonando, a velocidad real' : ' · sonando') : a.armada && a.cuerda > 0 ? ' · alarma armada' : ''}`);
     if (panel === 'marcha') { el<HTMLMeterElement>('cuerda').value = e.cuerda; escribe('cuerda-texto', e.enMarcha ? `${Math.round(e.cuerda * datos.calibre.reservaHoras.valor)} h` : 'Parado'); if (document.activeElement !== horaEntrada) { const v = `${dos(t / 3600)}:${dos(t / 60 % 60)}`; if (horaEntrada.value !== v) horaEntrada.value = v; } }
     if (panel === 'mandos') { const m = Math.round(a.hora * 60) % 720; escribe('alarma-hora', `${Math.floor(m / 60) || 12}:${dos(m % 60)}`); el<HTMLMeterElement>('alarma-cuerda').value = a.cuerda; escribe('alarma-texto', a.sonando ? 'Sonando' : a.cuerda > 0 ? `${Math.round(a.cuerda * 100)} % de cuerda` : 'Sin cuerda'); }
     vuelo.avanza(dt); orbita.update(); pinta.render(escena, foto ?? camara); requestAnimationFrame(cuadro);

@@ -1,11 +1,11 @@
 import { Color, type Group, type Mesh, type MeshStandardMaterial, type Object3D } from 'three';
 import type { Modelo, PiezaEscena } from '../juez/contrato';
-import { type Certeza, type Datos, pieza, type Pieza } from './datos';
+import { type Certeza, type Datos, dientes, pieza, type Pieza } from './datos';
 import type { Exterior } from './exterior';
 import { CERTEZAS, type Torsion } from './materiales';
 import type { EstadoReloj } from './simulacion';
 
-export type Criterio = 'metal' | 'dientes' | 'planta' | 'altura';
+export type Criterio = 'metal' | 'dientes' | 'posicion' | 'forma' | 'altura';
 /** Capas en el orden en que se quitan por el lado de los puentes y, al final, las de la esfera. */
 export const CAPAS = ['automático', 'puentes', 'cuerda de alarma', 'rodaje', 'escape', 'platina', 'corona', 'minutería', 'alarma', 'calendario', 'rubíes', 'tornillos', 'tubos', 'caja'];
 
@@ -18,7 +18,10 @@ export class Aspecto {
   private ocultas = new Set<string>(); private solo: Set<string> | undefined; private elegida: string | undefined; private abierto = 0;
   private readonly espirales: { t: Torsion; ref: string }[] = [];
 
+  /** Vueltas del barrilete en toda la reserva: una vuelta del centro por hora. */
+  private readonly vueltas: number;
   constructor(d: Datos, modelo: Modelo, private readonly exterior: Exterior) {
+    this.vueltas = d.calibre.reservaHoras.valor * dientes(d, { ref: '224805', parte: 'pinon' }) / dientes(d, { ref: '205805', parte: 'rueda' });
     // Un tornillo o un tubo se oculta con la pieza que sujeta o que lo lleva
     const existe = (r: string): boolean => d.piezas.some((q) => q.ref === r);
     this.piezas = modelo.piezas.map((p) => {
@@ -53,7 +56,7 @@ export class Aspecto {
     for (const { t, ref } of this.espirales) {
       const g = (r: string): number => e.angulos[r] ?? 0;
       if (ref === '310470') { t.dentro.value = 0; t.fuera.value = -g(ref); }
-      if (ref === '401805') { t.fuera.value = 0; t.dentro.value = -2 * Math.PI * 5 * (1 - e.cuerda); }
+      if (ref === '401805') { t.fuera.value = 0; t.dentro.value = -2 * Math.PI * this.vueltas * (1 - e.cuerda); }
       if (ref === '416805') { t.dentro.value = 0; t.fuera.value = -g(ref); }
     }
   }
@@ -74,7 +77,8 @@ export class Aspecto {
   criterio: Criterio = 'metal';
   colorea(c: Criterio): void { this.criterio = c; this.pinta(); }
   certeza(p: Pieza): Certeza | undefined {
-    if (this.criterio === 'planta') return p.posicion.certeza;
+    if (this.criterio === 'posicion') return p.posicion.certeza;
+    if (this.criterio === 'forma') return p.formaCuerpos.certeza;
     if (this.criterio === 'altura') return p.altura.certeza;
     const orden: Certeza[] = ['documentado', 'medido', 'deducido', 'estimado'], v = Object.values(p.dientes ?? {}).map((z) => orden.indexOf(z.certeza)); return v.length ? orden[Math.max(...v)] : undefined;
   }

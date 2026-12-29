@@ -91,11 +91,18 @@ function contorno(d: Datos, p: Pieza): Region {
   return resta(une(pasa(k.contorno)), une(...k.agujeros.map(pasa)));
 }
 
+/** Latón a la vista en las fotos: tercera y segundos (jpm16) y aro del volante (jpm12, b7021-20). Las demás ruedas que se ven son grises. La de centro y el anillo, supuestos. */
+const LATON = ['224805', '231660', '241805', '8608991'];
+/** Rueda de sierra: la cara recta de cada diente mira hacia atrás, que es por donde la empujan los ganchos. Hondura dibujada: medio paso. */
+function sierra(z: number, r: number): Region {
+  const paso = VUELTA / z, ri = r * (1 - paso / 2); return [Array.from({ length: z }, (_, i) => [polar(ri, i * paso), polar(r, (i + 1) * paso)]).flat()];
+}
+
 function metal(p: Pieza, c: Cuerpo): Metal {
   if (c.rubi || p.capa === 'rubíes') return 'rubi';
   if (c.tipo === 'espiral') return 'muelle';
   if (p.vaciado) return 'niquel';
-  return p.capa === 'tubos' || (c.parte === 'rueda' && !['251805', '205805', '285690', '290805', '801805', '870805', 'RUEDA-DIA', '282805', '283805'].includes(p.ref)) ? 'laton' : 'acero';
+  return p.ref === '310470' || (c.parte === 'rueda' && LATON.includes(p.ref)) ? 'laton' : 'acero';
 }
 
 /** Dientes triangulares hacia dentro, como los del disco de fecha. */
@@ -117,7 +124,11 @@ export function forma(d: Datos, p: Pieza, unidad: number, fase: (parte: string) 
     const n = c.parte ? p.dientes?.[c.parte]?.valor ?? 0 : 0, g = c.parte ? fase(c.parte) : 0, r = c.radio ?? 0;
     let area: Region, gira = false;
     switch (c.tipo) {
-      case 'disco': area = corona(r, c.interior); break;
+      case 'disco': {
+        // Una rueda con dientes contados pero sin módulo no engrana con otra: es la de sierra
+        const zs = p.dientes?.rueda?.valor, borde = zs && !p.modulos?.rueda && !p.cuerpos.some((k) => k.parte === 'rueda' || (k.radio ?? 0) > r);
+        area = borde ? sierra(zs, r) : corona(r, c.interior); gira = !!borde; break;
+      }
       case 'engrane': area = engrane(d, p, c, g); gira = true; break;
       case 'estrella': area = estrella(n, r, g); gira = true; break;
       case 'puntas': area = puntas(n, c.exterior ?? 0, c.interior ?? 0, c.ancho ?? 0, g); gira = true; break;

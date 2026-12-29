@@ -68,3 +68,20 @@ describe('automático', () => {
     const b = crearSimulacion(datos); b.avanzar(R + 5000); expect(b.estado().tiempo).toBeCloseTo(R + 5000, 3); expect(b.estado().cuerda).toBeGreaterThan(0.5);
   });
 });
+
+describe('atrasar las agujas', () => {
+  const gira = (s: ReturnType<typeof crearSimulacion>, hasta: number): void => { for (let i = 0; i < 20000 && Math.abs(s.estado().tiempo - hasta) > 60; i++) s.girarCorona(s.estado().tiempo < hasta ? -0.002 : 0.002); };
+  it('ir y venir entre las 21:30 y la 1:15 adelanta el día cada vez, como dice la guía', () => {
+    const s = crearSimulacion(datos); s.ponerHora(21.5 * H); s.ponerCalendario(10, 2); s.corona(3); const dias: number[] = [];
+    for (let i = 0; i < 3; i++) { gira(s, 25.25 * H); dias.push(s.estado().calendario.dia); gira(s, 21.5 * H); expect(s.estado().calendario.dia).toBe(dias.at(-1)); }
+    expect(dias).toEqual([3, 4, 5]); expect(s.estado().calendario.fecha).toBe(13);
+  });
+  it('un retroceso corto no adelanta nada al volver', () => {
+    const s = crearSimulacion(datos); s.ponerHora(24.2 * H); s.ponerCalendario(10, 2); s.corona(3); gira(s, 23.5 * H); expect(s.estado().calendario.fecha).toBe(10); gira(s, 24.3 * H); expect(s.estado().calendario.fecha).toBe(10);
+  });
+  it('mover la corona mientras suena no gasta la cuerda en silencio', () => {
+    const s = crearSimulacion(datos); s.ponerHora(8 * H - 0.5); s.ajustarAlarma(8, 1); s.corona(3); s.avanzar(1.5); const a = s.estado().alarma;
+    for (let i = 0; i < 60; i++) { s.girarCorona(-0.0001); s.avanzar(1 / 60); } const b = s.estado().alarma;
+    expect(b.sonando).toBe(true); expect(b.golpes - a.golpes).toBeGreaterThan(40); expect((a.cuerda - b.cuerda) * TOTAL).toBeCloseTo(b.golpes - a.golpes, -0.5);
+  });
+});

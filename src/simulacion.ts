@@ -84,6 +84,19 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
   let masFecha = 0, masDia = 0, hAlarma = 6, quedan = 0, sonados = 0, psi = reposo, psiAntes = reposo, dadas = 0, boton: Boton = 'fuera', corona: 1 | 2 | 3 = 1;
   let tija = 0, tijaFija = 0, oI = 0, oS = 0, bI = 0, bS = 0, ref957 = 0, sonando = false;
   const armada = (): boolean => boton === 'fuera';
+  // El dedo de fecha solo arrastra en un sentido (guía, pág. 3): al atrasar las agujas, los discos se quedan donde están.
+  // Mientras el dedo sigue delante del diente siguiente está libre; cuando queda detrás, puede volver a empujar.
+  const tramo = c.tramo / 15, SALTO_DIA = d.calibre.dia.salto.valor - 24; let libreFecha = NaN, libreDia = NaN;
+  /** Horas antes del salto en las que el dedo toca ya el diente, según la curva. */
+  const toca = (curva: readonly number[]): number => { let x = 0; while (x < 1 && lee(curva, x) < 0.01) x += 0.002; return tramo * (1 - x); };
+  const TOCA_FECHA = toca(c.fecha), TOCA_DIA = toca(c.dia);
+  const suelto = (h: number, k: number, antes: number): boolean => h < 24 * k && h >= 24 * k - antes;
+  /** Saltos que no se deshacen al pasar de la hora `a` a la `b`, anterior, y medianoche ante la que queda libre el dedo. */
+  const atras = (a: number, b: number, k0: number, antes: number): [number, number] => {
+    let mas = 0, k1 = suelto(a, k0, antes) ? k0 : NaN; if (suelto(a, k0, antes) && b < 24 * k0 - antes) { mas++; k1 = NaN; }
+    for (let k = Math.floor(a / 24); 24 * k > b; k--) if (b < 24 * k - antes) mas++; else k1 = k;
+    return [mas, k1];
+  };
 
   const andadoDe = (t: number): { n: number; entero: number; avance: number; andado: number } => { const n = t * porSegundo, entero = Math.floor(n), avance = suave((n - entero) / impulso); return { n, entero, avance, andado: (entero + avance) / porSegundo }; };
   /** Grados que ha pasado la rueda de horas desde la hora de la alarma. */
@@ -151,12 +164,12 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
 
     // Minutería y calendario
     const reloj = andado + desfase, h = reloj / HORA; tren(minuteria, -VUELTA * h); angulos['556805'] = angulos['867805'] ?? 0;
-    const tramo = c.tramo / 15, dF = Math.floor(h / 24), hF = h - 24 * dF, salto = d.calibre.dia.salto.valor - 24, dD = Math.floor((h - salto) / 24), hD = h - salto - 24 * dD;
-    let disco = pasoFecha * (dF + masFecha) + (hF > 24 - tramo ? lee(c.fecha, (hF - 24 + tramo) / tramo) : 0);
+    const dF = Math.floor(h / 24), hF = h - 24 * dF, dD = Math.floor((h - SALTO_DIA) / 24), hD = h - SALTO_DIA - 24 * dD, sueltaF = suelto(h, libreFecha, TOCA_FECHA), sueltaD = suelto(h - SALTO_DIA, libreDia, TOCA_DIA);
+    let disco = pasoFecha * (dF + masFecha + (sueltaF ? 1 : 0)) + (hF > 24 - tramo && !sueltaF ? lee(c.fecha, (hF - 24 + tramo) / tramo) : 0);
     const corrige = Math.max(0, p.boton - 1);
     if (corrige > 0) { const baja = lee(c.corrector, corrige); disco += boton === 'fondo' && corrige < 1 && baja < pasoFecha / 2 ? baja - pasoFecha : lee(c.correctorVuelta, corrige); }
     g('801805', disco); g('810720', lee(c.trinqueteFecha, resto(disco, pasoFecha) / pasoFecha));
-    const estrella = -pasoDia * (dD + 1 + masDia) - (hD > 24 - tramo ? lee(c.dia, (hD - 24 + tramo) / tramo) : 0) + (hD < tramo ? lee(c.diaRetenida, hD / tramo) : 0);
+    const estrella = -pasoDia * (dD + 1 + masDia + (sueltaD ? 1 : 0)) - (hD > 24 - tramo && !sueltaD ? lee(c.dia, (hD - 24 + tramo) / tramo) : 0) + (hD < tramo ? lee(c.diaRetenida, hD / tramo) : 0);
     tren(conDia, estrella * RAD); const pasoD = 360 / z('870805'); g('TRINQUETE-DIA', lee(c.trinqueteDia, resto((angulos['870805'] ?? 0) / RAD, pasoD) / pasoD));
 
     // Alarma: la rueda de horas cae en los huecos de la de desbloqueo y levanta la palanca
@@ -194,7 +207,7 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
     const t = marcha + desfase;
     return {
       tiempo: t, alternancias: entero, angulos, posturas, corona, boton, modo, enMarcha: cuerda > 0, cuerda,
-      calendario: { fecha: resto(Math.floor(t / DIA) + masFecha, z('801805')) + 1, dia: resto(Math.floor((t - salto * HORA) / DIA) + 1 + masDia, SEMANA) },
+      calendario: { fecha: resto(Math.floor(t / DIA) + masFecha + (suelto(t / HORA, libreFecha, TOCA_FECHA) ? 1 : 0), z('801805')) + 1, dia: resto(Math.floor((t - SALTO_DIA * HORA) / DIA) + 1 + masDia + (suelto(t / HORA - SALTO_DIA, libreDia, TOCA_DIA) ? 1 : 0), SEMANA) },
       alarma: { hora: hAlarma, armada: armada(), cuerda: quedan / TOTAL, sonando, golpes: Math.floor(sonados + 1e-6) },
     };
   };
@@ -210,7 +223,7 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
   };
   return {
     funciones: new Set<Funcion>(['rodaje', 'minuteria', 'calendario', 'alarma', 'corona', 'automatico']), estado, mandos, avanzar,
-    ponerHora(s) { if (sonando) calla(); const c0 = corona; if (c0 === 3) cambiaCorona(2); marcha = s; desfase = 0; if (c0 === 3) cambiaCorona(3); },
+    ponerHora(s) { if (sonando) calla(); const c0 = corona; if (c0 === 3) cambiaCorona(2); marcha = s; desfase = 0; libreFecha = libreDia = NaN; if (c0 === 3) cambiaCorona(3); },
     ajustarAlarma(hora, carga) { if (sonando) calla(); const c0 = corona; if (c0 === 2) cambiaCorona(1); hAlarma = resto(hora, 12); if (c0 === 2) cambiaCorona(2); quedan = Math.round(Math.min(1, Math.max(0, carga)) * TOTAL); },
     boton(b) {
       if (b === 'fondo' && boton !== 'fondo') masFecha++;
@@ -224,9 +237,14 @@ export function crearSimulacion(d: Datos, inicio = 0): Reloj {
         tija -= VUELTA * x; if (armada() || x <= 0) return;
         const nuevas = Math.min(x * z('283805'), (TOTAL - quedan) / golpesPorDiente); dadas += nuevas; quedan = Math.min(TOTAL, quedan + nuevas * golpesPorDiente); return;
       }
-      if (sonando) calla(); const g281 = VUELTA * x / kT;
+      const g281 = VUELTA * x / kT, h1 = (marcha + desfase) / HORA;
       if (corona === 2) hAlarma = resto(hAlarma + g281 / (ajuste.get(S) ?? 1) / (-30 * RAD), 12);
-      else desfase -= g281 / kS / kI / (minuteria.get('957805') ?? 1) * HORA / VUELTA;
+      else {
+        desfase -= g281 / kS / kI / (minuteria.get('957805') ?? 1) * HORA / VUELTA; const h2 = (marcha + desfase) / HORA;
+        if (h2 < h1) { const [f1, k1] = atras(h1, h2, libreFecha, TOCA_FECHA), [f2, k2] = atras(h1 - SALTO_DIA, h2 - SALTO_DIA, libreDia, TOCA_DIA); masFecha += f1; libreFecha = k1; masDia += f2; libreDia = k2; }
+      }
+      // Sigue sonando mientras la rueda de horas no se salga de los huecos
+      if (sonando && phi(marcha + desfase) >= SUELTA) calla();
     },
     girarRotor(x) { paraRotor(); const a = exc.recorrido(rotor0), b = exc.recorrido(rotor0 + VUELTA * x); sierra += Math.abs(b - a); rotor0 += VUELTA * x; cuerda = Math.min(1, cuerda + Math.abs(b - a) / vueltaMm * porVuelta); },
     ponerCalendario(fecha, dia) { const x = estado().calendario; masFecha += fecha - x.fecha; masDia += dia - x.dia; },

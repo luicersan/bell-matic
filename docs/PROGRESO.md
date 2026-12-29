@@ -62,15 +62,47 @@ Ahora hay 128 referencias y 163 unidades. Ningún número de dientes cambió de 
 - **Las alturas son estimadas**, todas. El modelo es coherente, pero nadie ha medido las reales.
 - **Un choque leve:** al dar cuerda a la alarma, la rueda intermedia entra hasta 0,05 mm en la rueda de alarma en dos posturas de paso (el límite entre dientes es 0,03). No se nota a la vista.
 - **Muelles:** la espiral respira y el muelle de alarma se enrolla, pero los muelles de lámina están rígidos.
-- **Al atrasar la hora cruzando la medianoche, la fecha retrocede.** No se ha comprobado que el reloj real lo haga.
-- **El vaivén del rotor en la muñeca** (110° cada 2,6 s) y lo que carga cada vuelta son estimados.
+- **El vaivén del rotor en la muñeca** (110° cada 2,6 s) y lo que carga cada vuelta son estimados. Llenan el muelle en unos diez minutos, seguramente demasiado rápido. El panel avisa de que son estimados.
 - **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto, su caída y todo el tictac se hicieron sin poder oírlos: falta que Luis los escuche.
 - **iPhone:** solo se ha probado el tamaño de pantalla, en Chrome. Los 30 fps en un teléfono real están sin verificar.
 - **Segundero:** apagado de entrada y rotulado como inventado, porque al reloj de Luis le falta.
 
 ### Revisión
 
-Pendiente.
+La hizo un agente que no había participado. Su informe está en `REVISION.md`, sin retocar: describe el visor antes de estas correcciones.
+
+| Hallazgo | Qué se hizo |
+|---|---|
+| G1. La platina tapaba la alarma y la corona | **Corregido.** `src/vaciado.ts` abre hacia la esfera los huecos de lo que se monta por ese lado. Comparado con la foto jpm22. La platina conserva el 69 % de su material |
+| G2. El juez no prueba la corona ni el automático | **Aclarado en `SPEC.md`.** El juez está congelado; esas funciones las cubre `tests/` |
+| G3. El día no se podía corregir como dice la guía | **Corregido.** Al atrasar las agujas, los discos ya no retroceden. Ir y venir entre las 21:30 y la 1:15 adelanta el día cada vez, y también la fecha. Con prueba |
+| G4. No se decía que las formas son estimadas | **Corregido.** Las fichas muestran forma y orientación con su certeza, la vista de certeza separa «Posición» y «Forma», y el pie ya no promete fidelidad |
+| M1. Rueda de sierra lisa | **Corregido.** Tiene sus 100 dientes, que siguen siendo estimados |
+| M2. Metales distintos de las fotos | **Corregido en el código** |
+| M3 y M4. Frases erróneas | **Corregidas.** Los números de dientes de los recorridos salen de `datos/` |
+| M5. La corona gastaba la alarma en silencio | **Corregido**, con prueba |
+| M6. La alarma pasaba sin verse a × 60 y × 600 | **Corregido.** El reloj frena a velocidad real mientras suena, lo dice, y luego recupera su ritmo |
+| M7. Caja sin asas y botón tapado | **Corregido**, leído a ojo en la foto frontal |
+| M8. Recorridos sin sonido ni pausa, y con efectos | **Corregido.** Tienen los dos controles y usan su propio reloj: al salir, el del usuario sigue como estaba |
+| M9. iPhone apaisado | **Corregido** en Chrome, sin probar en un teléfono |
+| M10. Agujeros del juez | **En parte.** Al compilar se comprueba que `modelo.bin` es la geometría juzgada. Lo demás exige tocar el juez |
+| M11. Automático estimado | **Rotulado.** La cifra está en `datos/`, congelada |
+| M12. Datos personales | **Pendiente**: ver «Cambios que esperan permiso» |
+
+De los leves, corregidos: vueltas del muelle real sacadas de los dientes, aviso de que el tictac es inventado, hora que ya no se anuncia cada segundo, «A fondo» como botón aparte y giro de la cámara con las flechas.
+
+Leves sin corregir: grabados del rotor y del puente del volante, pitón sin dibujar, número vecino que asoma en la ventana de fecha, aguja horaria que roza el marco de la ventana y medidas sueltas en `src/exterior.ts` y `src/sonido.ts`.
+
+### Cambios que esperan permiso
+
+Exigen tocar `datos/` o `juez/`, congelados con la etiqueta. Si Luis lo aprueba, se hacen juntos y se crea una etiqueta nueva:
+
+1. Quitar «de Luis» de la descripción del vídeo 3 en `fuentes.json`: acabaría en la web pública. **Hacerlo antes de publicar.**
+2. Pasar a `datos/` lo que quedó en el código: metal de cada pieza, asas de la caja y detalles de la esfera.
+3. Revisar la carga por vuelta del rotor (0,0033): la guía pide 8 vueltas del rochete o más para la carga completa, y salen unas 5,5.
+4. Añadir al juez la corona, el automático, la orientación de las piezas y que se vean, y vigilar `tests/`.
+
+Si se publicara este repositorio, y no solo `dist/`, saldrían también el correo de los commits y parte del número de serie del reloj, que está en `INVENTARIO.md`.
 
 ## Repositorio
 

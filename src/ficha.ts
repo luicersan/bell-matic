@@ -18,7 +18,10 @@ export function pintaFicha(caja: HTMLElement, d: Datos, ref: string, elige: (ref
   for (const [k, z] of Object.entries(p.dientes ?? {})) fila(PARTES[k] ?? k, `${z.valor}${z.margen ? ` ± ${z.margen}` : ''}`, z);
   for (const [k, m] of Object.entries(p.medidas)) fila(MEDIDAS[k] ?? k, k === 'brazos' ? String(m.valor) : `${num(m.valor)}${m.margen ? ` ± ${num(m.margen)}` : ''} mm`, m);
   const h = p.altura.valor, [a = 0, b = 0] = (Array.isArray(h[0]) ? h[0] : h) as number[];
-  fila('Sitio en planta', p.posicion.margen ? `± ${num(p.posicion.margen)} mm` : 'fijado por los engranes', p.posicion); fila('Altura', `de ${num(a)} a ${num(b)} mm`, p.altura);
+  const c0 = p.posicion.valor[0] === 0 && p.posicion.valor[1] === 0;
+  fila('Posición', p.posicion.margen ? `± ${num(p.posicion.margen)} mm` : c0 ? 'en el eje central' : p.posicion.certeza === 'estimado' ? 'sin medir' : p.engranaCon?.length ? 'fijada por los engranes' : 'sin margen conocido', p.posicion);
+  fila('Forma', d.contornos[ref] ? 'contorno del catálogo' : 'cuerpos sencillos', p.formaCuerpos); if (d.contornos[ref]) fila('Orientación', `${num(p.giro.valor)}°${p.giro.margen ? ` ± ${num(p.giro.margen)}` : ''}`, p.giro);
+  fila('Altura', `de ${num(a)} a ${num(b)} mm`, p.altura);
   if (p.rubies) fila('Rubíes', String(p.rubies.valor), p.rubies);
   const cab = nodo('header'); cab.append(nodo('h2', p.nombre), nodo('p', `${p.sinReferencia ? 'Sin referencia propia' : /^[A-Z]/.test(p.ref) ? 'Sin referencia en la lista' : `Ref. ${p.ref}`} · ${p.nombreOriginal.valor}${p.cantidad > 1 ? ` · ${p.cantidad} unidades` : ''}`, 'tenue'));
   caja.replaceChildren(cab, nodo('p', p.funcion.valor), lista);

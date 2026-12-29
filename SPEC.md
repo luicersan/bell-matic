@@ -32,7 +32,7 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 1. **Movimiento en marcha**, con pausa, cámara lenta, avance rápido y hora ajustable.
 2. **Despiece por capas** animado, y aislamiento de cualquier pieza.
 3. **Ficha de pieza:** nombre, referencia Seiko, función, dientes, medidas y certeza de cada dato.
-4. **Vista de certeza:** colorea las piezas según la certeza del dato elegido: dientes, planta o altura.
+4. **Vista de certeza:** colorea las piezas según la certeza del dato elegido: dientes, posición, forma o altura.
 5. **Corona de tres posiciones:** cuerda de la alarma, ajuste de la alarma, y ajuste de hora y fecha.
 6. **Botón de las 2:** fuera, arma la alarma; dentro, la calla y deja darle cuerda; a fondo, adelanta la fecha.
 7. **Alarma completa:** cuerda, ajuste, disparo, martillo, sonido y parada al agotarse. El sonido se sintetiza, ajustado a lo medido en el vídeo 3; no se usa la grabación.
@@ -68,7 +68,9 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
 | Integridad | `datos/`, `juez/` y `tsconfig.json` no cambian desde la etiqueta `base-juez` |
 
-Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando todo está construido.
+Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando no queda nada pendiente.
+
+**Lo que ese 0 no demuestra:** el juez solo mira por sí mismo el rodaje, la alarma y el calendario. La corona, el botón y el automático los cubren las pruebas de `tests/`, que él ejecuta pero no vigila. Las fichas, el despiece, los recorridos, el sonido y el aspecto se revisan a mano.
 
 `npm run errores` introduce diecisiete errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
 

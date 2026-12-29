@@ -10,6 +10,8 @@ import type { EstadoReloj } from './simulacion';
  */
 export interface Exterior { esfera: Group; caja: Group; segundero: Group; rotulos: Mesh[]; coloca(e: EstadoReloj): void }
 
+/** Medio ancho de las asas en su punta, por dentro y por fuera, en mm. Leído en la foto frontal, ± 0,7: datos/ se congeló antes de medirlo. */
+const ASAS = { dentro: 9.6, fuera: 11.7 };
 const VUELTA = 2 * Math.PI, RAD = Math.PI / 180;
 const plata = new MeshStandardMaterial({ color: 0xd9d8d2, metalness: 0.75, roughness: 0.32 }), acero = new MeshStandardMaterial({ color: 0xc3c7cb, metalness: 0.9, roughness: 0.22 });
 const crema = new MeshStandardMaterial({ color: 0xd6d4b4, metalness: 0, roughness: 0.8 });
@@ -97,9 +99,13 @@ export function crearExterior(d: Datos, m: Modelo): Exterior {
     rotulo(m, d, '870805', dia?.radio ?? 0, dia?.interior ?? 0, nd, (i) => x.dias.textos.valor[i % 7] ?? '', x.dias.radio.valor, x.dias.alto.valor),
   ];
 
-  // Caja: contorno abombado con asas, corona y botón
-  const w = cj.ancho.valor / 2, h = cj.alto.valor / 2, bi = cj.bisel.valor, [c0 = 0, c1 = 0] = cj.z.valor, cuerpo = new Shape(), N = 360, hueco = Math.max(re, 16.1) + 0.15;
-  for (let i = 0; i < N; i++) { const a = VUELTA * i / N, c = Math.cos(a), s = Math.sin(a), px = w * Math.sign(c) * Math.abs(c) ** 0.8, py = h * Math.sign(s) * Math.abs(s) ** 0.8; if (i) cuerpo.lineTo(px, py); else cuerpo.moveTo(px, py); }
+  // Caja: costados curvos que acaban en cuatro asas, corona y botón
+  const w = cj.ancho.valor / 2, h = cj.alto.valor / 2, bi = cj.bisel.valor, [c0 = 0, c1 = 0] = cj.z.valor, cuerpo = new Shape(), hueco = Math.max(re, 16.1) + 0.15;
+  const cuerpoR = bi + 1, y0 = Math.sqrt(cuerpoR ** 2 - ASAS.dentro ** 2), lado = (y: number): number => w - (w - ASAS.fuera) * (y / h) ** 2, PASOS = 40, contorno: [number, number][] = [];
+  for (let i = -PASOS; i <= PASOS; i++) contorno.push([lado(h * i / PASOS), h * i / PASOS]); // costado de las 3
+  contorno.push([ASAS.dentro, h]); const aT = Math.atan2(y0, ASAS.dentro); for (let i = 0; i <= PASOS; i++) { const a = aT + (Math.PI - 2 * aT) * i / PASOS; contorno.push([cuerpoR * Math.cos(a), cuerpoR * Math.sin(a)]); } contorno.push([-ASAS.dentro, h]);
+  for (const [px, py] of [...contorno]) contorno.push([-px, -py]);
+  contorno.forEach(([px, py], i) => { if (i) cuerpo.lineTo(px, py); else cuerpo.moveTo(px, py); });
   cuerpo.closePath(); cuerpo.holes.push(new Path().absarc(0, 0, hueco, 0, VUELTA, true));
   pon(caja, extruye(cuerpo, [c0 + 2, c1 - 1.6], 1.1), acero); pon(caja, extruye(corona(bi, hueco), [c0, c0 + 2.4], 0.5), acero); pon(caja, extruye(corona(hueco + 1.2, 0), [c1 - 1.5, c1], 0.4), acero);
   const cristal = pon(caja, extruye(corona(hueco, 0), [c0 + 0.3, c0 + 0.6]), new MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, roughness: 0.05, metalness: 0, depthWrite: false, side: DoubleSide })); cristal.renderOrder = 5;
@@ -108,7 +114,8 @@ export function crearExterior(d: Datos, m: Modelo): Exterior {
     if (dientesMando) { const im = new InstancedMesh(new BoxGeometry(l * 0.9, 0.24, 0.24), acero, dientesMando), q = new Matrix4(); for (let i = 0; i < dientesMando; i++) { const a = VUELTA * i / dientesMando; im.setMatrixAt(i, q.makeRotationX(a).setPosition(new Vector3(0, r * Math.cos(a), r * Math.sin(a)))); } g.add(im); }
     const a = grados * RAD; g.position.set(Math.cos(a) * (lejos + l / 2), Math.sin(a) * (lejos + l / 2), -z); g.rotation.z = a; caja.add(g);
   };
-  mando(cj.corona.valor, cj.coronaX.valor, 0, pieza(d, '354805').cuerpos[0]?.alturaEje ?? 0, 30); mando(cj.boton.valor, cj.botonR.valor, pieza(d, '8999984').direccion?.valor ?? 0, pieza(d, '8999984').cuerpos[0]?.alturaEje ?? 0, 0);
+  mando(cj.corona.valor, cj.coronaX.valor, 0, pieza(d, '354805').cuerpos[0]?.alturaEje ?? 0, 30); // Al límite de su margen: más adentro, la caja lo taparía, y en la foto sobresale
+  mando(cj.boton.valor, cj.botonR.valor + cj.botonR.margen, pieza(d, '8999984').direccion?.valor ?? 0, pieza(d, '8999984').cuerpos[0]?.alturaEje ?? 0, 0);
   m.raiz.add(esfera, caja);
   return {
     esfera, caja, segundero, rotulos,

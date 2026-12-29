@@ -10,12 +10,12 @@
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
-  <canvas id="lienzo" aria-label="Movimiento Seiko 4006A en 3D. Arrastra para girar, toca una pieza para ver su ficha."></canvas>
+  <canvas id="lienzo" tabindex="0" aria-label="Movimiento Seiko 4006A en 3D. Arrastra o usa las flechas para girar, y toca una pieza para ver su ficha."></canvas>
   <div id="carga" role="status"><p>Montando el movimiento…</p><progress id="avance" max="1"></progress></div>
 
   <header id="cabecera">
     <h1>Seiko 4006A <span>Bell-Matic, 17 rubíes</span></h1>
-    <p id="reloj"><output id="hora" aria-label="Hora simulada">10:08:00</output><span id="fecha"></span></p>
+    <p id="reloj"><span id="hora" role="timer" aria-label="Hora simulada">10:08:00</span><span id="fecha"></span></p>
   </header>
 
   <div id="mesa">
@@ -41,6 +41,7 @@
         <label><input type="radio" name="modo" value="mesa"><span>Sobre la mesa</span></label>
       </fieldset>
       <div class="medidor"><span>Cuerda de la marcha</span><meter id="cuerda" min="0" max="1" low="0.1" value="1"></meter><output id="cuerda-texto"></output></div>
+      <p class="tenue">El vaivén del rotor y lo que carga cada vuelta son estimados.</p>
       <button id="rotor" type="button" disabled>Mantén pulsado para girar el rotor</button>
     </section>
 
@@ -48,7 +49,7 @@
       <fieldset class="grupo" id="boton"><legend>Botón de las 2</legend>
         <label><input type="radio" name="boton" value="fuera" checked><span>Fuera</span></label>
         <label><input type="radio" name="boton" value="dentro"><span>Dentro</span></label>
-        <label><input type="radio" name="boton" value="fondo"><span>A fondo</span></label>
+        <button id="fondo" type="button">A fondo</button>
       </fieldset>
       <p id="boton-texto" class="tenue"></p>
       <fieldset class="grupo" id="corona"><legend>Corona</legend>
@@ -61,6 +62,7 @@
       <div class="medidor"><span>Alarma a las <output id="alarma-hora"></output></span><meter id="alarma-cuerda" min="0" max="1" low="0.1" value="0"></meter><output id="alarma-texto"></output></div>
       <div class="fila"><button id="prueba" type="button" class="principal">Hacerla sonar ahora</button>
         <label class="interruptor"><input id="sonido" type="checkbox"> Sonido</label></div>
+      <p class="tenue">Los tonos del timbre están medidos en un vídeo. El tictac es inventado.</p>
     </section>
 
     <section id="panel-vista" class="panel" hidden>
@@ -71,7 +73,8 @@
       <fieldset class="grupo" id="color"><legend>Color según la certeza de</legend>
         <label><input type="radio" name="color" value="metal" checked><span>Ninguna</span></label>
         <label><input type="radio" name="color" value="dientes"><span>Dientes</span></label>
-        <label><input type="radio" name="color" value="planta"><span>Planta</span></label>
+        <label><input type="radio" name="color" value="posicion"><span>Posición</span></label>
+        <label><input type="radio" name="color" value="forma"><span>Forma</span></label>
         <label><input type="radio" name="color" value="altura"><span>Altura</span></label>
       </fieldset>
       <ul id="leyenda" hidden></ul>
@@ -100,9 +103,10 @@
   <section id="guia" aria-live="polite" hidden>
     <button id="guia-cierra" class="cierra" type="button" aria-label="Salir del recorrido">×</button>
     <p id="guia-donde" class="tenue"></p><h2 id="guia-titulo"></h2><p id="guia-texto"></p>
+    <div class="fila mandos"><button id="guia-pausa" type="button">Pausa</button><label class="interruptor"><input id="guia-sonido" type="checkbox"> Sonido</label></div>
     <div class="fila"><button id="guia-antes" type="button">Anterior</button><button id="guia-despues" type="button" class="principal">Siguiente</button></div>
   </section>
-  <footer>Planta y funcionamiento, fieles al original. Las alturas son estimadas: ninguna fuente las da.</footer>
+  <footer>Reconstruido con la guía técnica y fotos. Las alturas y los detalles de las formas son estimados.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
