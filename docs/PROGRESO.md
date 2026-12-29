@@ -4,6 +4,7 @@
 
 - **Fase 0 (qué tenemos): terminada.**
 - **Fase 1 (datos y juez): terminada, pendiente de que Luis la apruebe.** La etiqueta `base-juez` no está creada.
+- **Todas las piezas están dibujadas, quietas y sin choques.** Lo pidió Luis antes de congelar los datos.
 - Fase 2: sin empezar. Antes hay que cumplir la lista de `PROMPTS.md`.
 
 La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se retomó a las 15:02 sin pérdidas.
@@ -12,14 +13,14 @@ La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se
 
 | Orden | Resultado |
 |---|---|
-| `npm run juez` | 31 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
-| `npm run errores` | Detecta los 16 errores introducidos, cada uno en su bloque. Tarda un minuto y medio |
+| `npm run juez` | 36 bien, 0 fallos y 11 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
+| `npm run errores` | Detecta los 17 errores introducidos, cada uno en su bloque. Tarda casi dos minutos |
 | `npm run soluciones` | Lista las combinaciones de dientes posibles |
-| `npm run dev` | El tren de rodaje en marcha: cinco ruedas |
+| `npm run dev` | El movimiento completo, con rodaje y escape en marcha y un selector de capas |
 
 No ejecutes `juez` y `errores` a la vez: `errores` crea un momento `src/_error-de-prueba.ts`, con un fallo de tipos, y el juez lo vería.
 
-De lo pendiente, todo es de la fase 2 (alarma, calendario, las 119 referencias que faltan en la escena y sus ejes) menos la etiqueta.
+De lo pendiente, todo es de la fase 2 (funciones de alarma y calendario) menos la etiqueta.
 
 ## Repositorio
 
@@ -94,11 +95,45 @@ La lista de piezas no da cantidades. Las había puesto la primera parte de la fa
 
 `sujeta` lleva ahora una entrada por posición, en el mismo orden.
 
-La altura de tornillos, tubos y rubíes figura como `[0, 7.15]`: significa «sin fijar». La fase 2 la saca de la pieza que sujetan o que los lleva; el juez no la comprueba.
+Cada tornillo, tubo y rubí tiene su altura; cuando varía entre unidades, `altura` lleva un par por unidad. El juez las comprueba como las demás.
 
-### Cruces entre piezas
+### La escena quieta (29-12-2026, por la tarde)
 
-`herramientas/medicion/planta.py` cruza en planta y altura las piezas con forma: 0 cruces. No cubre movimiento, tornillos, tubos ni rubíes, ni las platinas y puentes, que se vacían alrededor de las demás. **Riesgo:** si al dibujar esas piezas en la fase 2 aparece un choque debido a una altura estimada, `datos/` ya estará congelado.
+Están dibujadas las 124 referencias (159 unidades). Se mueven el rodaje, el áncora y el volante; lo demás está quieto. **0 choques** en una hora completa.
+
+Cómo se construye:
+
+- `src/formas.ts` convierte los `cuerpos` de `datos/` en regiones planas con altura; `src/solido.ts` las une en sólidos cerrados. Los recortes los hace `clipper2-ts` (licencia BSL-1.0).
+- `src/vaciado.ts` quita a la platina y a los puentes el sitio de cada pieza, con 0,08 mm de holgura a los lados y 0,03 mm arriba y abajo. Rubíes, tubos y monturas antichoque van a presión, sin holgura.
+- `npx tsx herramientas/choques.ts [referencia]` lista los choques de la escena quieta en unos 7 s. Es la herramienta para ajustar alturas. Sustituye a `planta.py`, que solo miraba formas simplificadas.
+
+La primera prueba dio 30 choques. Los cambios importantes en `datos/`, todos estimados salvo indicación:
+
+| Qué | Cambio | Motivo |
+|---|---|---|
+| Tornillos | Tienen forma: cabeza y largo del catálogo, caña y altura de cabeza medidas en su silueta (±0,05 mm) | Antes no tenían forma ni altura |
+| Tubos y rubíes | Tienen forma y altura por unidad | Ídem |
+| Tija, rueda deslizante y piñón de remontuar | Eje a 3,5 mm en vez de 3,4 | El piñón tocaba el muelle de la palanca de ajuste |
+| Muelle de alarma | De 2,55–3,50 a 3,05–3,95 mm, con un reborde en la platina | Lo atravesaba el tornillo del muelle de desconexión |
+| Rochete | De 5,40–5,60 a 5,38–5,56 mm | Lo tocaba un tornillo del portarrodamiento |
+| Portarrodamiento | De 6,26–6,36 a 6,14–6,24 mm | Sus tornillos llegaban al rotor |
+| Rueda de sierra y palanca de trinquete | Separadas en altura: 5,80–5,88 y 5,89–5,98 mm | Los brazos de la palanca cruzan sobre la rueda |
+| Antichoque | Rubíes a 2,86–3,10 y 5,60–5,86 mm | La altura total del eje, 2,74 mm, sale del catálogo |
+| 839805 | Se atornilla al armazón, no al puente de abajo | Debajo está el rochete: el tornillo lo atravesaría |
+| Trinquete y palanca de trinquete | Colocados por su tornillo y por la excéntrica del rotor | Antes tenían una forma provisional |
+| Muelle sonoro | 0,36 mm hacia dentro, en su margen de ±0,4 | Tocaba un retén del anillo |
+| Tornillo de calendario junto a las 8 | 0,16 mm, en su margen de ±0,3 | Rozaba la 954805 |
+| Trinquete de fecha | Dentro del disco de fecha, con la punta en su borde | Estaba encima del disco |
+
+**Escape.** El contorno del áncora del catálogo encaja con la rueda de escape. Con el áncora oscilando 7,5° a cada lado, las paletas penetran como mucho 0,014 mm en los dientes. Si el áncora estuviera quieta, el escape chocaría; por eso oscila, y el volante con ella. La amplitud del volante (270°) es estimada. La elipse necesita una muesca en el áncora que el catálogo no deja ver: es dibujada.
+
+Lo que **no** es fiel todavía:
+
+- El pitón no está dibujado, y la espiral gira entera con el volante en vez de respirar.
+- La rueda de corona y la intermedia de alarma no tienen dibujado su remache.
+- El cerrojo de alarma (942805) lleva un agujero añadido para el tubo de un tornillo. El catálogo muestra ahí uno de 1,5 mm, pero a 0,67 mm: su colocación tiene ese error.
+- Los contornos son los del catálogo, con su borde irregular (±0,1 mm).
+- El sitio tarda unos 4 s en construir la geometría al abrirse, en este equipo. En un iPhone, sin medir.
 
 ### Conteos débiles
 
@@ -170,16 +205,21 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 6. **Límites:** 31,2 × 7,15 mm no incluye esfera, agujas, anillo visible, tija, botón ni retenes.
 7. **Generador y scripts de medición a git**, en `herramientas/`. Estaban solo en `trabajo/`.
 8. **El juez ya no usa código del visor.** Leía los datos y calculaba las relaciones con `src/datos.ts` y `src/tren.ts`: un cambio en el visor podía cambiar el veredicto. Ahora tiene su propio `juez/calculo.ts` y comprueba que el visor recibe `datos/` sin retocar. También vigila `tsconfig.json`.
-9. **Tamaño en planta:** comprobación nueva. Antes, una pieza en miniatura habría aprobado. No cubre las formas especiales (ejes, espirales, sectores del rotor…).
+9. **Tamaño en planta:** comprobación nueva. Antes, una pieza en miniatura habría aprobado. No cubre las piezas de eje horizontal.
 10. **Cantidades y posiciones de tornillos corregidas** (tabla de arriba). El juez exige una posición por unidad y una fuente para cada cantidad.
 11. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
 
+12. **Cambios en el juez al dibujar todas las piezas.** Ninguna tolerancia ha subido.
+    - Nueva comprobación: la platina y los puentes conservan al menos el 60 % de su material. Como se vacían solos, una pieza mal puesta no choca con ellos: les abre un hueco.
+    - Decide si un punto está dentro de una pieza con tres rayos, por mayoría. Con uno, a veces se colaba por la arista entre dos triángulos y daba choques falsos.
+    - Reparte los puntos de prueba por superficie, cada 0,2 mm como antes.
+    - La hora de choques se reparte entre procesos: con 159 piezas tardaba 115 s y ahora unos 30 s, con los mismos 240 instantes.
+
 ## Pendiente de Luis
 
-1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`. Alternativa más segura: dibujar primero todas las piezas quietas, corregir las alturas que choquen y crear entonces la etiqueta.
+1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`.
 2. Preparar lo que pide `PROMPTS.md` antes de la fase 2.
 3. Qué segundero se modela. No bloquea.
-4. La transcripción `2026-12-29-080203-….txt` de la raíz: no está en git. Decidir si se borra.
 
 ## Intentado sin éxito
 

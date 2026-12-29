@@ -1,5 +1,5 @@
 import type { Dato, Extremo } from '../src/datos';
-import { centro, dientes, modulo, pieza, relacion } from './calculo';
+import { alturas, centro, dientes, modulo, pieza, relacion } from './calculo';
 import { Acta, lista, T, type Contexto, type Resultado } from './tipos';
 
 const casi = (a: number, b: number, t: number): boolean => Math.abs(a - b) <= t;
@@ -79,7 +79,7 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
   };
   mira(d.calibre, 'calibre');
   // En una pieza, todo número debe ir dentro de un dato con certeza, salvo los cuerpos (cubiertos por formaCuerpos) y estos campos
-  const LIBRES = new Set(['ref', 'nombre', 'capa', 'cantidad', 'cara', 'cuerpos', 'engranaCon', 'sujeta', 'sinReferencia', 'propiaDel17']);
+  const LIBRES = new Set(['ref', 'nombre', 'capa', 'cantidad', 'cara', 'cuerpos', 'engranaCon', 'sujeta', 'sinReferencia', 'propiaDel17', 'encastrado', 'haciaPuentes']);
   for (const p of d.piezas) {
     for (const [k, v] of Object.entries(p)) {
       if (LIBRES.has(k)) continue;
@@ -87,7 +87,8 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
       mira(v, `${p.ref}.${k}`);
     }
     for (const k of ['nombreOriginal', 'funcion', 'posicion', 'giro', 'altura', 'formaCuerpos'] as const) if (!p[k]) malos.push(`${p.ref}: falta ${k}`);
-    for (const c of p.cuerpos) if (c.z && ((c.z[0] ?? 0) < (p.altura.valor[0] ?? 0) - 1e-9 || (c.z[1] ?? 0) > (p.altura.valor[1] ?? 0) + 1e-9)) malos.push(`${p.ref}: un cuerpo se sale de su altura`);
+    if (!p.cuerpos.length) malos.push(`${p.ref}: sin forma`);
+    alturas(p).forEach(([a, b], i) => { for (const c of p.cuerpos) if ((c.unidad ?? i) === i && c.z && ((c.z[0] ?? 0) < a - 1e-9 || (c.z[1] ?? 0) > b + 1e-9)) malos.push(`${p.ref}: un cuerpo se sale de su altura`); });
   }
   for (const [r, c] of Object.entries(d.contornos)) if (!NIVELES.includes(c.certeza) || !d.fuentes[c.fuente]) malos.push(`contorno ${r}`);
   a.mira('Todo dato tiene nivel y fuente', malos.length === 0, malos.length ? lista(malos) : Object.entries(cuenta).map(([k, v]) => `${v} ${k}s`).join(', '));
@@ -119,7 +120,7 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
 export function limitesDatos({ datos: d }: Contexto): Resultado[] {
   const a = new Acta('Límites'), mal: string[] = [], alto = d.calibre.altura.valor;
   for (const p of d.piezas) {
-    const [z0 = 0, z1 = 0] = p.altura.valor;
+    const z0 = Math.min(...alturas(p).map((h) => h[0])), z1 = Math.max(...alturas(p).map((h) => h[1]));
     if (z1 > alto + T.limite || z0 < -(p.sobresale?.valor ?? 0) - T.limite) mal.push(`${p.ref} (${p.nombre}): z ${z0} a ${z1}`);
   }
   a.mira(`Alturas de datos/ en 0–${alto} mm`, mal.length === 0, mal.length ? lista(mal) : `${d.piezas.length} referencias`);

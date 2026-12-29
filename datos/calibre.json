@@ -180,6 +180,46 @@
    "nota": "Ancho de brazos y cubo frente a una rueda normal"
   }
  },
+ "vaciado": {
+  "holguraAxial": {
+   "valor": 0.03,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Hueco por encima y por debajo de cada pieza alojada que no va a presión"
+  },
+  "pielMinima": {
+   "valor": 0.12,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Una piel de metal más fina que esto se quita entera"
+  },
+  "paredMinima": {
+   "valor": 0.12,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Una pared más fina que esto entre dos huecos se quita"
+  }
+ },
+ "escape": {
+  "faseReposo": {
+   "valor": 1,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados de la rueda de escape en reposo: hace que cada diente caiga en su paleta"
+  },
+  "giroAncora": {
+   "valor": 0.4,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Parte del avance del escape en la que el áncora cambia de lado"
+  },
+  "amplitudVolante": {
+   "valor": 270,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados a cada lado; la guía solo da el mínimo, 180"
+  }
+ },
  "fraccionImpulso": {
   "valor": 0.35,
   "certeza": "estimado",

@@ -25,13 +25,13 @@ for (const [x, y, z] of [[26, 10, -14], [-26, 12, 16]] as const) { const l = new
 const sim = motor.crearSimulacion(datos, 10 * 3600 + 8 * 60), modelo = motor.crearModelo(datos);
 escena.add(modelo.raiz);
 
-const camara = new PerspectiveCamera(30, 1, 0.5, 200), foco = new Vector3(1.4, 1.6, -3.7);
+const camara = new PerspectiveCamera(30, 1, 0.5, 200), foco = new Vector3(0, 0, -3.5);
 const orbita = new OrbitControls(camara, lienzo);
-orbita.enableDamping = true; orbita.minDistance = 8; orbita.maxDistance = 90;
+orbita.enableDamping = true; orbita.minDistance = 8; orbita.maxDistance = 160;
 let desdePuentes = true;
 function mira(puentes: boolean): void {
   desdePuentes = puentes;
-  camara.position.copy(foco).add(new Vector3(puentes ? -13 : 13, -19, puentes ? -34 : 34));
+  camara.position.copy(foco).add(new Vector3(puentes ? -23 : 23, -34, puentes ? -61 : 61));
   // Un móvil en vertical necesita alejarse para que quepa el tren
   if (camara.aspect < 1) camara.position.sub(foco).divideScalar(Math.max(0.45, camara.aspect)).add(foco);
   orbita.target.copy(foco); orbita.update();
@@ -50,13 +50,22 @@ el('marcha').addEventListener('click', () => { marcha = !marcha; el('marcha').te
 el<HTMLSelectElement>('velocidad').addEventListener('change', (e) => { velocidad = Number((e.target as HTMLSelectElement).value); });
 el('cara').addEventListener('click', () => mira(!desdePuentes));
 
+// Un tornillo o un tubo se oculta con la pieza que sujeta o que lo lleva
+const capa = (ref: string, i: number): string => { const p = pieza(datos, ref), s = p.sujeta?.[i]; return s && datos.piezas.some((q) => q.ref === s) ? pieza(datos, s).capa : p.sujeta ? 'platina' : p.capa; };
+for (const c of new Set(modelo.piezas.map((p) => capa(p.ref, p.ejemplar)))) {
+  const l = document.createElement('label'), i = document.createElement('input');
+  i.type = 'checkbox'; i.checked = true; i.value = c; l.append(i, c);
+  i.addEventListener('change', () => { for (const p of modelo.piezas) if (capa(p.ref, p.ejemplar) === c) p.objeto.visible = i.checked; });
+  el('capas').append(l);
+}
+
 const rayo = new Raycaster(), raton = new Vector2();
 let abajo: [number, number] = [0, 0];
 lienzo.addEventListener('pointerdown', (e) => { abajo = [e.clientX, e.clientY]; });
 lienzo.addEventListener('pointerup', (e) => {
   if (Math.hypot(e.clientX - abajo[0], e.clientY - abajo[1]) > 5) return;
   raton.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); rayo.setFromCamera(raton, camara);
-  ficha(rayo.intersectObject(modelo.raiz, true)[0]?.object.parent?.name);
+  ficha(rayo.intersectObject(modelo.raiz, true).find((h) => h.object.parent?.visible)?.object.parent?.name);
 });
 function ficha(ref: string | undefined): void {
   for (const p of modelo.piezas) p.objeto.traverse((o) => { if ('material' in o) ((o as Mesh).material as MeshStandardMaterial).emissive.set(p.ref === ref ? 0x4a3300 : 0); });

@@ -30,6 +30,12 @@ export function centro(d: Datos, e: Extremo): Par {
   return [c[0], c[1]];
 }
 
+/** Alturas [z0, z1] de cada unidad: `altura.valor` lleva un par común o uno por unidad. */
+export function alturas(p: Pieza): Par[] {
+  const v = p.altura.valor, uno = (x: number[] | number | undefined): Par => { if (!Array.isArray(x) || x[0] === undefined || x[1] === undefined) throw new Error(`${p.ref}: altura incompleta`); return [x[0], x[1]]; };
+  return Array.from({ length: p.cantidad }, (_, i) => uno(Array.isArray(v[0]) ? v[i] : v as number[]));
+}
+
 /** Vueltas de `hasta` por cada vuelta de `desde`. Negativo: giran en sentidos contrarios. */
 export function relacion(d: Datos, desde: string, hasta: string): number {
   const v = new Map([[desde, 1]]);

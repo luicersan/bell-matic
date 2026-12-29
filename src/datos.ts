@@ -11,13 +11,17 @@ export type Par = [number, number];
 
 export interface Cuerpo {
   tipo: string; z?: number[]; parte?: string; radio?: number; interior?: number; exterior?: number;
-  largo?: number; ancho?: number; alturaEje?: number; angulo?: number; centro?: number[]; desde?: number[]; dentroDe?: string;
+  largo?: number; ancho?: number; alturaEje?: number; angulo?: number; desfase?: number; centro?: number[]; desde?: number[]; angulos?: number[];
+  vueltas?: number; grosor?: number; ranura?: number; taladros?: number[][]; recorte?: number[]; muesca?: number[]; corona?: boolean; rubi?: boolean;
+  /** Solo para esa unidad de la pieza; sin valor, para todas. */
+  unidad?: number;
 }
 export interface Pieza {
   ref: string; nombre: string; nombreOriginal: Dato<string>; funcion: Dato<string>; capa: string; cantidad: number; unidades?: Dato<number>;
   posicion: Dato<number[] | number[][]>; giro: Dato<number>; cara: number; medidas: Record<string, Dato<number>>;
-  altura: Dato<number[]>; cuerpos: Cuerpo[]; formaCuerpos: Dato<string>;
+  altura: Dato<number[] | number[][]>; cuerpos: Cuerpo[]; formaCuerpos: Dato<string>;
   dientes?: Record<string, Dato<number>>; modulos?: Record<string, Dato<number>>; centros?: Record<string, Dato<number[]>>;
+  origen?: Dato<number[]>; oscila?: Dato<number>; encastrado?: boolean; haciaPuentes?: boolean[];
   engranaCon?: string[]; sujeta?: string[]; rubies?: Dato<number>; vaciado?: Dato<number>;
   sobresale?: Dato<number>; sobresaleRadial?: Dato<number>; sinReferencia?: boolean; propiaDel17?: boolean;
 }

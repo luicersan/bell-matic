@@ -18,3 +18,6 @@ button:hover, select:hover { border-color: var(--laton); }
 #ficha dt { color: var(--tenue); } #ficha dd { margin: 0; }
 footer { position: fixed; left: 24px; right: 24px; bottom: 18px; color: var(--tenue); font-size: 13px; }
 @media (max-width: 700px) { #ficha { top: auto; bottom: 150px; left: 24px; width: auto; } header p { display: none; } }
+#capas { position: fixed; top: 4.5rem; left: 1rem; max-height: 60vh; overflow: auto; }
+#capas summary { cursor: pointer; padding: .25rem 0; }
+#capas label { display: flex; gap: .5rem; align-items: center; padding: .15rem 0; text-transform: capitalize; }

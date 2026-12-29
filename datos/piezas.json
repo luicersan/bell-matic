@@ -42,7 +42,7 @@
   "altura": {
    "valor": [
     1.5,
-    3.6
+    4.55
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -56,6 +56,31 @@
     "z": [
      1.5,
      3.6
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.7,
+    "z": [
+     3.6,
+     4.55
+    ],
+    "centro": [
+     -11.751,
+     -3.445
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 4.75,
+    "interior": 4.3,
+    "z": [
+     3.6,
+     4.0
+    ],
+    "centro": [
+     2.865,
+     -7.959
     ]
    }
   ],
@@ -123,7 +148,7 @@
   "altura": {
    "valor": [
     4.92,
-    5.34
+    5.6
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -136,6 +161,18 @@
     "z": [
      4.92,
      5.34
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.85,
+    "z": [
+     5.34,
+     5.6
+    ],
+    "centro": [
+     8.118,
+     -5.027
     ]
    }
   ],
@@ -360,7 +397,7 @@
   },
   "altura": {
    "valor": [
-    5.75,
+    3.6,
     6.08
    ],
    "certeza": "estimado",
@@ -374,6 +411,18 @@
     "z": [
      5.75,
      6.08
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     3.6,
+     5.75
+    ],
+    "recorte": [
+     -7.451,
+     10.752,
+     1.7
     ]
    }
   ],
@@ -439,7 +488,7 @@
   },
   "altura": {
    "valor": [
-    6.0,
+    5.34,
     6.24
    ],
    "certeza": "estimado",
@@ -453,6 +502,42 @@
     "z": [
      6.0,
      6.24
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     5.34,
+     6.0
+    ],
+    "recorte": [
+     7.724,
+     -4.973,
+     1.2
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     5.34,
+     6.0
+    ],
+    "recorte": [
+     -4.526,
+     -8.585,
+     1.2
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     5.34,
+     6.0
+    ],
+    "recorte": [
+     -3.921,
+     8.875,
+     1.2
     ]
    }
   ],
@@ -610,6 +695,7 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 5.28,
     "z": [
      3.02,
      3.36
@@ -617,9 +703,28 @@
    },
    {
     "tipo": "disco",
+    "radio": 5.28,
+    "interior": 0.78,
+    "z": [
+     3.02,
+     3.18
+    ]
+   },
+   {
+    "tipo": "disco",
     "radio": 6.1,
+    "interior": 5.28,
     "z": [
      3.36,
+     4.17
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 6.1,
+    "interior": 0.78,
+    "z": [
+     4.17,
      4.35
     ]
    }
@@ -714,14 +819,15 @@
     "radio": 0.75,
     "z": [
      2.6,
-     3.0
+     3.9
     ]
    },
    {
     "tipo": "disco",
     "radio": 0.75,
+    "interior": 0.345,
     "z": [
-     4.35,
+     3.9,
      5.62
     ]
    }
@@ -806,7 +912,10 @@
      3.2,
      4.15
     ],
-    "dentroDe": "205805"
+    "radio": 5.25,
+    "interior": 0.9,
+    "vueltas": 20.9,
+    "grosor": 0.12
    }
   ],
   "formaCuerpos": {
@@ -871,7 +980,7 @@
   "altura": {
    "valor": [
     -1.0,
-    3.55
+    3.97
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -904,6 +1013,24 @@
     "z": [
      -1.0,
      2.75
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.32,
+    "z": [
+     2.75,
+     2.92
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.4,
+    "interior": 0.32,
+    "z": [
+     3.55,
+     3.97
     ]
    }
   ],
@@ -1286,6 +1413,14 @@
     ]
    },
    {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     4.62,
+     4.68
+    ]
+   },
+   {
     "tipo": "engrane",
     "parte": "rueda",
     "z": [
@@ -1401,7 +1536,7 @@
   },
   "altura": {
    "valor": [
-    2.6,
+    2.35,
     5.1
    ],
    "certeza": "estimado",
@@ -1416,6 +1551,14 @@
     "z": [
      3.25,
      3.37
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     3.37,
+     3.42
     ]
    },
    {
@@ -1438,7 +1581,7 @@
     "tipo": "disco",
     "radio": 0.1,
     "z": [
-     2.6,
+     2.35,
      3.25
     ]
    }
@@ -1510,9 +1653,11 @@
    "nota": "Dirección medida; distancia ajustada a los dientes"
   },
   "giro": {
-   "valor": 150,
-   "certeza": "estimado",
-   "fuente": "criterio"
+   "valor": 137,
+   "certeza": "deducido",
+   "fuente": "jpm16+jpm12",
+   "margen": 2,
+   "nota": "El brazo apunta del eje del áncora al del volante; ajustado 0,3° para que las dos paletas trabajen igual"
   },
   "cara": 1,
   "medidas": {
@@ -1531,8 +1676,8 @@
   },
   "altura": {
    "valor": [
-    3.22,
-    3.4
+    2.9,
+    3.95
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1545,9 +1690,61 @@
     "z": [
      3.22,
      3.4
+    ],
+    "muesca": [
+     2.5,
+     0.4
+    ],
+    "taladros": [
+     [
+      -8.477,
+      3.424,
+      0.54
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.22,
+    "z": [
+     3.08,
+     3.6
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.07,
+    "z": [
+     2.9,
+     3.08
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.07,
+    "z": [
+     3.6,
+     3.95
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    -1.12,
+    0.15
+   ],
+   "certeza": "estimado",
+   "fuente": "guia-p18",
+   "margen": 0.2,
+   "nota": "El catálogo no deja ver el eje: se toma el cruce de los brazos"
+  },
+  "oscila": {
+   "valor": 7.5,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 2,
+   "nota": "Grados a cada lado del centro: con menos, las paletas atraviesan los dientes del escape"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -1607,7 +1804,7 @@
   "altura": {
    "valor": [
     4.95,
-    5.65
+    5.48
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1627,7 +1824,17 @@
    {
     "tipo": "brazo",
     "ancho": 0.7,
-    "largo": 10.4,
+    "largo": 10.5,
+    "interior": 0.3,
+    "z": [
+     5.1,
+     5.3
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.3,
     "z": [
      5.1,
      5.3
@@ -1636,9 +1843,21 @@
    {
     "tipo": "espiral",
     "radio": 2.6,
+    "interior": 0.5,
+    "vueltas": 12,
+    "grosor": 0.04,
     "z": [
-     5.5,
-     5.65
+     5.36,
+     5.48
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.52,
+    "interior": 0.3,
+    "z": [
+     5.3,
+     5.48
     ]
    }
   ],
@@ -1709,9 +1928,17 @@
   "cuerpos": [
    {
     "tipo": "disco",
-    "radio": 0.2,
+    "radio": 0.06,
     "z": [
      3.0,
+     3.16
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.2,
+    "z": [
+     3.16,
      3.45
     ]
    },
@@ -1719,7 +1946,15 @@
     "tipo": "disco",
     "radio": 0.3,
     "z": [
-     3.75,
+     3.45,
+     5.56
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.06,
+    "z": [
+     5.56,
      5.74
     ]
    }
@@ -1780,7 +2015,7 @@
   },
   "altura": {
    "valor": [
-    3.48,
+    3.2,
     3.72
    ],
    "certeza": "estimado",
@@ -1792,10 +2027,24 @@
    {
     "tipo": "disco",
     "radio": 0.9,
+    "interior": 0.3,
     "z": [
      3.48,
      3.72
     ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.13,
+    "z": [
+     3.2,
+     3.48
+    ],
+    "centro": [
+     -8.055,
+     3.026
+    ],
+    "rubi": true
    }
   ],
   "formaCuerpos": {
@@ -1828,13 +2077,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    -7.396,
-    3.817
+    -8.477,
+    3.424
    ],
    "certeza": "medido",
    "fuente": "jpm16+jpm12",
    "margen": 0.15,
-   "nota": "Origen del contorno; su anillo queda centrado en el volante"
+   "nota": "Dirección medida; distancia ajustada a los dientes"
   },
   "giro": {
    "valor": 200,
@@ -1858,8 +2107,8 @@
   },
   "altura": {
    "valor": [
-    6.1,
-    6.2
+    6.09,
+    6.15
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1870,11 +2119,21 @@
    {
     "tipo": "contorno",
     "z": [
-     6.1,
-     6.2
+     6.09,
+     6.15
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    1.1,
+    0.03
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -1900,18 +2159,20 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    -7.481,
-    2.849
+    -8.477,
+    3.424
    ],
    "certeza": "medido",
    "fuente": "jpm16+jpm12",
    "margen": 0.15,
-   "nota": "Origen del contorno; su anillo queda centrado en el volante"
+   "nota": "Dirección medida; distancia ajustada a los dientes"
   },
   "giro": {
-   "valor": 150,
-   "certeza": "estimado",
-   "fuente": "criterio"
+   "valor": 105.3,
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 5,
+   "nota": "Su brazo llega al tornillo del pitón"
   },
   "cara": 1,
   "medidas": {
@@ -1930,8 +2191,8 @@
   },
   "altura": {
    "valor": [
-    6.22,
-    6.32
+    6.16,
+    6.22
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -1942,11 +2203,28 @@
    {
     "tipo": "contorno",
     "z": [
-     6.22,
-     6.32
+     6.16,
+     6.22
+    ],
+    "taladros": [
+     [
+      -7.617,
+      0.271,
+      0.195
+     ]
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    1.13,
+    0.0
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -2536,7 +2814,7 @@
   },
   "altura": {
    "valor": [
-    0.7,
+    0.5,
     1.14
    ],
    "certeza": "estimado",
@@ -2548,6 +2826,7 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 0.28,
     "z": [
      1.0,
      1.14
@@ -2556,9 +2835,33 @@
    {
     "tipo": "disco",
     "radio": 1.0,
+    "interior": 0.28,
     "z": [
      0.7,
      1.0
+    ],
+    "taladros": [
+     [
+      0.121,
+      6.051,
+      0.295
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.48,
+    "interior": 0.28,
+    "z": [
+     0.5,
+     0.7
+    ],
+    "taladros": [
+     [
+      0.121,
+      6.051,
+      0.295
+     ]
     ]
    }
   ],
@@ -2637,7 +2940,7 @@
   },
   "altura": {
    "valor": [
-    0.46,
+    0.51,
     0.62
    ],
    "certeza": "estimado",
@@ -2649,11 +2952,21 @@
    {
     "tipo": "contorno",
     "z": [
-     0.46,
+     0.51,
      0.62
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    0.31,
+    0.02
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -2954,7 +3267,7 @@
   "altura": {
    "valor": [
     0.11,
-    0.4
+    0.69
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -2967,6 +3280,66 @@
     "z": [
      0.24,
      0.4
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.05,
+    "z": [
+     0.4,
+     0.69
+    ],
+    "centro": [
+     -5.35,
+     4.93
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.05,
+    "z": [
+     0.4,
+     0.69
+    ],
+    "centro": [
+     3.88,
+     3.72
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.05,
+    "z": [
+     0.4,
+     0.69
+    ],
+    "centro": [
+     -2.57,
+     -6.5
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     0.2,
+     0.24
+    ],
+    "centro": [
+     -2.1,
+     3.95
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.1,
+    "z": [
+     0.24,
+     0.4
+    ],
+    "centro": [
+     -2.1,
+     3.95
     ]
    },
    {
@@ -3025,14 +3398,15 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    6.6,
-    -5.2
+    6.01,
+    -4.7
    ],
    "certeza": "estimado",
-   "fuente": "criterio"
+   "fuente": "criterio",
+   "nota": "Dentro del disco de fecha, con la punta en su borde"
   },
   "giro": {
-   "valor": 140,
+   "valor": 64,
    "certeza": "estimado",
    "fuente": "criterio"
   },
@@ -3054,7 +3428,7 @@
   "altura": {
    "valor": [
     0.44,
-    0.69
+    0.62
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -3066,7 +3440,7 @@
     "tipo": "contorno",
     "z": [
      0.44,
-     0.69
+     0.62
     ]
    }
   ],
@@ -3122,7 +3496,7 @@
   },
   "altura": {
    "valor": [
-    0.64,
+    0.63,
     0.69
    ],
    "certeza": "estimado",
@@ -3134,7 +3508,7 @@
    {
     "tipo": "contorno",
     "z": [
-     0.64,
+     0.63,
      0.69
     ]
    }
@@ -3280,6 +3654,13 @@
     "z": [
      1.66,
      1.8
+    ],
+    "taladros": [
+     [
+      -8.325,
+      7.522,
+      0.32
+     ]
     ]
    }
   ],
@@ -3338,8 +3719,8 @@
   },
   "altura": {
    "valor": [
-    2.85,
-    3.95
+    2.95,
+    4.05
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -3350,8 +3731,23 @@
    {
     "tipo": "eje",
     "radio": 0.55,
-    "largo": 16.4,
-    "alturaEje": 3.4
+    "largo": 5.7,
+    "desfase": -5.35,
+    "alturaEje": 3.5
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.38,
+    "largo": 0.5,
+    "desfase": -2.25,
+    "alturaEje": 3.5
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.55,
+    "largo": 10.2,
+    "desfase": 3.1,
+    "alturaEje": 3.5
    }
   ],
   "sobresaleRadial": {
@@ -3426,6 +3822,7 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 0.82,
     "z": [
      1.56,
      2.5
@@ -3520,6 +3917,7 @@
    {
     "tipo": "disco",
     "radio": 0.8,
+    "interior": 0.3,
     "z": [
      1.54,
      2.52
@@ -3580,8 +3978,8 @@
   },
   "altura": {
    "valor": [
-    2.45,
-    4.35
+    2.55,
+    4.45
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -3592,8 +3990,46 @@
    {
     "tipo": "eje",
     "radio": 0.95,
-    "largo": 2.2,
-    "alturaEje": 3.4
+    "interior": 0.57,
+    "largo": 0.15,
+    "desfase": -1.025,
+    "alturaEje": 3.5,
+    "parte": "rueda",
+    "corona": true
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.95,
+    "interior": 0.57,
+    "largo": 0.1,
+    "desfase": -0.9,
+    "alturaEje": 3.5
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.68,
+    "interior": 0.57,
+    "largo": 1.05,
+    "desfase": -0.325,
+    "alturaEje": 3.5
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.95,
+    "interior": 0.57,
+    "largo": 0.65,
+    "desfase": 0.525,
+    "alturaEje": 3.5
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.95,
+    "interior": 0.57,
+    "largo": 0.25,
+    "desfase": 0.975,
+    "alturaEje": 3.5,
+    "parte": "rueda",
+    "corona": true
    }
   ],
   "dientes": {
@@ -3633,7 +4069,7 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    11.0,
+    11.06,
     0.0
    ],
    "certeza": "medido",
@@ -3663,8 +4099,8 @@
   },
   "altura": {
    "valor": [
-    1.8,
-    5.0
+    1.9,
+    5.1
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -3675,8 +4111,11 @@
    {
     "tipo": "eje",
     "radio": 1.6,
-    "largo": 0.55,
-    "alturaEje": 3.4
+    "interior": 0.57,
+    "largo": 0.5,
+    "desfase": 0,
+    "alturaEje": 3.5,
+    "parte": "rueda"
    }
   ],
   "dientes": {
@@ -3761,6 +4200,13 @@
     "z": [
      1.34,
      1.5
+    ],
+    "taladros": [
+     [
+      6.384,
+      0.112,
+      0.32
+     ]
     ]
    },
    {
@@ -4072,7 +4518,7 @@
   "altura": {
    "valor": [
     2.52,
-    3.2
+    2.83
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4085,7 +4531,7 @@
     "radio": 0.45,
     "z": [
      2.52,
-     3.2
+     2.83
     ]
    }
   ],
@@ -4303,6 +4749,18 @@
     "z": [
      2.02,
      2.27
+    ],
+    "taladros": [
+     [
+      11.472,
+      -7.366,
+      0.32
+     ],
+     [
+      7.008,
+      -4.397,
+      0.355
+     ]
     ]
    }
   ],
@@ -4373,6 +4831,7 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 0.86,
     "z": [
      5.4,
      5.58
@@ -4461,6 +4920,7 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 0.9,
     "z": [
      5.4,
      5.58
@@ -4633,8 +5093,8 @@
   },
   "altura": {
    "valor": [
-    2.45,
-    5.4
+    2.95,
+    5.6
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4646,8 +5106,17 @@
     "tipo": "disco",
     "radio": 0.85,
     "z": [
-     2.45,
-     5.4
+     2.95,
+     4.25
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.85,
+    "interior": 0.365,
+    "z": [
+     4.25,
+     5.6
     ]
    }
   ],
@@ -4706,8 +5175,8 @@
   },
   "altura": {
    "valor": [
-    2.55,
-    3.5
+    3.05,
+    3.95
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4718,9 +5187,12 @@
    {
     "tipo": "espiral",
     "radio": 4.2,
+    "interior": 0.9,
+    "vueltas": 13,
+    "grosor": 0.12,
     "z": [
-     2.55,
-     3.5
+     3.05,
+     3.95
     ]
    }
   ],
@@ -4779,8 +5251,8 @@
   },
   "altura": {
    "valor": [
-    3.52,
-    3.6
+    4.02,
+    4.1
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4793,8 +5265,8 @@
     "radio": 4.4,
     "interior": 0.95,
     "z": [
-     3.52,
-     3.6
+     4.02,
+     4.1
     ]
    }
   ],
@@ -4879,15 +5351,64 @@
     ]
    },
    {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     5.58,
+     5.62
+    ],
+    "centro": [
+     -1.191,
+     -7.15
+    ],
+    "taladros": [
+     [
+      -4.254,
+      -6.165,
+      0.355
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     5.24,
+     5.27
+    ],
+    "centro": [
+     -1.191,
+     -7.15
+    ],
+    "taladros": [
+     [
+      -4.254,
+      -6.165,
+      0.355
+     ]
+    ]
+   },
+   {
     "tipo": "placa",
     "radio": 0.9,
     "desde": [
-     -1.291,
-     -6.662
+     -4.254,
+     -6.165
+    ],
+    "centro": [
+     -1.191,
+     -7.15
     ],
     "z": [
      5.62,
      5.78
+    ],
+    "taladros": [
+     [
+      -4.254,
+      -6.165,
+      0.355
+     ]
     ]
    }
   ],
@@ -5016,6 +5537,14 @@
     "z": [
      2.0,
      2.2
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.45,
+    "z": [
+     2.2,
+     2.25
     ]
    },
    {
@@ -5160,8 +5689,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    0.082,
-    -2.231
+    0.422,
+    -2.106
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -5205,6 +5734,13 @@
     "z": [
      4.55,
      4.9
+    ],
+    "taladros": [
+     [
+      -11.751,
+      -3.445,
+      0.37
+     ]
     ]
    }
   ],
@@ -5277,6 +5813,18 @@
     "z": [
      1.52,
      1.68
+    ],
+    "taladros": [
+     [
+      9.22,
+      -8.67,
+      0.68
+     ],
+     [
+      6.45,
+      -8.593,
+      0.33
+     ]
     ]
    }
   ],
@@ -5376,8 +5924,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    7.12,
-    -5.803
+    7.15,
+    -5.953
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -5563,6 +6111,13 @@
     "z": [
      2.24,
      2.36
+    ],
+    "taladros": [
+     [
+      1.607,
+      -8.482,
+      0.26
+     ]
     ]
    }
   ],
@@ -5621,8 +6176,8 @@
   },
   "altura": {
    "valor": [
-    1.72,
-    1.8
+    1.82,
+    1.9
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -5633,8 +6188,15 @@
    {
     "tipo": "contorno",
     "z": [
-     1.72,
-     1.8
+     1.82,
+     1.9
+    ],
+    "taladros": [
+     [
+      14.106,
+      2.969,
+      0.32
+     ]
     ]
    }
   ],
@@ -6253,8 +6815,8 @@
   },
   "altura": {
    "valor": [
-    1.4,
-    3.6
+    1.54,
+    5.1
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6263,12 +6825,32 @@
   },
   "cuerpos": [
    {
-    "tipo": "caja",
+    "tipo": "lamina",
     "ancho": 0.25,
+    "largo": 4.06,
     "z": [
-     1.4,
-     3.6
-    ]
+     1.54,
+     5.1
+    ],
+    "alturaEje": 2.6,
+    "desfase": 0.175,
+    "interior": 0.275,
+    "angulo": 55.49,
+    "unidad": 0
+   },
+   {
+    "tipo": "lamina",
+    "ancho": 0.25,
+    "largo": 4.06,
+    "z": [
+     1.54,
+     5.1
+    ],
+    "alturaEje": 2.6,
+    "desfase": 0.175,
+    "interior": 0.275,
+    "angulo": -160.08,
+    "unidad": 1
    }
   ],
   "sobresaleRadial": {
@@ -6350,6 +6932,7 @@
     "tipo": "eje",
     "radio": 0.7,
     "largo": 7.7,
+    "desfase": 0,
     "alturaEje": 3.0,
     "angulo": 30
    }
@@ -6487,8 +7070,8 @@
   },
   "altura": {
    "valor": [
-    5.4,
-    5.6
+    5.38,
+    5.56
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6499,9 +7082,10 @@
    {
     "tipo": "engrane",
     "parte": "rueda",
+    "interior": 0.76,
     "z": [
-     5.4,
-     5.6
+     5.38,
+     5.56
     ]
    }
   ],
@@ -6550,20 +7134,22 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    3.575,
-    11.91
+    -1.115,
+    12.902
    ],
-   "certeza": "estimado",
-   "fuente": "jpm11",
-   "margen": 1
+   "certeza": "medido",
+   "fuente": "jpm12",
+   "margen": 0.3,
+   "nota": "Donde se ve su tornillo"
   },
   "giro": {
-   "valor": 0,
+   "valor": 343,
    "certeza": "estimado",
-   "fuente": "criterio",
-   "nota": "Pieza de revolución o de fase libre"
+   "fuente": "jpm11",
+   "margen": 8,
+   "nota": "Girado lo justo para que su brazo roce el rochete"
   },
-  "cara": 1,
+  "cara": -1,
   "medidas": {
    "ancho": {
     "valor": 13.61,
@@ -6590,13 +7176,30 @@
   },
   "cuerpos": [
    {
-    "tipo": "muelle",
+    "tipo": "contorno",
     "z": [
      5.4,
      5.55
+    ],
+    "taladros": [
+     [
+      -1.115,
+      12.902,
+      0.225
+     ]
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    5.3,
+    0.4
+   ],
+   "certeza": "estimado",
+   "fuente": "guia-p18",
+   "margen": 0.5,
+   "nota": "El agujero del tornillo no se ve en el catálogo"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -6653,8 +7256,8 @@
   },
   "altura": {
    "valor": [
-    5.38,
-    5.95
+    4.95,
+    6.2
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6672,10 +7275,34 @@
    },
    {
     "tipo": "disco",
+    "radio": 0.5,
+    "z": [
+     5.78,
+     5.8
+    ]
+   },
+   {
+    "tipo": "disco",
     "radio": 3.1,
     "z": [
-     5.82,
-     5.95
+     5.8,
+     5.88
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.1,
+    "z": [
+     4.95,
+     5.38
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.1,
+    "z": [
+     5.88,
+     6.2
     ]
    }
   ],
@@ -6731,17 +7358,20 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    1.2,
-    0.4
+    0.418,
+    0.166
    ],
    "certeza": "estimado",
-   "fuente": "guia",
-   "margen": 0.8
+   "fuente": "guia-p18+jpm12",
+   "margen": 0.3,
+   "nota": "En la excéntrica del rodamiento, hacia la rueda de transmisión"
   },
   "giro": {
-   "valor": 0,
-   "certeza": "estimado",
-   "fuente": "criterio"
+   "valor": 213.5,
+   "certeza": "deducido",
+   "fuente": "guia-p18+jpm12",
+   "margen": 5,
+   "nota": "Sus dos ganchos abrazan la rueda de transmisión"
   },
   "cara": 1,
   "medidas": {
@@ -6760,8 +7390,8 @@
   },
   "altura": {
    "valor": [
-    5.82,
-    5.95
+    5.89,
+    5.98
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6770,13 +7400,23 @@
   },
   "cuerpos": [
    {
-    "tipo": "trinqueteDoble",
+    "tipo": "contorno",
     "z": [
-     5.82,
-     5.95
+     5.89,
+     5.98
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    2.7,
+    -1.6
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "excentricidad": {
    "valor": 0.45,
    "certeza": "estimado",
@@ -6842,7 +7482,7 @@
   "altura": {
    "valor": [
     5.63,
-    5.76
+    6.0
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6855,6 +7495,30 @@
     "z": [
      5.63,
      5.76
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "z": [
+     5.76,
+     6.0
+    ],
+    "centro": [
+     4.879,
+     5.884
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "z": [
+     5.76,
+     6.0
+    ],
+    "centro": [
+     2.2,
+     -3.95
     ]
    }
   ],
@@ -6919,7 +7583,7 @@
   },
   "altura": {
    "valor": [
-    6.0,
+    5.88,
     6.5
    ],
    "certeza": "estimado",
@@ -6930,9 +7594,30 @@
   "cuerpos": [
    {
     "tipo": "disco",
+    "radio": 0.27,
+    "z": [
+     5.88,
+     6.0
+    ],
+    "centro": [
+     0.418,
+     0.166
+    ]
+   },
+   {
+    "tipo": "disco",
     "radio": 2.8,
     "z": [
      6.0,
+     6.24
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 2.6,
+    "interior": 0.29,
+    "z": [
+     6.24,
      6.5
     ]
    }
@@ -6992,8 +7677,8 @@
   },
   "altura": {
    "valor": [
-    6.26,
-    6.36
+    6.14,
+    6.24
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -7006,8 +7691,25 @@
     "radio": 4.0,
     "interior": 2.85,
     "z": [
-     6.26,
-     6.36
+     6.14,
+     6.24
+    ],
+    "taladros": [
+     [
+      2.561,
+      -2.017,
+      0.22
+     ],
+     [
+      0.581,
+      3.279,
+      0.22
+     ],
+     [
+      -3.014,
+      -1.166,
+      0.22
+     ]
     ]
    }
   ],
@@ -7066,8 +7768,8 @@
   },
   "altura": {
    "valor": [
-    5.78,
-    5.8
+    5.84,
+    5.88
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -7079,8 +7781,8 @@
     "tipo": "disco",
     "radio": 2.4,
     "z": [
-     5.78,
-     5.8
+     5.84,
+     5.88
     ]
    }
   ],
@@ -7143,25 +7845,73 @@
   },
   "cuerpos": [
    {
-    "tipo": "sector",
-    "radio": 14.6,
-    "interior": 11.0,
+    "tipo": "contorno",
     "z": [
      6.42,
      7.02
+    ],
+    "recorte": [
+     0,
+     0,
+     15,
+     11.0
+    ],
+    "taladros": [
+     [
+      0.0,
+      0.0,
+      0.295
+     ]
     ]
    },
    {
-    "tipo": "sector",
-    "radio": 11.0,
-    "interior": 0,
+    "tipo": "contorno",
     "z": [
      6.62,
      6.82
+    ],
+    "recorte": [
+     0,
+     0,
+     11.0,
+     0.28
+    ],
+    "taladros": [
+     [
+      0.0,
+      0.0,
+      0.295
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.6,
+    "interior": 0.28,
+    "z": [
+     6.5,
+     6.62
+    ],
+    "taladros": [
+     [
+      0.0,
+      0.0,
+      0.295
+     ]
     ]
    }
   ],
   "propiaDel17": true,
+  "origen": {
+   "valor": [
+    0.0,
+    -6.32
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7218,7 +7968,7 @@
   },
   "altura": {
    "valor": [
-    5.76,
+    5.52,
     6.06
    ],
    "certeza": "estimado",
@@ -7230,13 +7980,23 @@
    {
     "tipo": "disco",
     "radio": 1.65,
-    "interior": 0.5,
+    "interior": 0.6,
     "z": [
-     5.76,
+     5.52,
+     5.58
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.65,
+    "interior": 1.32,
+    "z": [
+     5.58,
      6.06
     ]
    }
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7293,8 +8053,8 @@
   },
   "altura": {
    "valor": [
-    2.5,
-    2.95
+    2.68,
+    3.18
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -7305,13 +8065,23 @@
    {
     "tipo": "disco",
     "radio": 1.45,
-    "interior": 0.5,
+    "interior": 0.6,
     "z": [
-     2.5,
-     2.95
+     3.12,
+     3.18
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.45,
+    "interior": 1.32,
+    "z": [
+     2.68,
+     3.12
     ]
    }
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7368,15 +8138,64 @@
   },
   "altura": {
    "valor": [
-    2.6,
-    5.95
+    [
+     2.98,
+     3.1
+    ],
+    [
+     5.6,
+     5.72
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.96,
+    "interior": 0.55,
+    "z": [
+     2.98,
+     3.1
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.55,
+    "interior": 0.07,
+    "z": [
+     2.98,
+     3.1
+    ],
+    "rubi": true,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.96,
+    "interior": 0.55,
+    "z": [
+     5.6,
+     5.72
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.55,
+    "interior": 0.07,
+    "z": [
+     5.6,
+     5.72
+    ],
+    "rubi": true,
+    "unidad": 1
+   }
+  ],
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7438,15 +8257,25 @@
   },
   "altura": {
    "valor": [
-    5.95,
-    6.0
+    5.74,
+    5.86
    ],
    "certeza": "estimado",
    "fuente": "criterio",
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "z": [
+     5.74,
+     5.86
+    ],
+    "rubi": true
+   }
+  ],
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7502,15 +8331,25 @@
   },
   "altura": {
    "valor": [
-    2.55,
-    2.6
+    2.86,
+    2.98
    ],
    "certeza": "estimado",
    "fuente": "criterio",
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "z": [
+     2.86,
+     2.98
+    ],
+    "rubi": true
+   }
+  ],
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7572,15 +8411,48 @@
   },
   "altura": {
    "valor": [
-    2.5,
-    6.08
+    [
+     2.79,
+     2.85
+    ],
+    [
+     5.87,
+     5.93
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "contorno",
+    "z": [
+     2.79,
+     2.85
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     5.87,
+     5.93
+    ],
+    "unidad": 1
+   }
+  ],
+  "origen": {
+   "valor": [
+    -0.06,
+    -0.2
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18+guia-p19",
+   "margen": 0.1,
+   "nota": "Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -7727,7 +8599,21 @@
    "margen": 0.3,
    "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "arco",
+    "radio": 15.95,
+    "interior": 15.62,
+    "angulos": [
+     45,
+     254
+    ],
+    "z": [
+     3.2,
+     3.5
+    ]
+   }
+  ],
   "sobresaleRadial": {
    "valor": 0.4,
    "certeza": "medido",
@@ -7759,10 +8645,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     -7.617,
-     0.271
-    ]
+    -7.617,
+    0.271
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -7787,20 +8671,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.33,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.4,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    5.4,
+    6.59
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.305,
+    "z": [
+     6.22,
+     6.47
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.305,
+    "z": [
+     6.47,
+     6.59
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.165,
+    "z": [
+     5.4,
+     6.22
+    ]
+   }
+  ],
   "sujeta": [
    "345470"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -7828,18 +8756,18 @@
   "posicion": {
    "valor": [
     [
-     5.166,
-     5.474
+     4.879,
+     5.884
     ],
     [
-     1.9,
-     -3.4
+     2.2,
+     -3.95
     ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
    "margen": 1.5,
-   "nota": "El primero está medido en jpm11 (±0,3). El segundo no se ve en ninguna foto: puesto en el agujero del otro extremo de la pieza"
+   "nota": "El primero está medido en jpm11 (±0,3). El segundo no se ve en ninguna foto: puesto cerca del otro extremo de la pieza, fuera del portarrodamiento. Unen la pieza al armazón: debajo está el rochete"
   },
   "giro": {
    "valor": 0,
@@ -7860,21 +8788,97 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.35,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.4,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    5.59,
+    6.5
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.1,
+     6.38
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.38,
+     6.5
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.175,
+    "z": [
+     5.59,
+     6.1
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.1,
+     6.38
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.38,
+     6.5
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.175,
+    "z": [
+     5.59,
+     6.1
+    ],
+    "unidad": 1
+   }
+  ],
   "sujeta": [
    "839805",
    "839805"
+  ],
+  "haciaPuentes": [
+   true,
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -7906,10 +8910,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     -1.115,
-     12.902
-    ]
+    -1.115,
+    12.902
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -7934,20 +8936,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.39,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.45,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.63,
+    6.0
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.43,
+    "z": [
+     5.55,
+     5.88
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.43,
+    "z": [
+     5.88,
+     6.0
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.195,
+    "z": [
+     4.63,
+     5.55
+    ]
+   }
+  ],
   "sujeta": [
    "381610"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -7974,10 +9020,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     1.607,
-     -8.482
-    ]
+    1.607,
+    -8.482
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -8002,20 +9046,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.46,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.35,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.89,
+    3.01
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.535,
+    "z": [
+     2.01,
+     2.24
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.535,
+    "z": [
+     1.89,
+     2.01
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.23,
+    "z": [
+     2.24,
+     3.01
+    ]
+   }
+  ],
   "sujeta": [
    "946805"
+  ],
+  "haciaPuentes": [
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8074,20 +9162,97 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.51,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.31,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    3.09,
+    4.41
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.1,
+     4.29
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.29,
+     4.41
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.255,
+    "z": [
+     3.09,
+     4.1
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.1,
+     4.29
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.29,
+     4.41
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.255,
+    "z": [
+     3.09,
+     4.1
+    ],
+    "unidad": 1
+   }
+  ],
   "sujeta": [
+   "161805",
    "161805"
+  ],
+  "haciaPuentes": [
+   true,
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8144,8 +9309,8 @@
      11.4
     ],
     [
-     -10.99,
-     -6.02
+     -11.04,
+     -6.17
     ],
     [
      9.22,
@@ -8175,18 +9340,288 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.58,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.32,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     2.77,
+     4.29
+    ],
+    [
+     2.77,
+     4.29
+    ],
+    [
+     1.7,
+     3.22
+    ],
+    [
+     1.34,
+     2.86
+    ],
+    [
+     1.5,
+     3.02
+    ],
+    [
+     0.7,
+     2.22
+    ],
+    [
+     0.7,
+     2.22
+    ],
+    [
+     0.7,
+     2.22
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     3.97,
+     4.17
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.17,
+     4.29
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     2.77,
+     3.97
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     3.97,
+     4.17
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     4.17,
+     4.29
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     2.77,
+     3.97
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.82,
+     2.02
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.7,
+     1.82
+    ],
+    "ranura": 0.16,
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     2.02,
+     3.22
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.46,
+     1.66
+    ],
+    "unidad": 3
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.34,
+     1.46
+    ],
+    "ranura": 0.16,
+    "unidad": 3
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.66,
+     2.86
+    ],
+    "unidad": 3
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.62,
+     1.82
+    ],
+    "unidad": 4
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     1.5,
+     1.62
+    ],
+    "ranura": 0.16,
+    "unidad": 4
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.82,
+     3.02
+    ],
+    "unidad": 4
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.82,
+     1.02
+    ],
+    "unidad": 5
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.7,
+     0.82
+    ],
+    "ranura": 0.16,
+    "unidad": 5
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.02,
+     2.22
+    ],
+    "unidad": 5
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.82,
+     1.02
+    ],
+    "unidad": 6
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.7,
+     0.82
+    ],
+    "ranura": 0.16,
+    "unidad": 6
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.02,
+     2.22
+    ],
+    "unidad": 6
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.82,
+     1.02
+    ],
+    "unidad": 7
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.785,
+    "z": [
+     0.7,
+     0.82
+    ],
+    "ranura": 0.16,
+    "unidad": 7
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.02,
+     2.22
+    ],
+    "unidad": 7
+   }
+  ],
   "sujeta": [
    "122805",
    "122805",
@@ -8196,6 +9631,16 @@
    "195806",
    "195806",
    "195806"
+  ],
+  "haciaPuentes": [
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8260,18 +9705,90 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.49,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.41,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.89,
+    3.31
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 0.71,
+    "largo": 0.29,
+    "desfase": 0.445,
+    "alturaEje": 2.6,
+    "angulo": 55.49,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.71,
+    "largo": 0.12,
+    "desfase": 0.65,
+    "alturaEje": 2.6,
+    "ranura": 0.16,
+    "angulo": 55.49,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.245,
+    "largo": 1.27,
+    "desfase": -0.335,
+    "alturaEje": 2.6,
+    "angulo": 55.49,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.71,
+    "largo": 0.29,
+    "desfase": 0.445,
+    "alturaEje": 2.6,
+    "angulo": -160.08,
+    "unidad": 1
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.71,
+    "largo": 0.12,
+    "desfase": 0.65,
+    "alturaEje": 2.6,
+    "ranura": 0.16,
+    "angulo": -160.08,
+    "unidad": 1
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.245,
+    "largo": 1.27,
+    "desfase": -0.335,
+    "alturaEje": 2.6,
+    "angulo": -160.08,
+    "unidad": 1
+   }
+  ],
   "sujeta": [
    "952805",
    "952805"
@@ -8342,20 +9859,127 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.44,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.41,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.73,
+    6.51
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.1,
+     6.39
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.39,
+     6.51
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.22,
+    "z": [
+     4.73,
+     6.1
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.1,
+     6.39
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.39,
+     6.51
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.22,
+    "z": [
+     4.73,
+     6.1
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.1,
+     6.39
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.585,
+    "z": [
+     6.39,
+     6.51
+    ],
+    "ranura": 0.16,
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.22,
+    "z": [
+     4.73,
+     6.1
+    ],
+    "unidad": 2
+   }
+  ],
   "sujeta": [
+   "191805",
+   "191805",
    "191805"
+  ],
+  "haciaPuentes": [
+   true,
+   true,
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8387,10 +10011,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     -11.751,
-     -3.445
-    ]
+    -11.751,
+    -3.445
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -8415,20 +10037,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.68,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.48,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    2.48,
+    5.38
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.04,
+    "z": [
+     4.9,
+     5.26
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.04,
+    "z": [
+     5.26,
+     5.38
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.34,
+    "z": [
+     2.48,
+     4.9
+    ]
+   }
+  ],
   "sujeta": [
    "941805"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8495,23 +10161,171 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.62,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.42,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     3.39,
+     5.62
+    ],
+    [
+     3.39,
+     5.62
+    ],
+    [
+     3.39,
+     5.62
+    ],
+    [
+     2.79,
+     5.02
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.2,
+     5.5
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.5,
+     5.62
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.31,
+    "z": [
+     3.39,
+     5.2
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.2,
+     5.5
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.5,
+     5.62
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.31,
+    "z": [
+     3.39,
+     5.2
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.2,
+     5.5
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     5.5,
+     5.62
+    ],
+    "ranura": 0.16,
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.31,
+    "z": [
+     3.39,
+     5.2
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     4.6,
+     4.9
+    ],
+    "unidad": 3
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     4.9,
+     5.02
+    ],
+    "ranura": 0.16,
+    "unidad": 3
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.31,
+    "z": [
+     2.79,
+     4.6
+    ],
+    "unidad": 3
+   }
+  ],
   "sujeta": [
    "112806",
    "112806",
    "112806",
    "171805"
+  ],
+  "haciaPuentes": [
+   true,
+   true,
+   true,
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8577,18 +10391,90 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.51,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.35,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.84,
+    3.36
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "eje",
+    "radio": 0.76,
+    "largo": 0.23,
+    "desfase": 0.116,
+    "alturaEje": 2.6,
+    "angulo": 103.97,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.76,
+    "largo": 0.12,
+    "desfase": 0.291,
+    "alturaEje": 2.6,
+    "ranura": 0.16,
+    "angulo": 103.97,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.255,
+    "largo": 1.73,
+    "desfase": -0.864,
+    "alturaEje": 2.6,
+    "angulo": 103.97,
+    "unidad": 0
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.76,
+    "largo": 0.23,
+    "desfase": 0.116,
+    "alturaEje": 2.6,
+    "angulo": -52.26,
+    "unidad": 1
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.76,
+    "largo": 0.12,
+    "desfase": 0.291,
+    "alturaEje": 2.6,
+    "ranura": 0.16,
+    "angulo": -52.26,
+    "unidad": 1
+   },
+   {
+    "tipo": "eje",
+    "radio": 0.255,
+    "largo": 1.73,
+    "desfase": -0.864,
+    "alturaEje": 2.6,
+    "angulo": -52.26,
+    "unidad": 1
+   }
+  ],
   "sujeta": [
    "ESFERA",
    "ESFERA"
@@ -8625,10 +10511,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     0.0,
-     0.0
-    ]
+    0.0,
+    0.0
    ],
    "certeza": "medido",
    "fuente": "guia-p22",
@@ -8653,20 +10537,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.53,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.33,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
+    6.24,
     7.15
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.145,
+    "z": [
+     6.82,
+     7.03
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.145,
+    "z": [
+     7.03,
+     7.15
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.265,
+    "z": [
+     6.24,
+     6.82
+    ]
+   }
+  ],
   "sujeta": [
    "500808"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8693,10 +10621,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     2.986,
-     6.486
-    ]
+    2.986,
+    6.486
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -8721,20 +10647,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.67,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.43,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    3.92,
+    6.05
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.89,
+    "z": [
+     5.62,
+     5.93
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.89,
+    "z": [
+     5.93,
+     6.05
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.335,
+    "z": [
+     3.92,
+     5.62
+    ]
+   }
+  ],
   "sujeta": [
    "285690"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8761,10 +10731,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     6.45,
-     -8.593
-    ]
+    6.45,
+    -8.593
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -8789,20 +10757,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.6,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.32,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.2,
+    2.32
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.145,
+    "z": [
+     1.32,
+     1.52
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.145,
+    "z": [
+     1.2,
+     1.32
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     1.52,
+     2.32
+    ]
+   }
+  ],
   "sujeta": [
    "942805"
+  ],
+  "haciaPuentes": [
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8829,10 +10841,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     -4.254,
-     -6.165
-    ]
+    -4.254,
+    -6.165
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -8857,20 +10867,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.65,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.43,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.84,
+    6.21
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.09,
+    "z": [
+     5.78,
+     6.09
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.09,
+    "z": [
+     6.09,
+     6.21
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.325,
+    "z": [
+     4.84,
+     5.78
+    ]
+   }
+  ],
   "sujeta": [
    "934805"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8933,22 +10987,127 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.58,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.37,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    0.21,
+    1.78
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.33,
+     0.58
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.21,
+     0.33
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     0.58,
+     1.78
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.33,
+     0.58
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.21,
+     0.33
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     0.58,
+     1.78
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.33,
+     0.58
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.71,
+    "z": [
+     0.21,
+     0.33
+    ],
+    "ranura": 0.16,
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     0.58,
+     1.78
+    ],
+    "unidad": 2
+   }
+  ],
   "sujeta": [
    "808805",
    "808805",
    "808805"
+  ],
+  "haciaPuentes": [
+   false,
+   false,
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -8980,10 +11139,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     0.121,
-     6.051
-    ]
+    0.121,
+    6.051
    ],
    "certeza": "medido",
    "fuente": "blue27",
@@ -9008,20 +11165,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.53,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.33,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    0.22,
+    1.39
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.865,
+    "z": [
+     0.34,
+     0.5
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.865,
+    "z": [
+     0.22,
+     0.34
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.265,
+    "z": [
+     0.5,
+     1.39
+    ]
+   }
+  ],
   "sujeta": [
    "867805"
+  ],
+  "haciaPuentes": [
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -9048,10 +11249,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     6.384,
-     0.112
-    ]
+    6.384,
+    0.112
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -9076,20 +11275,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.58,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.35,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    0.99,
+    2.72
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.04,
+    "z": [
+     1.11,
+     1.34
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.04,
+    "z": [
+     0.99,
+     1.11
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.29,
+    "z": [
+     1.34,
+     2.72
+    ]
+   }
+  ],
   "sujeta": [
    "803805"
+  ],
+  "haciaPuentes": [
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -9116,10 +11359,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     2.865,
-     -7.959
-    ]
+    2.865,
+    -7.959
    ],
    "certeza": "medido",
    "fuente": "jpm12",
@@ -9144,20 +11385,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.71,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.49,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.31,
+    6.09
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 1.115,
+    "z": [
+     5.6,
+     5.97
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 1.115,
+    "z": [
+     5.97,
+     6.09
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.355,
+    "z": [
+     4.31,
+     5.6
+    ]
+   }
+  ],
   "sujeta": [
    "290805"
+  ],
+  "haciaPuentes": [
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -9184,10 +11469,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     7.008,
-     -4.397
-    ]
+    7.008,
+    -4.397
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -9212,20 +11495,64 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.65,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.4,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.62,
+    3.45
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.735,
+    "z": [
+     1.74,
+     2.02
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.735,
+    "z": [
+     1.62,
+     1.74
+    ],
+    "ranura": 0.16
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.325,
+    "z": [
+     2.02,
+     3.45
+    ]
+   }
+  ],
   "sujeta": [
    "388805"
+  ],
+  "haciaPuentes": [
+   false
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -9288,20 +11615,127 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.05
+   },
+   "cana": {
+    "valor": 0.38,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Diámetro de la caña"
+   },
+   "cabeza": {
+    "valor": 0.35,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "Altura de la cabeza"
    }
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    5.57,
+    6.59
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.24,
+     6.47
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.47,
+     6.59
+    ],
+    "ranura": 0.16,
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.19,
+    "z": [
+     5.57,
+     6.24
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.24,
+     6.47
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.47,
+     6.59
+    ],
+    "ranura": 0.16,
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.19,
+    "z": [
+     5.57,
+     6.24
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.24,
+     6.47
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.485,
+    "z": [
+     6.47,
+     6.59
+    ],
+    "ranura": 0.16,
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.19,
+    "z": [
+     5.57,
+     6.24
+    ],
+    "unidad": 2
+   }
+  ],
   "sujeta": [
+   "835610",
+   "835610",
    "835610"
+  ],
+  "haciaPuentes": [
+   true,
+   true,
+   true
   ],
   "formaCuerpos": {
    "valor": "por capas",
@@ -9353,21 +11787,58 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.2,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.51,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    2.7,
+    3.75
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.265,
+    "z": [
+     2.7,
+     3.75
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.265,
+    "z": [
+     2.7,
+     3.75
+    ],
+    "unidad": 1
+   }
+  ],
   "sujeta": [
    "PLATINA",
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9423,22 +11894,79 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.2,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.58,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     2.5,
+     3.62
+    ],
+    [
+     2.5,
+     3.62
+    ],
+    [
+     2.02,
+     3.1
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     2.5,
+     3.62
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     2.5,
+     3.62
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     2.02,
+     3.1
+    ],
+    "unidad": 2
+   }
+  ],
   "sujeta": [
    "PLATINA",
    "PLATINA",
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9479,8 +12007,8 @@
      11.4
     ],
     [
-     -10.99,
-     -6.02
+     -11.04,
+     -6.17
     ],
     [
      9.22,
@@ -9498,23 +12026,94 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.2,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.58,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     2.27,
+     3.3
+    ],
+    [
+     1.52,
+     2.4
+    ],
+    [
+     1.52,
+     2.4
+    ],
+    [
+     1.83,
+     2.6
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     2.27,
+     3.3
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     1.52,
+     2.4
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     1.52,
+     2.4
+    ],
+    "unidad": 2
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.6,
+    "interior": 0.3,
+    "z": [
+     1.83,
+     2.6
+    ],
+    "unidad": 3
+   }
+  ],
   "sujeta": [
    "PLATINA",
    "PLATINA",
    "PLATINA",
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9546,10 +12145,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     -4.254,
-     -6.165
-    ]
+    -4.254,
+    -6.165
    ],
    "certeza": "medido",
    "fuente": "jpm12+jpm16+jpm22+jpm25",
@@ -9562,20 +12159,46 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.4,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.65,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.92,
+    5.62
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.335,
+    "z": [
+     4.92,
+     5.62
+    ]
+   }
+  ],
   "sujeta": [
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9601,10 +12224,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    [
-     6.45,
-     -8.593
-    ]
+    6.45,
+    -8.593
    ],
    "certeza": "medido",
    "fuente": "jpm12+jpm16+jpm22+jpm25",
@@ -9617,20 +12238,46 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.3,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.6,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    1.68,
+    2.5
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.65,
+    "interior": 0.31,
+    "z": [
+     1.68,
+     2.5
+    ]
+   }
+  ],
   "sujeta": [
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9680,22 +12327,69 @@
    "nota": "Pieza de revolución o de fase libre"
   },
   "cara": 1,
-  "medidas": {},
+  "medidas": {
+   "diametro": {
+    "valor": 1.6,
+    "certeza": "estimado",
+    "fuente": "criterio",
+    "margen": 0.4
+   },
+   "rosca": {
+    "valor": 0.62,
+    "certeza": "medido",
+    "fuente": "guia-p19",
+    "margen": 0.05,
+    "nota": "La caña de su tornillo"
+   }
+  },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    2.6,
+    4.92
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Se asienta sobre la pieza que sujeta"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "interior": 0.32,
+    "z": [
+     2.6,
+     4.92
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "interior": 0.32,
+    "z": [
+     2.6,
+     4.92
+    ],
+    "unidad": 1
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "interior": 0.32,
+    "z": [
+     2.6,
+     4.92
+    ],
+    "unidad": 2
+   }
+  ],
   "sujeta": [
    "PLATINA",
    "PLATINA",
    "PLATINA"
   ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9743,7 +12437,7 @@
   "cara": 1,
   "medidas": {
    "diametro": {
-    "valor": 1.4,
+    "valor": 1.6,
     "certeza": "medido",
     "fuente": "jpm12",
     "margen": 0.2
@@ -9751,14 +12445,43 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     2.25,
+     2.6
+    ],
+    [
+     3.64,
+     3.95
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "interior": 0.57,
+    "z": [
+     2.25,
+     2.6
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.8,
+    "interior": 0.42,
+    "z": [
+     3.64,
+     3.95
+    ],
+    "unidad": 1
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9820,14 +12543,26 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    2.42,
+    2.62
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.13,
+    "z": [
+     2.42,
+     2.62
+    ]
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9883,14 +12618,26 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    4.95,
+    5.12
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.11,
+    "z": [
+     4.95,
+     5.12
+    ]
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -9946,14 +12693,26 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    2.4,
+    2.6
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.11,
+    "z": [
+     2.4,
+     2.6
+    ]
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -10009,14 +12768,43 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     2.88,
+     3.04
+    ],
+    [
+     3.79,
+     3.95
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.08,
+    "z": [
+     2.88,
+     3.04
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.08,
+    "z": [
+     3.79,
+     3.95
+    ],
+    "unidad": 1
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -10078,14 +12866,43 @@
   },
   "altura": {
    "valor": [
-    0.0,
-    7.15
+    [
+     5.0,
+     5.2
+    ],
+    [
+     6.02,
+     6.2
+    ]
    ],
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Encastrado en la pieza que lo lleva"
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
   },
-  "cuerpos": [],
+  "cuerpos": [
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.11,
+    "z": [
+     5.0,
+     5.2
+    ],
+    "unidad": 0
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.7,
+    "interior": 0.11,
+    "z": [
+     6.02,
+     6.2
+    ],
+    "unidad": 1
+   }
+  ],
+  "encastrado": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",

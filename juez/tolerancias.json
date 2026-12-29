@@ -8,6 +8,7 @@
   "engrane": { "valor": 0.03, "motivo": "mm de penetración entre dientes: el perfil es dibujado, no el de Seiko" },
   "contacto": { "valor": 0.1, "motivo": "mm de penetración en contactos declarados" },
   "planta": { "valor": 0.05, "motivo": "mm entre el radio máximo de una pieza en la escena y el que dan sus formas en datos/" },
+  "material": { "valor": 0.6, "motivo": "Parte mínima del volumen que conservan la platina y los puentes tras vaciarse: una pieza mal puesta no choca con ellos, les abre un hueco" },
   "limite": { "valor": 0.02, "motivo": "mm sobre 31,2 × 7,15" },
   "alarmaMinutos": { "valor": 5, "motivo": "SPEC.md" },
   "alarmaDuracion": { "valor": 2, "motivo": "segundos sobre lo medido en el vídeo 3 (9,0 s); SPEC.md pide unos 10 s" },

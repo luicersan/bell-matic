@@ -4,7 +4,7 @@ import type { Motor } from './contrato';
 
 export type Resultado = { bloque: string; prueba: string; estado: 'ok' | 'FALLA' | 'pendiente'; detalle: string };
 /** `visor` son los datos tal como los entrega src/datos.ts, para compararlos con los archivos. */
-export interface Contexto { datos: Datos; motor: Motor; visor: Datos }
+export interface Contexto { datos: Datos; motor: Motor; visor: Datos; /** Cuántos instantes mirar en cada barrido de choques; sin valor, todos. */ instantes?: number }
 export const T = Object.fromEntries(Object.entries(tol).map(([k, v]) => [k, v.valor])) as Record<keyof typeof tol, number>;
 
 export class Acta {
