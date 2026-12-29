@@ -9,7 +9,7 @@
 | Frecuencia | 19.800 alternancias/hora | Documentado |
 | Reserva de marcha | 42 h | Documentado |
 | Alarma | unos 10 s; tolerancia ±5 min | Documentado |
-| Ángulo de levantamiento | 52° o 58,4° | Sin resolver |
+| Ángulo de levantamiento | 58,4° (Ranfft y WatchGuy; otra web, 58,5°) | Documentado, sin fuente de Seiko |
 | Muelle real | 0,950 × 10,500 × 0,120 × 400 mm (Ranfft) | Por confirmar |
 
 No se ha encontrado publicado ningún número de dientes ni cotas por pieza.

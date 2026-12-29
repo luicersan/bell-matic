@@ -21,15 +21,19 @@ Ver y manejar en el navegador el movimiento de un Bell-Matic de 17 rubíes: cóm
 | Deducido | Lo obliga un cálculo |
 | Estimado | Sin respaldo; elegido para que encaje |
 
+La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dientes medidos y la altura estimada.
+
+**Alturas:** no hay fuentes, así que se aceptan estimadas. El visor lo dice a la vista: fiel en planta y funcionamiento, verosímil en altura. Que no haya choques demuestra que el modelo es coherente, no que sus alturas sean las reales.
+
 ## Funciones
 
 1. **Movimiento en marcha**, con pausa, cámara lenta, avance rápido y hora ajustable.
 2. **Despiece por capas** animado, y aislamiento de cualquier pieza.
 3. **Ficha de pieza:** nombre, referencia Seiko, función, dientes, medidas y certeza de cada dato.
-4. **Vista de certeza:** colorea las piezas según su nivel más débil.
+4. **Vista de certeza:** colorea las piezas según la certeza del dato elegido: dientes, planta o altura.
 5. **Corona de tres posiciones:** cuerda de la alarma, ajuste de la alarma, y ajuste de hora y fecha.
 6. **Botón de las 2:** activa y desactiva la alarma y cambia la fecha. Confirmar su lógica en la guía técnica.
-7. **Alarma completa:** cuerda, ajuste, disparo, martillo, sonido y parada al agotarse.
+7. **Alarma completa:** cuerda, ajuste, disparo, martillo, sonido y parada al agotarse. El sonido se sintetiza, ajustado a lo medido en el vídeo 3; no se usa la grabación.
 8. **Carga automática:** el rotor carga el muelle real en los dos sentidos.
 9. **Recorridos guiados:** tren de rodaje, escape, carga automática, alarma y calendario.
 
@@ -66,7 +70,6 @@ El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 
 ## Preguntas abiertas
 
-- ¿En qué se diferencian físicamente las tres piezas propias del de 17 rubíes (puente de rodaje, platina del calendario y rotor)?
-- ¿Hay secciones con alturas en la guía técnica?
-- ¿Ángulo de levantamiento de 52° o de 58,4°?
-- ¿El sonido sale de mis vídeos o se sintetiza a partir de ellos?
+- ¿Qué segundero se modela? Al reloj de Luis le falta. No bloquea la fase 1: pertenece a la fase de esfera y agujas.
+
+Las demás se resolvieron en la fase 0. Las respuestas están en `docs/PROGRESO.md`.

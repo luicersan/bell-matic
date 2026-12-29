@@ -2,7 +2,7 @@
 
 ## Estado
 
-- **Fase 0 (qué tenemos): terminada**, pendiente de que Luis la revise.
+- **Fase 0 (qué tenemos): terminada.** Decisiones tomadas el 29-12-2026.
 - Fase 1 (datos y juez): sin empezar. No hay código del visor.
 
 ## Repositorio
@@ -32,7 +32,7 @@ Matiz a `FUENTES.md`: el aro de alarma también cambia de referencia (8608998 �
 | ¿Diferencias de las tres piezas? | Tabla anterior | Documentado y deducido |
 | ¿Secciones con alturas? | **No.** Hay secciones parciales sin cotas (figs. 2 y 3, viñetas de las págs. 13, 16 y 17) y cinco siluetas de perfil a tamaño natural en el catálogo: centro, tercera, segundos, escape y rueda de alarma. Única cota: 0,25 mm (arandela de esfera, igual al muelle del tirete) | Documentado |
 | ¿52° o 58,4°? | **58,4°.** Lo dan Ranfft y la lista de WatchGuy; otra web dice 58,5°. Nadie da 52° para el 4006A; en WatchGuy es el valor de otro calibre, el 4205C. Pueden copiarse entre sí | Documentado, sin fuente de Seiko |
-| ¿Sonido del vídeo o sintetizado? | **Propuesta: sintetizar**, ajustado al vídeo 3. El original está comprimido, y `CLAUDE.md` reserva `referencias/` para medir y comparar. El tictac no está grabado | Decide Luis |
+| ¿Sonido del vídeo o sintetizado? | **Sintetizar**, ajustado al vídeo 3. El original está comprimido, y `CLAUDE.md` reserva `referencias/` para medir y comparar. El tictac no está grabado | Decidido por Luis |
 
 El botón de las 2, según la guía (págs. 3-6):
 
@@ -81,13 +81,19 @@ Escala: el catálogo rotula los tornillos «2/1», y el resto sale a tamaño nat
 | Tercera | 7,3 mm | 7,0 mm |
 | Barrilete | 12,9 mm | 13,1 mm |
 
-## Por decidir antes de la fase 1
+## Decisiones de Luis (29-12-2026)
 
-1. Aceptar que las alturas serán estimadas, o conseguir medidas reales.
-2. Certeza por dato (dientes, planta, altura) en vez de por pieza. Con el «nivel más débil» de SPEC.md casi todo saldría estimado.
-3. Sonido sintetizado o recortado del vídeo.
-4. Qué segundero se modela.
-5. «Límites» del juez: aclarar que 31,2 × 7,15 mm no incluye esfera, aro de alarma, tija ni botón.
+1. Se aceptan alturas estimadas.
+2. La certeza va por dato (dientes, planta, altura), no por pieza.
+3. El sonido se sintetiza a partir de lo medido en el vídeo 3.
+
+Ya están en `SPEC.md`.
+
+## Pendiente de decidir
+
+1. Qué segundero se modela. No bloquea la fase 1.
+2. «Límites» del juez: aclarar que 31,2 × 7,15 mm no incluye esfera, aro de alarma, tija ni botón. Se cierra en la fase 1, con las tolerancias.
+3. Regla propuesta para los dientes: dos fotos reales, o una foto y una ecuación.
 
 ## Intentado sin éxito
 
