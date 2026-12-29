@@ -93,7 +93,12 @@ function contorno(d: Datos, p: Pieza): Region {
 function metal(p: Pieza, c: Cuerpo): Metal {
   if (c.rubi || p.capa === 'rubíes') return 'rubi';
   if (p.vaciado) return 'niquel';
-  return p.capa === 'tubos' || (c.parte === 'rueda' && !['251805', '205805', '285690', '290805'].includes(p.ref)) ? 'laton' : 'acero';
+  return p.capa === 'tubos' || (c.parte === 'rueda' && !['251805', '205805', '285690', '290805', '801805', '870805', 'RUEDA-DIA', '282805', '283805'].includes(p.ref)) ? 'laton' : 'acero';
+}
+
+/** Dientes triangulares hacia dentro, como los del disco de fecha. */
+function puntas(n: number, fuera: number, dentro: number, ancho: number, fase: number): Region {
+  return Array.from({ length: n }, (_, i) => { const a = fase + VUELTA * i / n, m = Math.asin(ancho / 2 / fuera); return [polar(dentro, a), polar(fuera, a + m), polar(fuera, a - m)].reverse(); });
 }
 
 const restaPar = (a: [number, number], b: readonly number[]): [number, number] => [a[0] - (b[0] ?? 0), a[1] - (b[1] ?? 0)];
@@ -113,6 +118,7 @@ export function forma(d: Datos, p: Pieza, unidad: number, fase: (parte: string) 
       case 'disco': area = corona(r, c.interior); break;
       case 'engrane': area = engrane(d, p, c, g); gira = true; break;
       case 'estrella': area = estrella(n, r, g); gira = true; break;
+      case 'puntas': area = puntas(n, c.exterior ?? 0, c.interior ?? 0, c.ancho ?? 0, g); gira = true; break;
       case 'anillo': area = resta(circulo(c.exterior ?? 0), perfil(d, n, p.modulos?.[c.parte ?? '']?.valor ?? 0, 'hueco', g)); gira = true; break;
       case 'brazo': area = resta(rectangulo(c.largo ?? 0, c.ancho ?? 0), circulo(c.interior ?? 0)); gira = true; break;
       case 'espiral': area = espiral(c); gira = true; break;
@@ -126,6 +132,7 @@ export function forma(d: Datos, p: Pieza, unidad: number, fase: (parte: string) 
     }
     if (c.ranura) area = resta(area, rectangulo(3 * r, c.ranura));
     if (c.recorte) { const [cx = 0, cy = 0, re = 0, ri = 0] = c.recorte, [u, v] = aLocal([cx, cy]); area = corta(area, corona(re, ri, u, v)); }
+    if (c.huecos) area = resta(area, c.huecos.flatMap(([re = 0, ri = 0, a = 0, b = 0]) => sector(re, ri, rad(a), rad(b))));
     if (c.muesca) { const [de = 0, w = 0] = c.muesca, a = rad(p.giro.valor); area = resta(area, rectangulo(9, w, (de + 4.5) * Math.cos(a), (de + 4.5) * Math.sin(a), a)); }
     if (c.taladros) area = resta(area, une(...c.taladros.map(([u = 0, v = 0, q = 0]) => circulo(q, ...restaPar(aLocal([u, v]), [x, y])))));
     if (c.tipo === 'eje' || c.tipo === 'lamina') {
@@ -136,13 +143,18 @@ export function forma(d: Datos, p: Pieza, unidad: number, fase: (parte: string) 
     }
     const [z0, z1] = c.z ?? [];
     if (z0 === undefined || z1 === undefined || z1 <= z0) throw new Error(`${p.ref}: altura no válida`);
+    gira ||= c.gira ?? false;
     let barrido = gira ? corona(radio(area), c.tipo === 'anillo' ? (p.modulos?.rueda?.valor ?? 0) * n / 2 - 0.25 : c.interior ?? 0) : area;
     // Lo que gira descentrado barre un anillo entero
-    if (c.centro && ['331610'].includes(p.ref)) barrido = mueve(circulo(radio(mueve(area, x, y))), -x, -y);
+    if (c.centro && (c.gira || p.ref === '331610')) { const e = Math.hypot(x, y); barrido = mueve(corona(e + r, Math.max(0, e - r)), -x, -y); }
     if (p.capa === 'tubos') barrido = circulo(r); // su agujero sigue libre por debajo del tornillo
-    const oscila = p.oscila?.valor;
-    if (oscila && !gira) barrido = une(...[-1, -0.5, 0, 0.5, 1].map((k) => mueve(area, 0, 0, rad(k * oscila))));
-    f.prismas.push({ area: mueve(area, x, y), barrido: mueve(barrido, x, y), z0, z1, metal: metal(p, c), gira });
+    let fin = mueve(barrido, x, y);
+    const o = p.oscila?.valor, [a0 = 0, a1 = 0] = o ? [-o, o] : p.recorrido?.valor ?? [], pasos = Math.max(1, Math.ceil(rad(a1 - a0) * radio(fin) / 0.25));
+    if (a1 > a0 && !gira) fin = une(...Array.from({ length: pasos + 1 }, (_, k) => mueve(fin, 0, 0, rad(a0 + (a1 - a0) * k / pasos))));
+    if (p.desliza) { const w = rad(p.direccion?.valor ?? 0), n = 12, ds = p.desliza.valor, s0 = Math.min(...ds), s1 = Math.max(...ds); fin = une(...Array.from({ length: n + 1 }, (_, k) => { const q = s0 + (s1 - s0) * k / n; return mueve(fin, q * Math.cos(w), q * Math.sin(w)); })); }
+    if (p.orbita) fin = une(...Array.from({ length: 12 }, (_, k) => { const w = VUELTA * k / 12, q = p.orbita?.valor ?? 0; return mueve(fin, q * Math.cos(w) - px, q * Math.sin(w) - py); }));
+    if (p.arrastre) { const { pivote: [cx = 0, cy = 0], angulos: [b0 = 0, b1 = 0] } = p.arrastre.valor, m = Math.ceil(Math.abs(b1 - b0) / 4); fin = une(...Array.from({ length: m + 1 }, (_, k) => mueve(mueve(mueve(fin, px - cx, py - cy), 0, 0, rad(b0 + (b1 - b0) * k / m)), cx - px, cy - py))); }
+    f.prismas.push({ area: mueve(area, x, y), barrido: fin, z0, z1, metal: metal(p, c), gira });
   }
   return f;
 }

@@ -36,6 +36,7 @@ A['r934']=junto(A['arbolal'],bb(517,712),M['alarma']*27.5)
 A['estrella']=junto(A['r934'],dd(737,1060),M['alarma2']*22.5)
 A['minutera']=junto(O,dd(911,812),M['minutera']*27.5); M['horas']=round(np.linalg.norm(A['minutera'])/22,5)
 A['r957']=junto(A['minutera'],dd(1075,785),M['minutera']*28)
+_v,_c,_s=A['r957']-A['minutera'],np.cos(np.radians(3.2)),np.sin(np.radians(3.2)); A['r957']=A['minutera']+[_c*_v[0]-_s*_v[1],_s*_v[0]+_c*_v[1]]  # 0,2 mm más arriba: la de ajuste, en la báscula, no puede rozar la minutera
 A['i820']=junto(O,dd(749,531),M['horas']*23); A['i817']=junto(A['i820'],dd(712,430),M['horas']*14)
 A['r867']=junto(A['i817'],np.array([.15,6.06]),M['horas']*20)
 A['i954']=junto(O,dd(437,682),M['ajuste']*45)
@@ -66,6 +67,17 @@ X=lambda r,h,largo,des=0,ri=0,**k:dict(tipo='eje',radio=r,**({'interior':ri} if 
 AGU=lambda v:dict(origen=D(v,med,'guia-p18+guia-p19',.1,'Punto del contorno del catálogo que va en la posición de la pieza: su agujero o pivote'))
 mod=lambda m,f='dientes y distancia entre ejes':D(m,ded,f,.004)
 T='jpm'
+PM=np.array([-.38,-11.91]); GM=-3.5  # eje del martillo (jpm22) y centro de su oscilación, en grados desde la postura de la foto
+def rota(p,g): g=np.radians(g); return np.array([np.cos(g)*p[0]-np.sin(g)*p[1],np.sin(g)*p[0]+np.cos(g)*p[1]])
+_cp=np.degrees(np.arctan2(*(PM-A['estrella'])[::-1]))
+PAL=[(PM+rota(A['estrella']+2.4*np.array([np.cos(np.radians(_cp+k)),np.sin(np.radians(_cp+k))])-PM,-GM)).round(3).tolist() for k in(27,-27)]
+BRA=[[-.45,-10.75],[-2.55,-12.35]]  # donde cada paleta se une al cuerpo
+TETON=[-5.72,-7.12]  # tetón que entra en la ranura de la palanca de desconexión
+# Ajustes calculados con herramientas/ajusta-mecanismos.ts para que cada pareja se toque sin atravesarse
+GPAS,GDEDO=215.4,-79.4          # pasador y dedo de fecha a las 0:00
+FFE,FDI=7.0,6.2                   # primer diente del disco de fecha y de la estrella del día
+CERR,CORR,BASC=-5.15,-22,15.70      # cerrojo dentro, corrector a fondo, báscula en «hora»
+GPIC=48.1; TRF,TRD=-9.5,-8                   # lo que ceden los trinquetes de fecha y de día
 # ---- platina y puentes (vaciado automatico alrededor de lo que contienen)
 TORRE=bb(452,1160).round(3).tolist()  # columna de la platina bajo el muelle sonoro
 Pl=dict(vaciado=D(.08,est,EST,None,'La platina y los puentes se vacían con esta holgura alrededor de toda pieza que ocupa su altura'))
@@ -114,23 +126,38 @@ pieza('315470','Eje del volante','Balance staff','Eje sobre el que oscila el vol
 pieza('331610','Platillo con elipse','Roller with jewel','Recibe el impulso del áncora','escape',pos('volante'),[3.2,3.72],[K(.9,3.48,3.72,.3),dict(tipo='disco',radio=.13,z=[3.2,3.48],centro=(A['volante']+.58*u(A['ancora']-A['volante'])).round(3).tolist(),rubi=True)])
 pieza('341805','Raqueta','Regulator','Adelanta o atrasa variando el largo útil de la espiral','escape',pos('volante'),[6.09,6.15],[L(6.09,6.15)],giro=D(200,est,EST),extra=AGU([1.1,.03]))
 pieza('345470','Portapitón','Stud holder','Sujeta el extremo exterior de la espiral','escape',pos('volante'),[6.16,6.22],[L(6.16,6.22)],giro=D(105.3,med,'jpm12',5,'Su brazo llega al tornillo del pitón'),extra=AGU([1.13,0]))
+PAS=(A['r867']+1.62*np.array([np.cos(np.radians(GPAS)),np.sin(np.radians(GPAS))])).round(3).tolist()  # pasador de día y fecha: 1,71 mm en jpm24 y 1,53 en blue27
+SUBE,RAMPA=.1,10  # mm que sube la rueda de horas y grados en los que su rampa la devuelve
+SAL,HUE=[],[]
+for i,rc in enumerate((1.5,1.95,2.4)):
+    a=60+120*i  # tres radios distintos: solo casan una vez cada 12 h
+    for k in range(5): SAL.append(dict(tipo='arco',radio=rc+.15,interior=rc-.15,angulos=[a-RAMPA*(k+1)/5,a+4],z=[round(.98+SUBE*k/5,3),round(.98+SUBE*(k+1)/5,3) if k<4 else 1.18],gira=True))
+    HUE.append([round(rc+.2,3),round(rc-.2,3),a-RAMPA-.2,a+4.2])
+PICO=(A['barrilete']+4.5*np.array([np.cos(np.radians(GPIC)),np.sin(np.radians(GPIC))])).round(3).tolist()  # diente del trinquete, en un hueco del rochete; jpm12: el brazo pasa por debajo y asoma al final
+UNA=[5.21,5.41]  # punta del corrector que baja hasta el disco de fecha: estimada
+ESD=[-2.3,3.68]; TDP=[1.83,-1.97]; MD=round(float(np.hypot(*ESD))*2/23,4)  # eje de la estrella del día, punta de su trinquete y módulo de la pareja
 # ---- mineteria y calendario
 pieza('261805','Rueda minutera','Minute wheel','Reduce del minutero a la hora','minutería',pos('minutera'),[1.0,1.76],[E('rueda',1.56,1.76),E('pinon',1.05,1.54)],dict(rueda=Z(40,med,'jpm08+relacion-12',0,'Una foto y la relación 12:1'),pinon=Z(8,med,'jpm08+relacion-12',0,'Una foto y la relación 12:1')),dict(rueda=mod(M['minutera']),pinon=mod(M['horas'])))
-pieza('271805','Rueda de horas','Hour wheel','Lleva la aguja horaria; sus tres salientes caen en los huecos de la rueda de desbloqueo a la hora de la alarma','minutería',eje,[-.9,1.38],[E('rueda',1.18,1.38,.9),K(1.15,-.9,1.18,.9)],dict(rueda=Z(36,med,'jpm09+guia-p18+relacion-12',0,'Y la relación 12:1')),dict(rueda=mod(M['horas'])),extra=dict(sobresale=D(.9,est,EST),recorridoAlarma=D(.12,est,EST,None,'Se desplaza hacia la esfera al caer los salientes')))
+pieza('271805','Rueda de horas','Hour wheel','Lleva la aguja horaria; sus tres salientes caen en los huecos de la rueda de desbloqueo a la hora de la alarma','minutería',eje,[-.9,1.38],[E('rueda',1.18,1.38,.9),K(1.15,-.9,1.18,.9)]+SAL,dict(rueda=Z(36,med,'jpm09+guia-p18+relacion-12',0,'Y la relación 12:1')),dict(rueda=mod(M['horas'])),extra=dict(sobresale=D(.9,est,EST),alza=D(SUBE,est,EST,None,'Se desplaza hacia la esfera al caer los salientes')))
 pieza('957805','Rueda intermedia de minutería','Intermediate minute wheel','Une la puesta en hora con la minutera','minutería',pos('r957'),[1.56,1.76],[E('rueda',1.56,1.76)],dict(rueda=Z(16,est,'guia-p18',1,'Solo catálogo; rueda loca: no altera ninguna relación')),dict(rueda=mod(M['minutera'])))
 pieza('820805','Intermedia conductora de fecha','Intermediate date driving wheel','Toma el giro de la rueda de horas','calendario',pos('i820'),[1.18,1.38],[E('rueda',1.18,1.38)],dict(rueda=Z(10,med,'jpm09+jpm08',0,'Rueda loca')),dict(rueda=mod(M['horas'])))
 pieza('817805','Intermedia de fecha','Intermediate date wheel','Reduce a la mitad de la rueda de horas','calendario',pos('i817'),[.96,1.38],[E('rueda',1.18,1.38),E('pinon',.96,1.16)],dict(rueda=Z(18,med,'jpm09+jpm08',0),pinon=Z(8,med,'jpm09+jpm24',0)),dict(rueda=mod(M['horas']),pinon=mod(M['horas'])))
-pieza('867805','Rueda conductora de día y fecha','Day & date driving wheel','Da una vuelta en 24 horas y empuja el dedo de fecha y el día','calendario',pos('r867'),[.7,1.14],[E('rueda',1.0,1.14,.28),K(1.0,.7,1.0,.28),K(.48,.5,.7,.28)],dict(rueda=Z(32,med,'jpm24+vuelta-24h',0,'Tres dientes tapados; lo confirma la vuelta en 24 h')),dict(rueda=mod(M['horas'])))
-pieza('556805','Dedo de fecha','Date finger','Salta y avanza el disco de fecha hacia medianoche','calendario',pos('r867'),[.46,.62],[L(.51,.62)],extra=AGU([.31,.02]))
+pieza('867805','Rueda conductora de día y fecha','Day & date driving wheel','Da una vuelta en 24 horas y empuja el dedo de fecha y el día','calendario',pos('r867'),[.7,1.14],[E('rueda',1.0,1.14,.28),K(1.0,.7,1.0,.28),K(.48,.5,.7,.28),K(.14,.11,1.0,centro=PAS,gira=True)],dict(rueda=Z(32,med,'jpm24+vuelta-24h',0,'Tres dientes tapados; lo confirma la vuelta en 24 h')),dict(rueda=mod(M['horas'])))
+pieza('556805','Dedo de fecha','Date finger','Salta y avanza el disco de fecha hacia medianoche','calendario',pos('r867'),[.46,.62],[L(.51,.62)],giro=D(GDEDO,est,EST,None,'A las 0:00 suelta el diente del disco de fecha'),extra=AGU([.41,.02]))
 pieza('550805','Arandela','Date finger washer / Setting wheel rocker washer','Separa el dedo de fecha y el báscula de puesta en hora','calendario',pos('r867'),[.64,.7],[K(1.1,.64,.7,.6)],n=2)
-pieza('801805','Disco de fecha','Date dial','Muestra el día del mes','calendario',eje,[.44,.62],[K(11.9,.44,.62,8.95)],dict(rueda=Z(31,doc,'guia-p19',None,'31 posiciones')),{},med_=dict(diametro=D(23.8,med,'guia-p19',.2)))
-pieza('870805','Disco del día con estrella','Day star with dial disk','Muestra el día de la semana; la semana va dos veces','calendario',eje,[0,.2],[K(8.7,0,.1,1.7),K(2.1,.1,.2,1.7)],dict(rueda=Z(14,ded,'guia-p19',None,'14 posiciones: la semana dos veces')),{},med_=dict(diametro=D(17.4,med,'guia-p19',.2)))
-lev('808805','Guarda del disco de fecha','Date dial guard','Retiene el disco de fecha; lleva la rueda conductora del día y su trinquete','calendario',[.24,.4],'jpm25',.4,dientes=dict(estrellaDia=Z(9,med,'blue27+jpm25',0)),extra=Pl)
-P[-1]['cuerpos']+=[K(1.05,.4,.69,centro=c) for c in([-5.35,4.93],[3.88,3.72],[-2.57,-6.5])]
-P[-1]['cuerpos']+=[K(.3,.2,.24,centro=[-2.1,3.95]),K(1.1,.24,.4,centro=[-2.1,3.95])]; P[-1]['cuerpos'].append(dict(tipo='estrella',parte='estrellaDia',radio=2.0,centro=[-2.1,3.95],z=[.11,.2]))
-pieza('810720','Trinquete de fecha','Date jumper','Fija el disco de fecha en su sitio','calendario',D([6.01,-4.7],est,EST,None,'Dentro del disco de fecha, con la punta en su borde'),[.44,.62],[L(.44,.62)],giro=D(64,est,EST))
+pieza('801805','Disco de fecha','Date dial','Muestra el día del mes','calendario',eje,[.44,.62],[K(11.9,.44,.62,8.8),dict(tipo='puntas',parte='rueda',exterior=8.86,interior=7.9,ancho=.95,z=[.44,.62])],dict(rueda=Z(31,doc,'guia-p19',None,'31 posiciones')),{},med_=dict(diametro=D(23.8,med,'guia-p19',.2)))
+pieza('870805','Disco del día con estrella','Day star with dial disk','Muestra el día de la semana; la semana va dos veces','calendario',eje,[0,.2],[K(8.7,0,.1,1.7),E('rueda',.1,.2,1.7)],dict(rueda=Z(14,ded,'guia-p19',None,'14 posiciones: la semana dos veces')),dict(rueda=mod(MD)),med_=dict(diametro=D(17.4,med,'guia-p19',.2)))
+lev('808805','Guarda del disco de fecha','Date dial guard','Retiene el disco de fecha; lleva la rueda conductora del día y su trinquete','calendario',[.24,.4],'jpm25',.4,extra=Pl)
+P[-1]['cuerpos']+=[K(1.05,.4,.69,centro=c) for c in([-5.26,4.85],[3.88,3.72],[-2.57,-6.5])]
+P[-1]['cuerpos'].append(K(1.1,.24,.4,.32,centro=ESD))
+P[-1]['cuerpos'][0]['taladros']=[[*A['r867'].tolist(),2.15],[*ESD,.32]]  # rebaje redondo por el que pasa el pasador (blue27) y eje de la estrella
+pieza('RUEDA-DIA','Rueda conductora del día','(montada en la guarda)','Recibe el empuje del pasador y avanza la estrella del día','calendario',D(ESD,med,'jpm25+blue27',.3,'jpm25 da (-2,17, 3,82); llevada 0,2 mm dentro de su margen para respetar la distancia al pasador que se ve en blue27'),[.11,.4],[E('rueda',.11,.2),K(.3,.2,.4)],dict(rueda=Z(9,med,'blue27+jpm25',0)),dict(rueda=mod(MD)),med_=dict(diametro=D(4.1,med,'blue27',.3)),extra=dict(sinReferencia=True))
+P[-1]['nombreOriginal']=D('Day driving wheel',doc,'guia')
+pieza('TRINQUETE-DIA','Trinquete del día','(montado en la guarda)','Fija el disco del día en cada posición','calendario',D([-.66,-5.36],med,'blue27',.5),[.11,.22],[dict(tipo='placa',radio=.5,desde=[1.75,-3.95],centro=[-.66,-5.36],z=[.11,.22]),dict(tipo='placa',radio=.2,desde=[1.75,-3.95],centro=TDP,z=[.11,.2])],med_=dict(largo=D(3.5,med,'blue27',.5)),extra=dict(sinReferencia=True))
+P[-1]['nombreOriginal']=D('Day jumper',doc,'guia')
+pieza('810720','Trinquete de fecha','Date jumper','Fija el disco de fecha en su sitio','calendario',D([6.441,-2.328],est,'jpm25',.6,'Cerca de un agujero de la guarda a (6,8, -2,4); la punta, entre dos dientes del disco'),[.44,.62],[L(.44,.62)],giro=D(67.0,est,EST),extra=dict(origen=D([2.1,.03],med,'guia-p18',.1,'Su agujero')))
 pieza('811720','Muelle del trinquete de fecha','Date jumper spring','Empuja el trinquete de fecha','calendario',D([3.2,-6.2],est,EST),[.63,.69],[L(.63,.69)],giro=D(0,est,EST))
-lev('880805','Corrector de fecha','Date corrector','Avanza la fecha al apretar el botón a fondo','calendario',[1.47,1.64],'jpm22')
+lev('880805','Corrector de fecha','Date corrector','Avanza la fecha al apretar el botón a fondo','calendario',[.46,1.64],'jpm22',cuerpos=[L(1.47,1.64),K(.2,.46,1.47,centro=UNA)])
 lev('883805','Muelle del corrector de fecha','Date corrector spring','Devuelve el corrector a su sitio','calendario',[1.66,1.8],'jpm22')
 # ---- puesta en hora y remontuar
 pieza('354805','Tija','Winding stem','Eje de la corona','corona',D([14.2,0],med,'jpm22',.3,'Centro de la pieza; eje según x'),[2.85,3.95],[X(.55,TIJA,5.7,-5.35),X(.38,TIJA,.5,-2.25),X(.55,TIJA,10.2,3.1)],extra=dict(sobresaleRadial=D(6.8,est,EST)))
@@ -138,9 +165,11 @@ pieza('281805','Rueda de transmisión de puesta en hora','Setting wheel','La mue
 pieza('480805','Casquillo de la rueda de puesta en hora','Setting wheel ring','Eje de la rueda de puesta en hora','corona',pos('r281'),[1.54,2.52],[K(.8,1.54,2.52,.3)])
 pieza('282805','Rueda deslizante','Clutch wheel','Se desliza por la tija: da cuerda o pone en hora','corona',D([9.35,0],med,'jpm22',.3),[2.45,4.35],[X(.95,TIJA,.15,-1.025,.57,parte='rueda',corona=True),X(.95,TIJA,.1,-.9,.57),X(.68,TIJA,1.05,-.325,.57),X(.95,TIJA,.65,.525,.57),X(.95,TIJA,.25,.975,.57,parte='rueda',corona=True)],dict(rueda=Z(14,est,EST,3,'No se cuenta en ninguna imagen')),{})
 pieza('283805','Piñón de remontuar','Winding pinion','Da cuerda a la alarma a través de la rueda de corona','corona',D([11.06,0],med,'jpm22+jpm16',.3),[1.8,5.0],[X(1.6,TIJA,.5,0,.57,parte='rueda')],dict(rueda=Z(22,est,'guia-p18',1,'Solo catálogo')),{})
-lev('803805','Báscula de puesta en hora completa','Setting wheel lever complete','Lleva la rueda que engrana con la minutería o con el ajuste de alarma','corona',[1.34,1.5],'jpm22',dientes=dict(rueda=Z(15,est,'guia-p18',1,'Solo catálogo; rueda loca')),modulos=dict(rueda=mod(M['desb'])),extra=dict(centros=dict(rueda=D(A['r803'],med,'jpm22',.15))))
-P[-1]['cuerpos'].append(dict(tipo='engrane',parte='rueda',z=[1.56,1.76]))
-lev('855805','Báscula de cambio','Setting wheel rocker','Elige entre poner en hora y ajustar la alarma','corona',[1.54,1.7],'jpm22')
+lev('803805','Báscula de puesta en hora completa','Setting wheel lever complete','Lleva la rueda que engrana con la minutería o con el ajuste de alarma','corona',[1.34,1.5],'jpm22',)
+_g=np.radians(-BASC); _w=A['i950']-A['r281']; P[-1]['cuerpos'][0]['taladros']=[[*A['r803'].tolist(),.32],[*A['i950'].tolist(),1.16],[*(A['r281']+[np.cos(_g)*_w[0]-np.sin(_g)*_w[1],np.sin(_g)*_w[0]+np.cos(_g)*_w[1]]).round(3).tolist(),1.16]]  # libra la 950805 en sus dos posturas
+pieza('INTERMEDIA-AJUSTE','Rueda intermedia de ajuste','(montada en la báscula de puesta en hora)','Pasa el giro de la corona a la minutería o al ajuste de la alarma','corona',pos('r803'),[1.34,1.76],[E('rueda',1.56,1.76),K(.3,1.34,1.56)],dict(rueda=Z(15,est,'guia-p18',1,'Solo catálogo; rueda loca')),dict(rueda=mod(M['desb'])),med_=dict(diametro=D(2.23,ded,'dientes y distancia entre ejes',.1)),extra=dict(sinReferencia=True))
+P[-1]['nombreOriginal']=D('Intermediate setting wheel',doc,'guia')
+lev('855805','Báscula de cambio','Setting wheel rocker','Elige entre poner en hora y ajustar la alarma','corona',[1.66,1.82],'jpm22')
 pieza('875400','Muelle de la báscula de puesta en hora','Setting wheel lever spring','Empuja la báscula','corona',D([10.1,-5.3],est,EST),[2.72,2.8],[L(2.72,2.8)],giro=D(240,est,EST))
 pieza('383805','Tirete','Setting lever','Fija la tija en cada posición','corona',D(dos('',(-1.9,-.5),(.3,1),dd(1340,470),dd(1385,580),-1)[0]+np.array([.2,.15]),est,'jpm22',.5,'Casi tapado: solo asoman sus pasadores'),[2.34,2.5],[L(2.34,2.5)],cara=-1,giro=D(dos('',(-1.9,-.5),(.3,1),dd(1340,470),dd(1385,580),-1)[1],est,'jpm22'))
 pieza('390805','Eje del tirete','Setting lever axle','Pivote del tirete','corona',D(dd(1385,580),med,'jpm22',.3),[1.7,3.2],[K(.45,2.52,2.83)])
@@ -156,18 +185,20 @@ for q in P[-2:]: q['nombreOriginal']=D(q['nombreOriginal']['valor'],ded,'guia-p2
 pieza('218805','Árbol del barrilete de alarma','Alarm barrel arbor','Enrolla el muelle de alarma','cuerda de alarma',pos('arbolal'),[2.45,5.6],[K(.85,2.95,4.25),K(.85,4.25,5.6,.365)])
 pieza('416805','Muelle de alarma','Alarm mainspring (self-greasing)','Da la energía del timbre; se aloja en la platina, sin barrilete','cuerda de alarma',pos('arbolal'),[2.55,3.5],[dict(tipo='espiral',radio=4.2,interior=.9,vueltas=13,grosor=.12,z=[3.05,3.95])])
 pieza('419805','Asiento del muelle de alarma','Alarm mainspring seat','Tapa el alojamiento del muelle','cuerda de alarma',pos('arbolal'),[3.52,3.6],[K(4.4,4.02,4.1,.95)])
-lev('934805','Báscula de la intermedia de alarma','Intermediate wheel rocker for alarm','Lleva la rueda que multiplica del rochete de alarma a la rueda de alarma','cuerda de alarma',[5.62,5.78],'jpm12+jpm15',cuerpos=[],dientes=dict(rueda=Z(34,est,'jpm15',2,'33,8 en un arco de 195°; el catálogo da 32. Sin segunda foto'),pinon=Z(15,ded,'jpm15+jpm12',None,'Paso visible de 24° y distancia al rochete')),modulos=dict(rueda=mod(M['alarma2']),pinon=mod(M['alarma'])),extra=dict(centros=dict(rueda=pos('r934'),pinon=pos('r934'))))
-P[-1]['cuerpos']=[E('rueda',5.08,5.24),E('pinon',5.27,5.58),K(.3,5.58,5.62,centro=A['r934'].tolist()),K(.3,5.24,5.27,centro=A['r934'].tolist()),dict(tipo='placa',radio=.9,desde=bb(495,840).round(3).tolist(),centro=A['r934'].tolist(),z=[5.62,5.78])]
-pieza('254805','Rueda de alarma','Alarm wheel','Su estrella hace oscilar el martillo','alarma',pos('estrella'),[1.9,5.26],[E('estrella',2.0,2.2),K(.45,2.2,2.25),E('pinon',2.25,5.24)],dict(estrella=Z(10,med,'jpm10+jpm22',0),pinon=Z(11,est,'jpm10',1,'Contado en una sola foto: no llega a «medido»')),dict(estrella=D(.41,ded,'guia-p19',.02,'Diámetro exterior / puntas'),pinon=mod(M['alarma2'])))
-lev('936805','Martillo de alarma','Alarm hammer','Golpea el muelle sonoro','alarma',[1.84,2.42],'jpm22',.15)
+lev('934805','Báscula de la intermedia de alarma','Intermediate wheel rocker for alarm','Lleva la rueda que multiplica del rochete de alarma a la rueda de alarma','cuerda de alarma',[5.62,5.78],'jpm12+jpm15',cuerpos=[],extra={})
+P[-1]['cuerpos']=[dict(tipo='placa',radio=.9,desde=bb(495,840).round(3).tolist(),centro=A['r934'].tolist(),z=[5.62,5.78],taladros=[[*A['r934'].tolist(),.32]])]
+pieza('INTERMEDIA-TREN-ALARMA','Rueda intermedia de alarma','(montada en su báscula)','Multiplica el giro del rochete de alarma y lo pasa a la rueda de alarma','cuerda de alarma',pos('r934'),[5.08,5.78],[E('rueda',5.08,5.24),E('pinon',5.27,5.58),K(.3,5.24,5.27),K(.3,5.58,5.78)],dict(rueda=Z(34,est,'jpm15',2,'33,8 en un arco de 195°; el catálogo da 32. Sin segunda foto'),pinon=Z(15,ded,'jpm15+jpm12',None,'Paso visible de 24° y distancia al rochete')),dict(rueda=mod(M['alarma2']),pinon=mod(M['alarma'])),med_=dict(diametro=D(3.79,ded,'dientes y distancia entre ejes',.2)),extra=dict(sinReferencia=True))
+P[-1]['nombreOriginal']=D('Alarm intermediate wheel',doc,'guia')
+pieza('254805','Rueda de alarma','Alarm wheel','Su estrella hace oscilar el martillo','alarma',pos('estrella'),[1.9,5.26],[E('estrella',2.25,2.45),K(.45,2.45,2.5),E('pinon',2.5,5.24)],dict(estrella=Z(10,med,'jpm10+jpm22',0),pinon=Z(11,est,'jpm10',1,'Contado en una sola foto: no llega a «medido»')),dict(estrella=D(.488,ded,'guia-p19',.02,'Diámetro exterior (4,88 mm) / puntas'),pinon=mod(M['alarma2'])))
+lev('936805','Martillo de alarma','Alarm hammer','Golpea el muelle sonoro','alarma',[1.94,4.86],'jpm22',.15,cuerpos=[L(2.1,2.22),L(2.22,2.42,taladros=[[*A['estrella'].tolist(),3.0]]),L(2.42,4.5,recorte=[-8.9,-9.0,2.9,0]),L(4.5,4.86,recorte=[-8.0,-8.5,1.66,0]),K(.2,1.94,2.1,centro=TETON)]+[dict(tipo='placa',radio=.14,centro=p,desde=q,z=[2.22,2.45]) for p,q in zip(PAL,BRA)])
 lev('941805','Muelle sonoro','Sounding spring','Suena al recibir los golpes del martillo','alarma',[4.55,4.9],'jpm12',.4)
-lev('942805','Cerrojo de alarma','Alarm bolt yoke','Bloquea o libera el martillo según el botón','alarma',[1.52,1.68],'jpm22',.15)
+lev('942805','Cerrojo de alarma','Alarm bolt yoke','Bloquea o libera el martillo según el botón','alarma',[1.52,2.2],'jpm22',.15,cuerpos=[L(1.52,1.68),K(.32,1.68,2.2,centro=[3.01,-14.58])])
 lev('943805','Palanca de ajuste de alarma','Alarm setting lever','Transmite la posición del botón al cerrojo','alarma',[1.84,2.0],'jpm22',.4)
 pieza('944805','Muelle del cerrojo de alarma','Alarm bolt yoke spring','Empuja el cerrojo','alarma',D(dd(1165,920)+[.03,-.15],med,'jpm22',.4),[1.7,1.82],[L(1.7,1.82)],giro=D(0,est,EST))
-lev('945805','Palanca de desconexión','Disconnecting lever','Suelta el martillo cuando baja la rueda de horas','alarma',[1.84,1.98],'jpm22')
+lev('945805','Palanca de desconexión','Disconnecting lever','Suelta el martillo cuando la rueda de horas sube','alarma',[1.41,2.06],'jpm22',cuerpos=[L(1.92,2.06),K(.35,1.41,1.92,centro=[-2.0,-.45])])
 lev('946805','Muelle de la palanca de desconexión','Disconnecting lever spring','Empuja la palanca','alarma',[2.24,2.36],'jpm22')
 lev('947805','Muelle de la palanca de ajuste','Alarm setting lever spring','Marca las posiciones del botón','alarma',[1.82,1.9],'jpm22',.15)
-pieza('948805','Rueda de desbloqueo','Unlocking wheel','Sus tres huecos marcan la hora de la alarma','alarma',eje,[.74,.98],[E('rueda',.76,.98,1.25)],dict(rueda=Z(56,ded,'jpm24+blue26+anillo',None,'Medido 56 ± 1 en dos fotos; solo 56 da un anillo 1:1 con dientes enteros')),dict(rueda=mod(M['desb'])))
+pieza('948805','Rueda de desbloqueo','Unlocking wheel','Sus tres huecos marcan la hora de la alarma','alarma',eje,[.74,.98],[dict(E('rueda',.76,.98,1.25),huecos=HUE)],dict(rueda=Z(56,ded,'jpm24+blue26+anillo',None,'Medido 56 ± 1 en dos fotos; solo 56 da un anillo 1:1 con dientes enteros')),dict(rueda=mod(M['desb'])))
 pieza('949805','Muelle de fricción de la rueda de desbloqueo','Friction spring for unlocking wheel','Mantiene la rueda de desbloqueo en su sitio y empuja la de horas','alarma',eje,[.62,.72],[K(2.6,.62,.72,1.3)])
 pieza('950805','Rueda intermedia de desbloqueo','Intermediate unlocking wheel','Lleva el ajuste de la corona a la rueda de desbloqueo','alarma',pos('i950'),[.76,1.76],[E('rueda',.76,1.76)],dict(rueda=Z(14,med,'jpm09+jpm24',0)),dict(rueda=mod(M['desb'])))
 pieza('CONEXION-ALARMA','Rueda de conexión del ajuste de alarma','(montada en la guarda)','Une la rueda de desbloqueo con la intermedia de ajuste','alarma',D(A['conex'],est,'guia',.8,'Nombrada en la guía; no se ve en ninguna foto'),[.76,.96],[E('rueda',.76,.96)],dict(rueda=Z(32,est,EST,8,'Rueda loca: no altera la relación')),dict(rueda=mod(M['desb'])),med_=dict(diametro=D(4.45,est,EST,1)),extra=dict(sinReferencia=True))
@@ -180,11 +211,11 @@ pieza('8999984','Eje del botón','Button axle','Transmite el botón de las 2 al 
 pieza('023968','Empujador del botón de desbloqueo','Pusher for unlocking button','Recibe el empuje del eje del botón','alarma',D(dd(1345,300),est,'jpm22',.6),[2.1,2.9],[K(.6,2.1,2.9)])
 # ---- automatico
 pieza('285690','Rochete','Ratchet wheel','Da cuerda al muelle real desde el automático','automático',pos('barrilete'),[5.38,5.56],[E('rueda',5.38,5.56,.76)],dict(rueda=Z(51,med,'jpm12+jpm30',0,'El catálogo muestra 53, sin explicar')),dict(rueda=mod(M['rochete'])))
-pieza('381610','Trinquete','Click','Impide que el rochete retroceda','automático',D(bb(1238,1085),med,'jpm12',.3,'Donde se ve su tornillo'),[5.4,5.55],[L(5.4,5.55)],cara=-1,giro=D(343,est,'jpm11',8,'Girado lo justo para que su brazo roce el rochete'),extra=dict(origen=D([5.3,.4],est,'guia-p18',.5,'El agujero del tornillo no se ve en el catálogo')))
+pieza('381610','Trinquete','Click','Impide que el rochete retroceda','automático',D(bb(1238,1085),med,'jpm12',.3,'Donde se ve su tornillo'),[5.2,5.55],[L(5.2,5.35),L(5.35,5.4,recorte=[*A['barrilete'].tolist(),20,4.95]),L(5.4,5.55,recorte=[*A['barrilete'].tolist(),20,4.95]),K(.1,5.35,5.55,centro=PICO)],cara=-1,giro=D(343,est,'jpm11',8,'Girado lo justo para que su brazo roce el rochete'),extra=dict(origen=D([5.3,.4],est,'guia-p18',.5,'El agujero del tornillo no se ve en el catálogo')))
 pieza('505690','Rueda de transmisión','Transmission wheel','Rueda de dientes de sierra que mueve la palanca de trinquete; su piñón gira el rochete','automático',pos('trans'),[5.38,5.98],[E('pinon',5.38,5.78),K(.5,5.78,5.8),K(3.1,5.8,5.88),K(.1,4.95,5.38),K(.1,5.88,6.2)],dict(pinon=Z(10,ded,'guia-p18+jpm12',1,'Contado en el catálogo; lo confirma la distancia al rochete'),rueda=Z(100,est,EST,30,'Dientes de sierra demasiado finos para contarlos')),dict(pinon=mod(M['rochete'])))
 EXC=(.45*u(A['trans'])).round(3).tolist()
 pieza('831610','Palanca de trinquete','Pawl lever with jewel','Convierte el giro del rotor, en los dos sentidos, en avance de la rueda de transmisión','automático',D(EXC,est,'guia-p18+jpm12',.3,'En la excéntrica del rodamiento, hacia la rueda de transmisión'),[5.82,5.98],[L(5.89,5.98)],giro=D(213.5,ded,'guia-p18+jpm12',5,'Sus dos ganchos abrazan la rueda de transmisión'),extra=dict(**AGU([2.7,-1.6]),excentricidad=D(.45,est,EST)))
-T839=[(aa(861,436)+.5*u(aa(861,436)-A['trans'])).round(3),[2.2,-3.95]]
+T839=[(aa(861,436)+.62*u(aa(861,436)-A['trans'])).round(3),[2.2,-3.95]]
 pieza('839805','Sujeción de rueda de transmisión y palanca','Holder for transmission wheel & pawl lever','Sujeta por abajo la rueda de transmisión y la palanca','automático',D([2.6,.6],est,'guia-p18',1.5),[5.63,5.76],[L(5.63,5.76)],giro=D(90,est,EST),extra=Pl)
 P[-1]['cuerpos']+=[K(.6,5.76,6.0,centro=c) for c in(T839[0].tolist(),T839[1])]
 pieza('821690','Rodamiento del rotor','Ball-bearing for oscillating weight','Eje del rotor','automático',eje,[6.0,6.5],[K(.27,5.88,6.0,centro=EXC),K(2.8,6.0,6.24),K(2.6,6.24,6.5,.29)])
@@ -204,6 +235,7 @@ pieza('8133006','Muelle de encaje en caja','Casing spring','Sujeta el movimiento
 # ---- tornillos, tubos y rubies: ligados a lo que sujetan
 MT={ # medidos en su silueta del catálogo (2:1): caña y altura de la cabeza
  '022150':(.33,.4),'022250':(.35,.4),'022251':(.39,.45),'022254':(.46,.35),'022256':(.51,.31),'022257':(.58,.32),'022266':(.49,.41),'022268':(.44,.41),'022365':(.68,.48),'022450':(.62,.42),'022455':(.51,.35),'022458':(.53,.33),'022462':(.67,.43),'022464':(.6,.32),'022466':(.65,.43),'022474':(.58,.37),'022573':(.53,.33),'022574':(.58,.35),'022575':(.71,.49),'022662':(.65,.4),'022776':(.38,.35)}
+PIVC=[9.37,-9.21]  # jpm22, vista cenital: es también el pivote del cerrojo. jpm25, oblicua, daba (9,22, -8,67)
 CAL2=[-11.04,-6.17]  # jpm25 da (-10,99, -6,02) ±0,3; corrido 0,16 mm para librar la 954805
 def torn(ref,nm,o,sujeta,ps,f,asiento,hacia=1,cz=med,radial=False,hc=None):
     """asiento: altura de la cara donde apoya la cabeza, una por unidad. hacia: +1, cabeza hacia los puentes; -1, hacia la esfera."""
@@ -223,7 +255,7 @@ P[-1]['posicion'].update(margen=1.5,nota='El primero está medido en jpm11 (±0,
 torn('022251','Tornillo del trinquete','Click screw',['381610'],[bb(1238,1085)],'jpm12',5.55)
 torn('022254','Tornillo del muelle de desconexión','Disconnecting lever spring screw',['946805'],[dd(918,1040)],'jpm22',2.24,-1)
 torn('022256','Tornillo del puente del áncora','Pallet cock screw',['161805']*2,[bb(868,1095),bb(583,1165)],'jpm12',4.1)
-torn('022257','Tornillo común','Center wheel bridge / setting lever spring / date corrector spring / calendar plate / alarm setting lever spring screw',['122805','122805','388805','883805','947805','195806','195806','195806'],[cc(712,500),cc(975,650),dd(1360,990),dd(473,323),dd(1478,527),[5.31,11.4],CAL2,[9.22,-8.67]],'jpm16+jpm22+jpm25',3.97)
+torn('022257','Tornillo común','Center wheel bridge / setting lever spring / date corrector spring / calendar plate / alarm setting lever spring screw',['122805','122805','388805','883805','947805','195806','195806','195806'],[cc(712,500),cc(975,650),dd(1360,990),dd(473,323),dd(1478,527),[5.31,11.4],CAL2,PIVC],'jpm16+jpm22+jpm25',3.97)
 P[-1]['cuerpos']=[]; h=.32; l=1.2
 P[-1]['haciaPuentes']=[True,True]+[False]*6
 for i,z in enumerate([3.97,3.97,2.02,1.66,1.82,1.02,1.02,1.02]):
@@ -238,13 +270,13 @@ torn('022458','Tornillo del rotor','Screw for oscillating weight',['500808'],[O]
 torn('022462','Tornillo del rochete','Ratchet wheel screw',['285690'],[A['barrilete']],'jpm12',5.62)
 torn('022464','Tornillo del cerrojo de alarma','Alarm bolt yoke screw',['942805'],[dd(1135,1045)],'jpm22',1.52,-1)
 torn('022466','Tornillo de la báscula de alarma','Intermediate wheel rocker screw for alarm',['934805'],[bb(495,840)],'jpm12',5.78)
-torn('022474','Tornillo de la guarda de fecha','Date dial guard screw',['808805']*3,[[-5.35,4.93],[3.88,3.72],[-2.57,-6.5]],'jpm25+jpm24',.58,-1)
+torn('022474','Tornillo de la guarda de fecha','Date dial guard screw',['808805']*3,[[-5.26,4.85],[3.88,3.72],[-2.57,-6.5]],'jpm25+jpm24',.58,-1)
 torn('022573','Tornillo de la rueda de día y fecha','Screw for day & date driving wheel',['867805'],[A['r867']],'blue27',.5,-1,hc=.28)
 torn('022574','Tornillo de la báscula de puesta en hora','Setting wheel lever screw',['803805'],[dd(1132,655)],'jpm22',1.34,-1)
 torn('022575','Tornillo del rochete de alarma','Alarm ratchet wheel screw',['290805'],[A['arbolal']],'jpm12',5.6)
 torn('022662','Tornillo escalonado del muelle del tirete','Setting lever spring screw (Step screw)',['388805'],[dd(1160,857)],'jpm22',2.02,-1)
 torn('022776','Tornillo del portarrodamiento','Ball-bearing holder screw',['835610']*3,[aa(723,463),aa(811,511),aa(724,563)],'jpm11',6.24)
-next(c for q in P if q['ref']=='942805' for c in q['cuerpos'])['taladros']=[[9.22,-8.67,.68]]  # deja pasar el tubo de la platina de calendario; el catálogo muestra ahí un agujero de 1,5 mm, a 0,67 mm
+next(c for q in P if q['ref']=='942805' for c in q['cuerpos'])['taladros']=[[*PIVC,.62]]  # gira sobre el tubo; ajusta el agujero del catálogo a su diámetro
 for q in [q for q in P if q['capa']=='tornillos' and 'haciaPuentes' in q]:
     pp=q['posicion']['valor']; pp=pp if isinstance(pp[0],list) else [pp]
     for s_,p_ in zip(q['sujeta'],pp):
@@ -256,7 +288,7 @@ def tubo(ref,nm,o,ps,zs,re,cana):
     pieza(ref,nm,o,nm,'tubos',D([list(p) for p in ps] if len(ps)>1 else ps[0],med,'jpm12+jpm16+jpm22+jpm25',.3),None,[K(re,*z,cana/2+.01,**(dict(unidad=i) if len(ps)>1 else {})) for i,z in enumerate(zs)],n=len(ps),med_=dict(diametro=D(2*re,est,EST,.4),rosca=D(cana,med,'guia-p19',.05,'La caña de su tornillo')),extra=dict(sujeta=['PLATINA']*len(ps),encastrado=True))
 tubo('023150','Tubo del tornillo del puente del áncora','Tube for pallet cock screw',[bb(868,1095),bb(583,1165)],[[2.7,3.75]]*2,.6,.51)
 tubo('023151','Tubo del puente de centro y de la palanca de ajuste','Tube for center wheel bridge screw / alarm setting lever screw',[cc(712,500),cc(975,650),dd(1478,527)],[[2.5,3.62],[2.5,3.62],[2.02,3.1]],.6,.58)
-tubo('023155','Tubo del muelle del tirete y de la platina de calendario','Tube for setting lever spring screw / calendar plate screw',[dd(1360,990),[5.31,11.4],CAL2,[9.22,-8.67]],[[2.27,3.3],[1.52,2.4],[1.52,2.4],[1.83,2.6]],.6,.58)
+tubo('023155','Tubo del muelle del tirete y de la platina de calendario','Tube for setting lever spring screw / calendar plate screw',[dd(1360,990),[5.31,11.4],CAL2,PIVC],[[2.27,3.3],[1.52,2.4],[1.52,2.4],[1.83,2.6]],.6,.58)
 tubo('023168','Tubo de la báscula de alarma','Tube for alarm intermediate wheel rocker screw',[bb(495,840)],[[4.92,5.62]],.7,.65)
 tubo('023169','Tubo del cerrojo de alarma','Tube for alarm bolt yoke screw',[dd(1135,1045)],[[1.68,2.5]],.65,.6)
 tubo('023177','Tubo del puente de barrilete','Tube for barrel & train-wheel bridge screw',[bb(1130,475),bb(330,740),bb(1135,1130)],[[2.6,4.92]]*3,.8,.62)
@@ -285,6 +317,13 @@ for q in P:
     elif r=='952805': q['unidades']=D(n,doc,'guia',None,'Dos tornillos, uno por retén; los dos se ven en la foto jpm18')
     elif r=='022455': q['unidades']=D(n,med,'jpm25',0,'Uno por pata de la esfera')
     else: q['unidades']=D(n,doc,'guia-p23',None,'Superior e inferior')
+# ---- mecanismos: pivotes, recorridos y posturas
+def Q(ref): return next(q for q in P if q['ref']==ref)
+def anclar(ref,p,cz,f,m,nota):
+    """Lleva la posición de la pieza a su pivote sin mover su contorno."""
+    q=Q(ref); p=np.array(p,float); v=rota(p-np.array(q['posicion']['valor']),-q['giro']['valor'])*[q['cara'],1]; o=np.array(q.get('origen',{}).get('valor',[0,0]))+v
+    q['posicion']=D(p,cz,f,m,nota); q['origen']=D(o,ded,'calculo',.15,'Punto del contorno que cae en el pivote')
+exec(open('herramientas/mecanismos.py',encoding='utf8').read())
 # ALTURA REAL: la que ocupan sus cuerpos
 for q in P:
     def zs(i): return [x for c in q['cuerpos'] if c.get('unidad',i)==i for x in(c['z'] if 'z' in c else [c['alturaEje']-c['radio'],c['alturaEje']+c['radio']])]
@@ -294,16 +333,17 @@ for q in P:
 g=lambda a,pa,b,pb,t='exterior':dict(a=dict(ref=a,parte=pa),b=dict(ref=b,parte=pb),tipo=t)
 Gg=[g('205805','rueda','224805','pinon'),g('224805','rueda','231660','pinon'),g('231660','rueda','241805','pinon'),g('241805','rueda','251805','pinon'),
  g('225805','pinon','261805','rueda'),g('261805','pinon','271805','rueda'),g('271805','rueda','820805','rueda'),g('820805','rueda','817805','rueda'),g('817805','pinon','867805','rueda'),
- g('261805','rueda','957805','rueda'),g('281805','rueda','803805','rueda'),g('803805','rueda','950805','rueda'),g('950805','rueda','948805','rueda'),g('948805','rueda','CONEXION-ALARMA','rueda'),g('CONEXION-ALARMA','rueda','954805','pinon'),g('954805','rueda','8608991','rueda','interior'),
- g('CORONA-ALARMA','rueda','INTERMEDIA-ALARMA','rueda'),g('INTERMEDIA-ALARMA','rueda','290805','rueda'),g('290805','rueda','934805','pinon'),g('934805','rueda','254805','pinon'),g('505690','pinon','285690','rueda'),
- g('282805','rueda','281805','rueda','angulo'),g('283805','rueda','CORONA-ALARMA','rueda','angulo'),g('803805','rueda','957805','rueda','basculante'),
- g('808805','estrellaDia','870805','rueda','estrella'),g('251805','rueda','301660','paletas','escape'),g('254805','estrella','936805','paletas','escape')]
+ g('261805','rueda','957805','rueda'),g('281805','rueda','INTERMEDIA-AJUSTE','rueda'),g('INTERMEDIA-AJUSTE','rueda','950805','rueda'),g('950805','rueda','948805','rueda'),g('948805','rueda','CONEXION-ALARMA','rueda'),g('CONEXION-ALARMA','rueda','954805','pinon'),g('954805','rueda','8608991','rueda','interior'),
+ g('CORONA-ALARMA','rueda','INTERMEDIA-ALARMA','rueda'),g('INTERMEDIA-ALARMA','rueda','290805','rueda'),g('290805','rueda','INTERMEDIA-TREN-ALARMA','pinon'),g('INTERMEDIA-TREN-ALARMA','rueda','254805','pinon'),g('505690','pinon','285690','rueda'),
+ g('282805','rueda','281805','rueda','angulo'),g('283805','rueda','CORONA-ALARMA','rueda','angulo'),g('INTERMEDIA-AJUSTE','rueda','957805','rueda','basculante'),
+ g('RUEDA-DIA','rueda','870805','rueda'),g('251805','rueda','301660','paletas','escape'),g('254805','estrella','936805','paletas','escape')]
 for q in P:
     e=sorted({x['b']['ref'] if x['a']['ref']==q['ref'] else x['a']['ref'] for x in Gg if q['ref'] in(x['a']['ref'],x['b']['ref'])})
     if e: q['engranaCon']=e
 F={'guia':'Guía técnica Seiko 4006A (Plus9Time), págs. 1-17','guia-p18':'Catálogo Seiko 40-06-1, pág. 18: piezas a tamaño natural (27 rubíes)','guia-p19':'Catálogo Seiko 40-06-1, pág. 19: piezas a tamaño natural (27 rubíes); tornillos a 2:1','guia-p22':'Catálogo Seiko 40-06-2, pág. 22: piezas propias del 17 rubíes','guia-p23':'Lista de piezas del 17 rubíes, págs. 23-24','ranfft':'Base de datos Ranfft, ficha del 4006A',
  **{f'jpm{n:02d}':f'jpmoeller, 4006-7020 de 27 rubíes, foto {n:02d}' for n in(8,9,10,11,12,15,16,18,20,22,24,25,30)},'blue13':'Blue Bell, 4006-6029 de 17 rubíes, foto 13','blue18':'Blue Bell, foto 18','blue19':'Blue Bell, foto 19','blue26':'Blue Bell, foto 26','blue27':'Blue Bell, foto 27','b7021-20':'4006-7021 de 17 rubíes, foto 20','b7021-10':'4006-7021 de 17 rubíes, foto 10',
  'video3':'Vídeo 3 de Luis: la alarma completa','relacion-12':'Cálculo: el minutero da 12 vueltas por cada una de la rueda de horas','vuelta-24h':'Cálculo: la rueda conductora de día y fecha da una vuelta en 24 h','relacion-60':'Cálculo: el segundero da 60 vueltas por cada una del minutero','alternancias':'Cálculo: 19.800 alternancias por hora con escape de 15 dientes','anillo':'Cálculo: el anillo de alarma y la rueda de desbloqueo giran a la vez, 1:1','dientes y distancia entre ejes':'Cálculo: módulo = 2 × distancia / suma de dientes','calculo':'Cálculo a partir de otros datos','criterio':'Sin fuente: elegido para que el modelo encaje'}
+F['jpm-mecanismo']='Foto jpm22 en vista cenital: pivotes y topes leídos sobre ella'
 F['watchguy']='Lista de ángulos de elevación de WatchGuy'
 cal=dict(nombre='Seiko 4006A, 17 rubíes',diametro=D(31.2,doc,'guia-p22'),altura=D(7.15,doc,'guia-p22'),alternanciasPorHora=D(19800,doc,'guia-p22'),anguloElevacion=D(58.4,doc,'ranfft+watchguy',None,'Sin fuente de Seiko'),reservaHoras=D(42,doc,'ranfft'),rubies=D(17,doc,'guia-p22'),amplitudMinima=D(180,doc,'guia'),
  fecha=dict(salto=D(24.0,doc,'guia',.5,'Hora del reloj; la guía dice «hacia medianoche»')),dia=dict(salto=D(25.0,doc,'guia',.75,'Hacia la 1:00')),
@@ -312,6 +352,7 @@ cal['perfilDiente']={k:D(v,est,EST,None,'En módulos; perfil de dibujo, no el de
 cal['perfilEscape']=dict(silueta=D([[.72,0],[.93,.36],[1,.44],[.985,.6],[.9,.52],[.72,.3]],est,EST,None,'Vértices de un diente: radio en fracciones del exterior y ángulo en pasos. Dibujado'),
  llanta=D(.62,est,EST,None,'Radio interior del aro, en fracciones del exterior'),brazo=D(.25,est,EST,None,'Ancho de brazos y cubo frente a una rueda normal'))
 cal['vaciado']=dict(holguraAxial=D(.03,est,EST,None,'Hueco por encima y por debajo de cada pieza alojada que no va a presión'),pielMinima=D(.12,est,EST,None,'Una piel de metal más fina que esto se quita entera'),paredMinima=D(.12,est,EST,None,'Una pared más fina que esto entre dos huecos se quita'))
+cal.update(MECANISMOS)
 cal['escape']=dict(faseReposo=D(1,est,EST,None,'Grados de la rueda de escape en reposo: hace que cada diente caiga en su paleta'),giroAncora=D(.4,est,EST,None,'Parte del avance del escape en la que el áncora cambia de lado'),
  amplitudVolante=D(270,est,EST,None,'Grados a cada lado; la guía solo da el mínimo, 180'))
 cal['fraccionImpulso']=D(.35,est,EST,None,'Parte de cada alternancia en la que avanza el escape; el resto está en reposo')
@@ -325,7 +366,7 @@ contactos=[dict(a='936805',b='254805',motivo='La estrella de alarma empuja las p
  dict(a='384805',b='282805',motivo='La báscula mueve la rueda deslizante'),dict(a='384805',b='385610',motivo='El muelle empuja la báscula'),dict(a='383805',b='354805',motivo='El tirete entra en la garganta de la tija'),dict(a='383805',b='384805',motivo='El tirete empuja la báscula'),dict(a='383805',b='388805',motivo='El muelle marca las posiciones'),dict(a='383805',b='390805',motivo='Pivote'),dict(a='354805',b='282805',motivo='La rueda desliza sobre la tija'),dict(a='354805',b='283805',motivo='El piñón gira sobre la tija'),dict(a='282805',b='283805',motivo='Dientes de rueda contra piñón al dar cuerda'),
  dict(a='942805',b='944805',motivo='El muelle empuja el cerrojo'),dict(a='943805',b='942805',motivo='La palanca mueve el cerrojo'),dict(a='943805',b='947805',motivo='El muelle marca las posiciones'),dict(a='943805',b='023968',motivo='El empujador mueve la palanca'),dict(a='8999984',b='023968',motivo='El botón empuja'),dict(a='855805',b='803805',motivo='La báscula de cambio orienta la de puesta en hora'),dict(a='875400',b='803805',motivo='El muelle empuja la báscula'),
  dict(a='205805',b='213805',motivo='El árbol gira dentro del barrilete'),dict(a='205805',b='401805',motivo='El muelle va dentro'),dict(a='213805',b='401805',motivo='El muelle engancha en el árbol'),dict(a='213805',b='285690',motivo='Cuadrado del árbol'),dict(a='218805',b='416805',motivo='El muelle engancha en el árbol'),dict(a='218805',b='290805',motivo='Cuadrado del árbol'),dict(a='381610',b='285690',motivo='El trinquete frena el rochete'),dict(a='281805',b='480805',motivo='Gira sobre su casquillo'),dict(a='803805',b='480805',motivo='La báscula pivota en el casquillo'),dict(a='803805',b='281805',motivo='Comparten eje'),
- dict(a='224805',b='225805',motivo='Roce del piñón de cañón'),dict(a='271805',b='948805',motivo='Los salientes caen en los huecos'),dict(a='948805',b='949805',motivo='El muelle la frena'),dict(a='821690',b='500808',motivo='El rotor va fijo al rodamiento'),dict(a='821690',b='835610',motivo='El soporte sujeta el rodamiento'),dict(a='838690',b='831610',motivo='Apoyo de la palanca'),dict(a='821690',b='831610',motivo='La excéntrica del rodamiento mueve la palanca'),dict(a='831610',b='839805',motivo='Apoyo'),dict(a='341805',b='310470',motivo='Los pasadores guían la espiral'),dict(a='345470',b='310470',motivo='Sujeta el pitón'),dict(a='014223',b='315470',motivo='Pivote'),dict(a='014244',b='315470',motivo='Pivote'),dict(a='808805',b='870805',motivo='La estrella mueve el disco del día'),dict(a='867805',b='808805',motivo='El pasador del dedo mueve la estrella del día'),dict(a='867805',b='550805',motivo='Arandela'),dict(a='556805',b='550805',motivo='Arandela'),dict(a='254805',b='934805',motivo='Engrane')]
+ dict(a='224805',b='225805',motivo='Roce del piñón de cañón'),dict(a='271805',b='948805',motivo='Los salientes caen en los huecos'),dict(a='948805',b='949805',motivo='El muelle la frena'),dict(a='821690',b='500808',motivo='El rotor va fijo al rodamiento'),dict(a='821690',b='835610',motivo='El soporte sujeta el rodamiento'),dict(a='838690',b='831610',motivo='Apoyo de la palanca'),dict(a='821690',b='831610',motivo='La excéntrica del rodamiento mueve la palanca'),dict(a='831610',b='839805',motivo='Apoyo'),dict(a='341805',b='310470',motivo='Los pasadores guían la espiral'),dict(a='345470',b='310470',motivo='Sujeta el pitón'),dict(a='014223',b='315470',motivo='Pivote'),dict(a='014244',b='315470',motivo='Pivote'),dict(a='867805',b='RUEDA-DIA',motivo='El pasador mueve la estrella del día'),dict(a='RUEDA-DIA',b='808805',motivo='Gira en la guarda'),dict(a='TRINQUETE-DIA',b='870805',motivo='El trinquete fija el disco del día'),dict(a='TRINQUETE-DIA',b='808805',motivo='Pivota en la guarda'),dict(a='867805',b='550805',motivo='Arandela'),dict(a='556805',b='550805',motivo='Arandela'),dict(a='934805',b='INTERMEDIA-TREN-ALARMA',motivo='La báscula lleva la rueda'),dict(a='803805',b='INTERMEDIA-AJUSTE',motivo='La báscula lleva la rueda'),dict(a='271805',b='945805',motivo='La rueda de horas pisa el talón de la palanca'),dict(a='942805',b='023155',motivo='El cerrojo gira sobre el tubo')]
 W=lambda n,o:json.dump(o,open(f'datos/{n}.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=1)
 W('piezas',P); W('engranes',Gg); W('fuentes',F); W('calibre',cal); W('contactos',contactos)
 usa={q['ref'] for q in P if any(c['tipo']=='contorno' for c in q['cuerpos'])}

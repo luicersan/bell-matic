@@ -11,14 +11,15 @@ function estorbos(u: Unidad, v: Pieza, holgura: number, libre: number): Estorbo[
   const h = u.pieza.encastrado ? 0 : holgura, axial = u.pieza.encastrado || u.pieza.vaciado || u.pieza.sujeta ? 0 : libre, lista: Estorbo[] = [], sujeta = u.pieza.sujeta?.[u.ejemplar] === v.ref;
   const cabeza = Math.max(0, ...u.forma.prismas.map((p) => superficie(p.barrido)));
   for (const p of u.forma.prismas) {
-    let { z0, z1 } = p;
+    let { z0, z1 } = p; z0 -= u.pieza.alza?.valor ?? 0;
     const esCabeza = superficie(p.barrido) > cabeza * 0.8;
     if (sujeta && esCabeza) { if (u.pieza.haciaPuentes?.[u.ejemplar]) z1 = Infinity; else z0 = -Infinity; }
     lista.push({ area: mueve(p.barrido, u.x, u.y), z0, z1, holgura: h, axial });
   }
   for (const b of u.forma.barras) for (const p of b.prismas) {
-    const pts = p.barrido.flat(), r = Math.max(...pts.map((q) => q.x)), ys = pts.map((q) => q.y), fuera = u.pieza.sujeta && r > 0.5 ? 3 : 0, m = (p.z0 + p.z1 + fuera) / 2;
-    lista.push({ area: rectangulo(p.z1 - p.z0 + fuera, 2 * r, u.x + m * Math.cos(b.angulo), u.y + m * Math.sin(b.angulo), b.angulo), z0: b.altura - Math.max(...ys), z1: b.altura - Math.min(...ys), holgura: h, axial });
+    const pts = p.barrido.flat(), r = Math.max(...pts.map((q) => q.x)), ys = pts.map((q) => q.y), fuera = u.pieza.sujeta && r > 0.5 ? 3 : 0;
+    const d = u.pieza.desliza?.valor ?? [0], e0 = p.z0 + Math.min(...d), e1 = p.z1 + fuera + Math.max(...d), m = (e0 + e1) / 2;
+    lista.push({ area: rectangulo(e1 - e0, 2 * r, u.x + m * Math.cos(b.angulo), u.y + m * Math.sin(b.angulo), b.angulo), z0: b.altura - Math.max(...ys), z1: b.altura - Math.min(...ys), holgura: h, axial });
   }
   return lista;
 }

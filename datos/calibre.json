@@ -200,6 +200,69 @@
    "nota": "Una pared más fina que esto entre dos huecos se quita"
   }
  },
+ "disparo": {
+  "rampa": {
+   "valor": 10,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados de rueda de horas en los que la palanca vuelve a bajar: 0,5° por minuto"
+  },
+  "subida": {
+   "valor": 0.1,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "mm"
+  }
+ },
+ "martillo": {
+  "amplitud": {
+   "valor": 6.5,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 1.5,
+   "nota": "Grados a cada lado; los topes de jpm22 dan unos 13° en total"
+  },
+  "fase": {
+   "valor": 160,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados de adelanto del martillo respecto a la estrella: con él, las paletas la rozan sin atravesarla"
+  },
+  "centro": {
+   "valor": -3.5,
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 1
+  }
+ },
+ "corona": {
+  "pasoLibre": {
+   "valor": 3,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Posiciones de la tija"
+  }
+ },
+ "rotor": {
+  "amplitud": {
+   "valor": 110,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados a cada lado con el reloj puesto: dibujado, no medido"
+  },
+  "periodo": {
+   "valor": 2.6,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Segundos por vaivén con el reloj puesto: dibujado"
+  }
+ },
+ "cuerdaPorVuelta": {
+  "valor": 0.0033,
+  "certeza": "estimado",
+  "fuente": "criterio",
+  "nota": "Parte del muelle real que carga cada vuelta del rotor"
+ },
  "escape": {
   "faseReposo": {
    "valor": 1,

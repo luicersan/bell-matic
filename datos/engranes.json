@@ -115,14 +115,14 @@
    "parte": "rueda"
   },
   "b": {
-   "ref": "803805",
+   "ref": "INTERMEDIA-AJUSTE",
    "parte": "rueda"
   },
   "tipo": "exterior"
  },
  {
   "a": {
-   "ref": "803805",
+   "ref": "INTERMEDIA-AJUSTE",
    "parte": "rueda"
   },
   "b": {
@@ -203,14 +203,14 @@
    "parte": "rueda"
   },
   "b": {
-   "ref": "934805",
+   "ref": "INTERMEDIA-TREN-ALARMA",
    "parte": "pinon"
   },
   "tipo": "exterior"
  },
  {
   "a": {
-   "ref": "934805",
+   "ref": "INTERMEDIA-TREN-ALARMA",
    "parte": "rueda"
   },
   "b": {
@@ -254,7 +254,7 @@
  },
  {
   "a": {
-   "ref": "803805",
+   "ref": "INTERMEDIA-AJUSTE",
    "parte": "rueda"
   },
   "b": {
@@ -265,14 +265,14 @@
  },
  {
   "a": {
-   "ref": "808805",
-   "parte": "estrellaDia"
+   "ref": "RUEDA-DIA",
+   "parte": "rueda"
   },
   "b": {
    "ref": "870805",
    "parte": "rueda"
   },
-  "tipo": "estrella"
+  "tipo": "exterior"
  },
  {
   "a": {

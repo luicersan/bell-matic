@@ -13,6 +13,10 @@ export interface Cuerpo {
   tipo: string; z?: number[]; parte?: string; radio?: number; interior?: number; exterior?: number;
   largo?: number; ancho?: number; alturaEje?: number; angulo?: number; desfase?: number; centro?: number[]; desde?: number[]; angulos?: number[];
   vueltas?: number; grosor?: number; ranura?: number; taladros?: number[][]; recorte?: number[]; muesca?: number[]; corona?: boolean; rubi?: boolean;
+  /** Ventanas en arco de una rueda: [radio exterior, interior, desde, hasta] en grados. */
+  huecos?: number[][];
+  /** Descentrado en una pieza que gira: barre un anillo entero. */
+  gira?: boolean;
   /** Solo para esa unidad de la pieza; sin valor, para todas. */
   unidad?: number;
 }
@@ -21,7 +25,17 @@ export interface Pieza {
   posicion: Dato<number[] | number[][]>; giro: Dato<number>; cara: number; medidas: Record<string, Dato<number>>;
   altura: Dato<number[] | number[][]>; cuerpos: Cuerpo[]; formaCuerpos: Dato<string>;
   dientes?: Record<string, Dato<number>>; modulos?: Record<string, Dato<number>>; centros?: Record<string, Dato<number[]>>;
-  origen?: Dato<number[]>; oscila?: Dato<number>; encastrado?: boolean; haciaPuentes?: boolean[];
+  origen?: Dato<number[]>; oscila?: Dato<number>;
+  /** Grados entre las posturas extremas de una palanca, y cada postura por su nombre. */
+  recorrido?: Dato<number[]>; posturas?: Dato<Record<string, number>>;
+  /** Grados del primer diente de una parte. */
+  fase?: Dato<Record<string, number>>;
+  /** Lo que sube hacia la esfera (mm) y el giro de su bisagra (grados). */
+  alza?: Dato<number>; bascula?: Dato<number>;
+  /** Rueda montada en una palanca: gira con ella alrededor de su pivote. */
+  arrastre?: Dato<{ pivote: number[]; angulos: number[] }>;
+  /** Posiciones a lo largo de su eje (mm) y dirección de ese eje (grados; sin valor, hacia las 3). */
+  desliza?: Dato<number[]>; direccion?: Dato<number>; orbita?: Dato<number>; encastrado?: boolean; haciaPuentes?: boolean[];
   engranaCon?: string[]; sujeta?: string[]; rubies?: Dato<number>; vaciado?: Dato<number>;
   sobresale?: Dato<number>; sobresaleRadial?: Dato<number>; sinReferencia?: boolean; propiaDel17?: boolean;
 }

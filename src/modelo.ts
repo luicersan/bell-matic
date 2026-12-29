@@ -1,7 +1,8 @@
-import { type BufferGeometry, Color, Group, Mesh, MeshStandardMaterial } from 'three';
+import { type BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import type { Modelo } from '../juez/contrato';
 import type { Datos } from './datos';
 import { forma, type Metal, type Prisma } from './formas';
+import type { EstadoReloj, Postura } from './simulacion';
 import { solido, tumba } from './solido';
 import { fases } from './tren';
 import { type Unidad, vacia } from './vaciado';
@@ -44,9 +45,18 @@ export function construye(d: Datos): Obra {
   const o = { unidades, vaciados }; hechas.set(d, o); return o;
 }
 
+const EJE_Z = new Vector3(0, 0, 1), eje = new Vector3(), giro = new Quaternion(), centro = new Vector3();
+/** Lleva un objeto a su sitio más su postura. La bisagra gira sobre un eje horizontal a la altura dada. */
+function coloca(o: Group, x: number, y: number, angulo: number, p: Postura | undefined): void {
+  o.position.set(x + (p?.x ?? 0), y + (p?.y ?? 0), p?.z ?? 0); o.quaternion.setFromAxisAngle(EJE_Z, angulo);
+  const b = p?.bisagra; if (!b) return;
+  giro.setFromAxisAngle(eje.set(Math.cos(b.direccion), Math.sin(b.direccion), 0), b.giro); centro.set(0, 0, -b.altura);
+  o.position.add(centro); o.position.sub(centro.applyQuaternion(giro)); o.quaternion.premultiply(giro);
+}
+
 export function crearModelo(d: Datos): Modelo {
   const raiz = new Group();
-  const piezas = construye(d).unidades.map((u) => {
+  const { unidades } = construye(d), piezas = unidades.map((u) => {
     const objeto = new Group(); objeto.name = u.ref;
     for (const m of u.mallas) { const { color, ...resto } = METALES[m.metal]; objeto.add(new Mesh(m.geometria, new MeshStandardMaterial({ color: new Color(color), ...resto }))); }
     objeto.position.set(u.x, u.y, 0); raiz.add(objeto);
@@ -55,7 +65,8 @@ export function crearModelo(d: Datos): Modelo {
   return {
     raiz, piezas,
     colocar(e) {
-      for (const p of piezas) p.objeto.rotation.z = e.angulos[p.ref] ?? 0;
+      const posturas = (e as Partial<EstadoReloj>).posturas ?? {};
+      piezas.forEach((p, i) => coloca(p.objeto, unidades[i]?.x ?? 0, unidades[i]?.y ?? 0, e.angulos[p.ref] ?? 0, posturas[p.ref]));
       raiz.updateMatrixWorld(true);
     },
   };

@@ -2423,6 +2423,216 @@
      -0.9,
      1.18
     ]
+   },
+   {
+    "tipo": "arco",
+    "radio": 1.65,
+    "interior": 1.35,
+    "angulos": [
+     58.0,
+     64
+    ],
+    "z": [
+     0.98,
+     1.0
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 1.65,
+    "interior": 1.35,
+    "angulos": [
+     56.0,
+     64
+    ],
+    "z": [
+     1.0,
+     1.02
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 1.65,
+    "interior": 1.35,
+    "angulos": [
+     54.0,
+     64
+    ],
+    "z": [
+     1.02,
+     1.04
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 1.65,
+    "interior": 1.35,
+    "angulos": [
+     52.0,
+     64
+    ],
+    "z": [
+     1.04,
+     1.06
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 1.65,
+    "interior": 1.35,
+    "angulos": [
+     50.0,
+     64
+    ],
+    "z": [
+     1.06,
+     1.18
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.1,
+    "interior": 1.8,
+    "angulos": [
+     178.0,
+     184
+    ],
+    "z": [
+     0.98,
+     1.0
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.1,
+    "interior": 1.8,
+    "angulos": [
+     176.0,
+     184
+    ],
+    "z": [
+     1.0,
+     1.02
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.1,
+    "interior": 1.8,
+    "angulos": [
+     174.0,
+     184
+    ],
+    "z": [
+     1.02,
+     1.04
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.1,
+    "interior": 1.8,
+    "angulos": [
+     172.0,
+     184
+    ],
+    "z": [
+     1.04,
+     1.06
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.1,
+    "interior": 1.8,
+    "angulos": [
+     170.0,
+     184
+    ],
+    "z": [
+     1.06,
+     1.18
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.55,
+    "interior": 2.25,
+    "angulos": [
+     298.0,
+     304
+    ],
+    "z": [
+     0.98,
+     1.0
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.55,
+    "interior": 2.25,
+    "angulos": [
+     296.0,
+     304
+    ],
+    "z": [
+     1.0,
+     1.02
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.55,
+    "interior": 2.25,
+    "angulos": [
+     294.0,
+     304
+    ],
+    "z": [
+     1.02,
+     1.04
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.55,
+    "interior": 2.25,
+    "angulos": [
+     292.0,
+     304
+    ],
+    "z": [
+     1.04,
+     1.06
+    ],
+    "gira": true
+   },
+   {
+    "tipo": "arco",
+    "radio": 2.55,
+    "interior": 2.25,
+    "angulos": [
+     290.0,
+     304
+    ],
+    "z": [
+     1.06,
+     1.18
+    ],
+    "gira": true
    }
   ],
   "dientes": {
@@ -2447,8 +2657,8 @@
    "certeza": "estimado",
    "fuente": "criterio"
   },
-  "recorridoAlarma": {
-   "valor": 0.12,
+  "alza": {
+   "valor": 0.1,
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Se desplaza hacia la esfera al caer los salientes"
@@ -2482,8 +2692,8 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    5.006,
-    -2.804
+    4.974,
+    -2.604
    ],
    "certeza": "medido",
    "fuente": "jpm22",
@@ -2556,7 +2766,7 @@
   },
   "engranaCon": [
    "261805",
-   "803805"
+   "INTERMEDIA-AJUSTE"
   ]
  },
  {
@@ -2814,7 +3024,7 @@
   },
   "altura": {
    "valor": [
-    0.5,
+    0.11,
     1.14
    ],
    "certeza": "estimado",
@@ -2856,6 +3066,26 @@
      0.5,
      0.7
     ],
+    "taladros": [
+     [
+      0.121,
+      6.051,
+      0.295
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.14,
+    "z": [
+     0.11,
+     1.0
+    ],
+    "centro": [
+     -1.2,
+     5.113
+    ],
+    "gira": true,
     "taladros": [
      [
       0.121,
@@ -2918,10 +3148,10 @@
    "nota": "Dirección medida; distancia ajustada a los dientes"
   },
   "giro": {
-   "valor": 0,
+   "valor": -79.4,
    "certeza": "estimado",
    "fuente": "criterio",
-   "nota": "Pieza de revolución o de fase libre"
+   "nota": "A las 0:00 suelta el diente del disco de fecha"
   },
   "cara": 1,
   "medidas": {
@@ -2959,7 +3189,7 @@
   ],
   "origen": {
    "valor": [
-    0.31,
+    0.41,
     0.02
    ],
    "certeza": "medido",
@@ -3107,7 +3337,18 @@
    {
     "tipo": "disco",
     "radio": 11.9,
-    "interior": 8.95,
+    "interior": 8.8,
+    "z": [
+     0.44,
+     0.62
+    ]
+   },
+   {
+    "tipo": "puntas",
+    "parte": "rueda",
+    "exterior": 8.86,
+    "interior": 7.9,
+    "ancho": 0.95,
     "z": [
      0.44,
      0.62
@@ -3128,6 +3369,14 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "fase": {
+   "valor": {
+    "rueda": 7.0
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados del primer diente: el dedo lo suelta a las 24:00"
   }
  },
  {
@@ -3190,8 +3439,8 @@
     ]
    },
    {
-    "tipo": "disco",
-    "radio": 2.1,
+    "tipo": "engrane",
+    "parte": "rueda",
     "interior": 1.7,
     "z": [
      0.1,
@@ -3207,7 +3456,14 @@
     "nota": "14 posiciones: la semana dos veces"
    }
   },
-  "modulos": {},
+  "modulos": {
+   "rueda": {
+    "valor": 0.3774,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
@@ -3215,7 +3471,7 @@
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
-   "808805"
+   "RUEDA-DIA"
   ]
  },
  {
@@ -3266,7 +3522,7 @@
   },
   "altura": {
    "valor": [
-    0.11,
+    0.24,
     0.69
    ],
    "certeza": "estimado",
@@ -3280,6 +3536,18 @@
     "z": [
      0.24,
      0.4
+    ],
+    "taladros": [
+     [
+      0.121,
+      6.051,
+      2.15
+     ],
+     [
+      -2.3,
+      3.68,
+      0.32
+     ]
     ]
    },
    {
@@ -3290,8 +3558,8 @@
      0.69
     ],
     "centro": [
-     -5.35,
-     4.93
+     -5.26,
+     4.85
     ]
    },
    {
@@ -3320,51 +3588,18 @@
    },
    {
     "tipo": "disco",
-    "radio": 0.3,
-    "z": [
-     0.2,
-     0.24
-    ],
-    "centro": [
-     -2.1,
-     3.95
-    ]
-   },
-   {
-    "tipo": "disco",
     "radio": 1.1,
+    "interior": 0.32,
     "z": [
      0.24,
      0.4
     ],
     "centro": [
-     -2.1,
-     3.95
-    ]
-   },
-   {
-    "tipo": "estrella",
-    "parte": "estrellaDia",
-    "radio": 2.0,
-    "centro": [
-     -2.1,
-     3.95
-    ],
-    "z": [
-     0.11,
-     0.2
+     -2.3,
+     3.68
     ]
    }
   ],
-  "dientes": {
-   "estrellaDia": {
-    "valor": 9,
-    "certeza": "medido",
-    "fuente": "blue27+jpm25",
-    "margen": 0
-   }
-  },
-  "modulos": {},
   "vaciado": {
    "valor": 0.08,
    "certeza": "estimado",
@@ -3376,10 +3611,219 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  }
+ },
+ {
+  "ref": "RUEDA-DIA",
+  "nombre": "Rueda conductora del día",
+  "nombreOriginal": {
+   "valor": "Day driving wheel",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "funcion": {
+   "valor": "Recibe el empuje del pasador y avanza la estrella del día",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -2.3,
+    3.68
+   ],
+   "certeza": "medido",
+   "fuente": "jpm25+blue27",
+   "margen": 0.3,
+   "nota": "jpm25 da (-2,17, 3,82); llevada 0,2 mm dentro de su margen para respetar la distancia al pasador que se ve en blue27"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 4.1,
+    "certeza": "medido",
+    "fuente": "blue27",
+    "margen": 0.3
+   }
+  },
+  "altura": {
+   "valor": [
+    0.11,
+    0.4
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "engrane",
+    "parte": "rueda",
+    "z": [
+     0.11,
+     0.2
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     0.2,
+     0.4
+    ]
+   }
+  ],
+  "dientes": {
+   "rueda": {
+    "valor": 9,
+    "certeza": "medido",
+    "fuente": "blue27+jpm25",
+    "margen": 0
+   }
+  },
+  "modulos": {
+   "rueda": {
+    "valor": 0.3774,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.004
+   }
+  },
+  "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "fase": {
+   "valor": {
+    "rueda": 6.2
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados del primer diente: el pasador lo suelta a la 1:00"
   },
   "engranaCon": [
    "870805"
   ]
+ },
+ {
+  "ref": "TRINQUETE-DIA",
+  "nombre": "Trinquete del día",
+  "nombreOriginal": {
+   "valor": "Day jumper",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "funcion": {
+   "valor": "Fija el disco del día en cada posición",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "calendario",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -0.66,
+    -5.36
+   ],
+   "certeza": "medido",
+   "fuente": "blue27",
+   "margen": 0.5
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "largo": {
+    "valor": 3.5,
+    "certeza": "medido",
+    "fuente": "blue27",
+    "margen": 0.5
+   }
+  },
+  "altura": {
+   "valor": [
+    0.11,
+    0.22
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "placa",
+    "radio": 0.5,
+    "desde": [
+     1.75,
+     -3.95
+    ],
+    "centro": [
+     -0.66,
+     -5.36
+    ],
+    "z": [
+     0.11,
+     0.22
+    ]
+   },
+   {
+    "tipo": "placa",
+    "radio": 0.2,
+    "desde": [
+     1.75,
+     -3.95
+    ],
+    "centro": [
+     1.83,
+     -1.97
+    ],
+    "z": [
+     0.11,
+     0.2
+    ]
+   }
+  ],
+  "sinReferencia": true,
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "posturas": {
+   "valor": {
+    "baja": 0,
+    "alta": -8
+   },
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Lo que se aparta al pasar un diente de la estrella"
+  },
+  "recorrido": {
+   "valor": [
+    -8.0,
+    0.0
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Grados entre sus posturas extremas"
+  }
  },
  {
   "ref": "810720",
@@ -3398,15 +3842,16 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    6.01,
-    -4.7
+    6.441,
+    -2.328
    ],
    "certeza": "estimado",
-   "fuente": "criterio",
-   "nota": "Dentro del disco de fecha, con la punta en su borde"
+   "fuente": "jpm25",
+   "margen": 0.6,
+   "nota": "Cerca de un agujero de la guarda a (6,8, -2,4); la punta, entre dos dientes del disco"
   },
   "giro": {
-   "valor": 64,
+   "valor": 67.0,
    "certeza": "estimado",
    "fuente": "criterio"
   },
@@ -3444,11 +3889,39 @@
     ]
    }
   ],
+  "origen": {
+   "valor": [
+    2.1,
+    0.03
+   ],
+   "certeza": "medido",
+   "fuente": "guia-p18",
+   "margen": 0.1,
+   "nota": "Su agujero"
+  },
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "posturas": {
+   "valor": {
+    "baja": 0,
+    "alta": -9.5
+   },
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Lo que se aparta al pasar un diente del disco"
+  },
+  "recorrido": {
+   "valor": [
+    -9.5,
+    0.0
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -3537,13 +4010,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    7.702,
-    6.602
+    9.336,
+    8.147
    ],
    "certeza": "medido",
    "fuente": "jpm22",
    "margen": 0.3,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.924"
+   "nota": "Agujero de su contorno; en la foto lo llena un perno remachado"
   },
   "giro": {
    "valor": 218.3,
@@ -3568,7 +4041,7 @@
   },
   "altura": {
    "valor": [
-    1.47,
+    0.46,
     1.64
    ],
    "certeza": "estimado",
@@ -3583,6 +4056,18 @@
      1.47,
      1.64
     ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.2,
+    "z": [
+     0.46,
+     1.47
+    ],
+    "centro": [
+     5.21,
+     5.41
+    ]
    }
   ],
   "formaCuerpos": {
@@ -3590,6 +4075,34 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    -2.24,
+    -0.2
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "reposo": 0,
+    "fondo": -22
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo empuja la palanca al apretar el botón a fondo"
+  },
+  "recorrido": {
+   "valor": [
+    -22.0,
+    0.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -3760,6 +4273,16 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "desliza": {
+   "valor": [
+    0.0,
+    0.4,
+    0.8
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo que sale la tija en cada posición de la corona, en mm a lo largo de su eje"
   }
  },
  {
@@ -3854,7 +4377,7 @@
   },
   "engranaCon": [
    "282805",
-   "803805"
+   "INTERMEDIA-AJUSTE"
   ]
  },
  {
@@ -4048,6 +4571,16 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "desliza": {
+   "valor": [
+    0.0,
+    0.33,
+    -0.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Libre, dando cuerda y ajustando, en mm a lo largo de su eje"
+  },
   "engranaCon": [
    "281805"
   ]
@@ -4155,13 +4688,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    5.886,
-    0.332
+    6.384,
+    0.112
    ],
    "certeza": "medido",
    "fuente": "jpm22",
-   "margen": 0.3,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.036"
+   "margen": 0.15,
+   "nota": "Gira sobre el casquillo de la rueda de puesta en hora"
   },
   "giro": {
    "valor": 92.4,
@@ -4187,7 +4720,7 @@
   "altura": {
    "valor": [
     1.34,
-    1.76
+    1.5
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4203,18 +4736,128 @@
     ],
     "taladros": [
      [
+      4.102,
+      -0.109,
+      0.32
+     ],
+     [
+      4.222,
+      1.787,
+      1.16
+     ],
+     [
+      4.756,
+      2.31,
+      1.16
+     ],
+     [
       6.384,
       0.112,
       0.32
      ]
     ]
+   }
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    0.241,
+    -0.488
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "alarma": 0,
+    "hora": 15.7
    },
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "El ángulo que lleva su rueda de la 950805 a la 957805"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    15.7
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Grados entre sus posturas extremas"
+  }
+ },
+ {
+  "ref": "INTERMEDIA-AJUSTE",
+  "nombre": "Rueda intermedia de ajuste",
+  "nombreOriginal": {
+   "valor": "Intermediate setting wheel",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "funcion": {
+   "valor": "Pasa el giro de la corona a la minutería o al ajuste de la alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "corona",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    4.102,
+    -0.109
+   ],
+   "certeza": "medido",
+   "fuente": "jpm22",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 2.23,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    1.34,
+    1.76
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
    {
     "tipo": "engrane",
     "parte": "rueda",
     "z": [
      1.56,
      1.76
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.3,
+    "z": [
+     1.34,
+     1.56
     ]
    }
   ],
@@ -4235,22 +4878,27 @@
     "margen": 0.004
    }
   },
-  "centros": {
-   "rueda": {
-    "valor": [
-     4.102,
-     -0.109
-    ],
-    "certeza": "medido",
-    "fuente": "jpm22",
-    "margen": 0.15
-   }
-  },
+  "sinReferencia": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "arrastre": {
+   "valor": {
+    "pivote": [
+     6.384,
+     0.112
+    ],
+    "angulos": [
+     0,
+     15.7
+    ]
+   },
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Va montada en la 803805 y se mueve con ella"
   },
   "engranaCon": [
    "281805",
@@ -4275,13 +4923,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    11.234,
-    2.944
+    8.546,
+    5.271
    ],
    "certeza": "medido",
    "fuente": "jpm22",
    "margen": 0.3,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.978"
+   "nota": "Agujero de su contorno"
   },
   "giro": {
    "valor": 292.2,
@@ -4306,8 +4954,8 @@
   },
   "altura": {
    "valor": [
-    1.54,
-    1.7
+    1.66,
+    1.82
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -4318,8 +4966,8 @@
    {
     "tipo": "contorno",
     "z": [
-     1.54,
-     1.7
+     1.66,
+     1.82
     ]
    }
   ],
@@ -4328,6 +4976,35 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    -3.17,
+    -1.61
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "tija1": 0,
+    "tija2": 0,
+    "tija3": -5
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "La empuja el tirete"
+  },
+  "recorrido": {
+   "valor": [
+    -5.0,
+    0.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -4416,13 +5093,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    12.534,
-    2.931
+    12.03,
+    1.786
    ],
-   "certeza": "estimado",
+   "certeza": "medido",
    "fuente": "jpm22",
-   "margen": 0.5,
-   "nota": "Casi tapado: solo asoman sus pasadores"
+   "margen": 0.3,
+   "nota": "Gira sobre su eje"
   },
   "giro": {
    "valor": 146.5,
@@ -4468,6 +5145,35 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    0.212,
+    1.233
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "tija1": 0,
+    "tija2": 11,
+    "tija3": 22
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Sigue la garganta de la tija"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    22.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -4559,12 +5265,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    9.614,
-    -1.413
+    10.139,
+    -5.328
    ],
    "certeza": "estimado",
    "fuente": "jpm22",
-   "margen": 0.6
+   "margen": 0.6,
+   "nota": "Agujero de su contorno; tapado por el cerrojo en la foto"
   },
   "giro": {
    "valor": 277.5,
@@ -4610,6 +5317,35 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    3.95,
+    0.01
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "libre": 0,
+    "cuerda": -3.4,
+    "ajuste": 5.2
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Con el botón fuera deja la rueda deslizante libre; dentro, contra el piñón de remontuar; con la corona sacada, contra la rueda de puesta en hora"
+  },
+  "recorrido": {
+   "valor": [
+    -3.4,
+    5.2
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -4861,8 +5597,8 @@
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
-   "934805",
-   "INTERMEDIA-ALARMA"
+   "INTERMEDIA-ALARMA",
+   "INTERMEDIA-TREN-ALARMA"
   ]
  },
  {
@@ -5294,13 +6030,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    -1.291,
-    -6.662
+    -4.254,
+    -6.165
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm15",
-   "margen": 0.3,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.998"
+   "fuente": "jpm12",
+   "margen": 0.15,
+   "nota": "Gira sobre el tubo de su tornillo"
   },
   "giro": {
    "valor": 191.9,
@@ -5321,6 +6057,121 @@
     "certeza": "medido",
     "fuente": "guia-p19",
     "margen": 0.1
+   }
+  },
+  "altura": {
+   "valor": [
+    5.62,
+    5.78
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 0.3,
+   "nota": "Sin fuente de alturas: elegida para que encaje"
+  },
+  "cuerpos": [
+   {
+    "tipo": "placa",
+    "radio": 0.9,
+    "desde": [
+     -4.254,
+     -6.165
+    ],
+    "centro": [
+     -1.191,
+     -7.15
+    ],
+    "z": [
+     5.62,
+     5.78
+    ],
+    "taladros": [
+     [
+      -1.191,
+      -7.15,
+      0.32
+     ],
+     [
+      -4.254,
+      -6.165,
+      0.355
+     ]
+    ]
+   }
+  ],
+  "formaCuerpos": {
+   "valor": "por capas",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    2.797,
+    -1.097
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "engranada": 0,
+    "cuerda": 4
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Cede al dar cuerda y desengrana"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    4.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
+  }
+ },
+ {
+  "ref": "INTERMEDIA-TREN-ALARMA",
+  "nombre": "Rueda intermedia de alarma",
+  "nombreOriginal": {
+   "valor": "Alarm intermediate wheel",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "funcion": {
+   "valor": "Multiplica el giro del rochete de alarma y lo pasa a la rueda de alarma",
+   "certeza": "documentado",
+   "fuente": "guia"
+  },
+  "capa": "cuerda de alarma",
+  "cantidad": 1,
+  "posicion": {
+   "valor": [
+    -1.191,
+    -7.15
+   ],
+   "certeza": "medido",
+   "fuente": "jpm12+jpm15",
+   "margen": 0.15,
+   "nota": "Dirección medida; distancia ajustada a los dientes"
+  },
+  "giro": {
+   "valor": 0,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Pieza de revolución o de fase libre"
+  },
+  "cara": 1,
+  "medidas": {
+   "diametro": {
+    "valor": 3.79,
+    "certeza": "deducido",
+    "fuente": "dientes y distancia entre ejes",
+    "margen": 0.2
    }
   },
   "altura": {
@@ -5354,61 +6205,16 @@
     "tipo": "disco",
     "radio": 0.3,
     "z": [
-     5.58,
-     5.62
-    ],
-    "centro": [
-     -1.191,
-     -7.15
-    ],
-    "taladros": [
-     [
-      -4.254,
-      -6.165,
-      0.355
-     ]
+     5.24,
+     5.27
     ]
    },
    {
     "tipo": "disco",
     "radio": 0.3,
     "z": [
-     5.24,
-     5.27
-    ],
-    "centro": [
-     -1.191,
-     -7.15
-    ],
-    "taladros": [
-     [
-      -4.254,
-      -6.165,
-      0.355
-     ]
-    ]
-   },
-   {
-    "tipo": "placa",
-    "radio": 0.9,
-    "desde": [
-     -4.254,
-     -6.165
-    ],
-    "centro": [
-     -1.191,
-     -7.15
-    ],
-    "z": [
-     5.62,
+     5.58,
      5.78
-    ],
-    "taladros": [
-     [
-      -4.254,
-      -6.165,
-      0.355
-     ]
     ]
    }
   ],
@@ -5441,33 +6247,27 @@
     "margen": 0.004
    }
   },
-  "centros": {
-   "rueda": {
-    "valor": [
-     -1.191,
-     -7.15
-    ],
-    "certeza": "medido",
-    "fuente": "jpm12+jpm15",
-    "margen": 0.15,
-    "nota": "Dirección medida; distancia ajustada a los dientes"
-   },
-   "pinon": {
-    "valor": [
-     -1.191,
-     -7.15
-    ],
-    "certeza": "medido",
-    "fuente": "jpm12+jpm15",
-    "margen": 0.15,
-    "nota": "Dirección medida; distancia ajustada a los dientes"
-   }
-  },
+  "sinReferencia": true,
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "arrastre": {
+   "valor": {
+    "pivote": [
+     -4.254,
+     -6.165
+    ],
+    "angulos": [
+     0,
+     4
+    ]
+   },
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Va montada en la 934805 y se mueve con ella"
   },
   "engranaCon": [
    "254805",
@@ -5522,7 +6322,7 @@
   },
   "altura": {
    "valor": [
-    2.0,
+    2.25,
     5.24
    ],
    "certeza": "estimado",
@@ -5535,23 +6335,23 @@
     "tipo": "engrane",
     "parte": "estrella",
     "z": [
-     2.0,
-     2.2
+     2.25,
+     2.45
     ]
    },
    {
     "tipo": "disco",
     "radio": 0.45,
     "z": [
-     2.2,
-     2.25
+     2.45,
+     2.5
     ]
    },
    {
     "tipo": "engrane",
     "parte": "pinon",
     "z": [
-     2.25,
+     2.5,
      5.24
     ]
    }
@@ -5573,11 +6373,11 @@
   },
   "modulos": {
    "estrella": {
-    "valor": 0.41,
+    "valor": 0.488,
     "certeza": "deducido",
     "fuente": "guia-p19",
     "margen": 0.02,
-    "nota": "Diámetro exterior / puntas"
+    "nota": "Diámetro exterior (4,88 mm) / puntas"
    },
    "pinon": {
     "valor": 0.1055,
@@ -5592,9 +6392,17 @@
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
+  "fase": {
+   "valor": {
+    "estrella": 11
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados: deja la estrella en reposo con el martillo sujeto por la palanca"
+  },
   "engranaCon": [
-   "934805",
-   "936805"
+   "936805",
+   "INTERMEDIA-TREN-ALARMA"
   ]
  },
  {
@@ -5614,13 +6422,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    -4.386,
-    -11.205
+    -0.38,
+    -11.91
    ],
    "certeza": "medido",
    "fuente": "jpm22",
-   "margen": 0.15,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.0"
+   "margen": 0.1,
+   "nota": "Eje visible junto a la estrella"
   },
   "giro": {
    "valor": 151.2,
@@ -5645,8 +6453,8 @@
   },
   "altura": {
    "valor": [
-    1.84,
-    2.42
+    1.94,
+    4.86
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -5657,8 +6465,92 @@
    {
     "tipo": "contorno",
     "z": [
-     1.84,
+     2.1,
+     2.22
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     2.22,
      2.42
+    ],
+    "taladros": [
+     [
+      -2.55,
+      -9.096,
+      3.0
+     ]
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     2.42,
+     4.5
+    ],
+    "recorte": [
+     -8.9,
+     -9.0,
+     2.9,
+     0
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     4.5,
+     4.86
+    ],
+    "recorte": [
+     -8.0,
+     -8.5,
+     1.66,
+     0
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.2,
+    "z": [
+     1.94,
+     2.1
+    ],
+    "centro": [
+     -5.72,
+     -7.12
+    ]
+   },
+   {
+    "tipo": "placa",
+    "radio": 0.14,
+    "centro": [
+     -0.49,
+     -10.127
+    ],
+    "desde": [
+     -0.45,
+     -10.75
+    ],
+    "z": [
+     2.22,
+     2.45
+    ]
+   },
+   {
+    "tipo": "placa",
+    "radio": 0.14,
+    "centro": [
+     -2.132,
+     -11.561
+    ],
+    "desde": [
+     -2.55,
+     -12.35
+    ],
+    "z": [
+     2.22,
+     2.45
     ]
    }
   ],
@@ -5667,6 +6559,35 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    3.85,
+    -1.312
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "centro": -3.5,
+    "dentro": 3.0,
+    "fuera": -10.0
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Dentro: lo sujeta el cerrojo. Fuera: lo sujeta la palanca de desconexión. Al sonar oscila entre las dos"
+  },
+  "recorrido": {
+   "valor": [
+    -10.0,
+    3.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   },
   "engranaCon": [
    "254805"
@@ -5768,13 +6689,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    8.381,
-    -9.374
+    9.37,
+    -9.21
    ],
    "certeza": "medido",
    "fuente": "jpm22",
-   "margen": 0.15,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.0"
+   "margen": 0.1,
+   "nota": "Gira sobre el tubo del tornillo de la platina de calendario"
   },
   "giro": {
    "valor": 230,
@@ -5800,7 +6721,7 @@
   "altura": {
    "valor": [
     1.52,
-    1.68
+    2.2
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -5816,10 +6737,29 @@
     ],
     "taladros": [
      [
-      9.22,
-      -8.67,
-      0.68
+      9.37,
+      -9.21,
+      0.62
      ],
+     [
+      6.45,
+      -8.593,
+      0.33
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.32,
+    "z": [
+     1.68,
+     2.2
+    ],
+    "centro": [
+     3.01,
+     -14.58
+    ],
+    "taladros": [
      [
       6.45,
       -8.593,
@@ -5833,6 +6773,34 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    -0.761,
+    0.652
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "fuera": 0,
+    "dentro": -5.15
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "El ángulo de dentro es el que lleva su punta al martillo"
+  },
+  "recorrido": {
+   "valor": [
+    -5.15,
+    0.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -5852,13 +6820,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    12.61,
-    1.799
+    14.106,
+    2.969
    ],
    "certeza": "medido",
    "fuente": "jpm22",
-   "margen": 0.4,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 1.017"
+   "margen": 0.15,
+   "nota": "Gira sobre el tubo de su tornillo"
   },
   "giro": {
    "valor": 270.6,
@@ -5905,6 +6873,35 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    -1.154,
+    1.508
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "fuera": 0,
+    "dentro": 8.5,
+    "fondo": 14
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "El botón entra y empuja su extremo superior"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    14.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -5986,7 +6983,7 @@
    "fuente": "guia-p23"
   },
   "funcion": {
-   "valor": "Suelta el martillo cuando baja la rueda de horas",
+   "valor": "Suelta el martillo cuando la rueda de horas sube",
    "certeza": "documentado",
    "fuente": "guia"
   },
@@ -5994,13 +6991,13 @@
   "cantidad": 1,
   "posicion": {
    "valor": [
-    -1.941,
-    -0.65
+    1.858,
+    3.973
    ],
    "certeza": "medido",
    "fuente": "jpm22",
    "margen": 0.3,
-   "nota": "Contorno del catálogo encajado en la foto; escala de control 0.969"
+   "nota": "Bisagra en el agujero de su cabeza"
   },
   "giro": {
    "valor": 45.1,
@@ -6025,8 +7022,8 @@
   },
   "altura": {
    "valor": [
-    1.84,
-    1.98
+    1.41,
+    2.06
    ],
    "certeza": "estimado",
    "fuente": "criterio",
@@ -6037,8 +7034,20 @@
    {
     "tipo": "contorno",
     "z": [
-     1.84,
-     1.98
+     1.92,
+     2.06
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.35,
+    "z": [
+     1.41,
+     1.92
+    ],
+    "centro": [
+     -2.0,
+     -0.45
     ]
    }
   ],
@@ -6047,6 +7056,45 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "origen": {
+   "valor": [
+    -5.956,
+    0.572
+   ],
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "margen": 0.15,
+   "nota": "Punto del contorno que cae en el pivote"
+  },
+  "posturas": {
+   "valor": {
+    "suelta": 0
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "No gira en planta: bascula"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    0.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
+  },
+  "bascula": {
+   "valor": 1.05,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados que sube su punta al soltar el martillo, sobre la bisagra de la cabeza"
+  },
+  "alza": {
+   "valor": 0.23,
+   "certeza": "deducido",
+   "fuente": "calculo",
+   "nota": "Lo que sube la punta con ese giro"
   }
  },
  {
@@ -6270,6 +7318,26 @@
     "z": [
      0.76,
      0.98
+    ],
+    "huecos": [
+     [
+      1.7,
+      1.3,
+      49.8,
+      64.2
+     ],
+     [
+      2.15,
+      1.75,
+      169.8,
+      184.2
+     ],
+     [
+      2.6,
+      2.2,
+      289.8,
+      304.2
+     ]
     ]
    }
   ],
@@ -6462,8 +7530,8 @@
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
   },
   "engranaCon": [
-   "803805",
-   "948805"
+   "948805",
+   "INTERMEDIA-AJUSTE"
   ]
  },
  {
@@ -6947,6 +8015,22 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "desliza": {
+   "valor": [
+    0.0,
+    -0.9,
+    -1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Botón fuera, dentro y a fondo, en mm a lo largo de su eje"
+  },
+  "direccion": {
+   "valor": 30,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados: radial, hacia las 2"
   }
  },
  {
@@ -7019,6 +8103,22 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "desliza": {
+   "valor": [
+    0.0,
+    -0.9,
+    -1.5
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Lo empuja el eje del botón, en mm a lo largo de su eje"
+  },
+  "direccion": {
+   "valor": 30,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados: radial, hacia las 2"
   }
  },
  {
@@ -7166,7 +8266,7 @@
   },
   "altura": {
    "valor": [
-    5.4,
+    5.2,
     5.55
    ],
    "certeza": "estimado",
@@ -7178,8 +8278,67 @@
    {
     "tipo": "contorno",
     "z": [
+     5.2,
+     5.35
+    ],
+    "taladros": [
+     [
+      -1.115,
+      12.902,
+      0.225
+     ]
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
+     5.35,
+     5.4
+    ],
+    "recorte": [
+     2.986,
+     6.486,
+     20,
+     4.95
+    ],
+    "taladros": [
+     [
+      -1.115,
+      12.902,
+      0.225
+     ]
+    ]
+   },
+   {
+    "tipo": "contorno",
+    "z": [
      5.4,
      5.55
+    ],
+    "recorte": [
+     2.986,
+     6.486,
+     20,
+     4.95
+    ],
+    "taladros": [
+     [
+      -1.115,
+      12.902,
+      0.225
+     ]
+    ]
+   },
+   {
+    "tipo": "disco",
+    "radio": 0.1,
+    "z": [
+     5.35,
+     5.55
+    ],
+    "centro": [
+     5.991,
+     9.835
     ],
     "taladros": [
      [
@@ -7205,6 +8364,24 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "posturas": {
+   "valor": {
+    "baja": 0,
+    "alta": 3
+   },
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Salta de diente en diente del rochete"
+  },
+  "recorrido": {
+   "valor": [
+    0.0,
+    3.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Grados entre sus posturas extremas"
   }
  },
  {
@@ -7432,6 +8609,21 @@
    "valor": 1,
    "certeza": "deducido",
    "fuente": "guia-p23"
+  },
+  "recorrido": {
+   "valor": [
+    -4.0,
+    4.0
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Cabeceo al seguir la excéntrica"
+  },
+  "orbita": {
+   "valor": 0.45,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio que describe su anillo con la excéntrica"
   }
  },
  {
@@ -7505,8 +8697,8 @@
      6.0
     ],
     "centro": [
-     4.879,
-     5.884
+     4.81,
+     5.982
     ]
    },
    {
@@ -8756,8 +9948,8 @@
   "posicion": {
    "valor": [
     [
-     4.879,
-     5.884
+     4.81,
+     5.982
     ],
     [
      2.2,
@@ -9313,8 +10505,8 @@
      -6.17
     ],
     [
-     9.22,
-     -8.67
+     9.37,
+     -9.21
     ]
    ],
    "certeza": "medido",
@@ -10952,8 +12144,8 @@
   "posicion": {
    "valor": [
     [
-     -5.35,
-     4.93
+     -5.26,
+     4.85
     ],
     [
      3.88,
@@ -12011,8 +13203,8 @@
      -6.17
     ],
     [
-     9.22,
-     -8.67
+     9.37,
+     -9.21
     ]
    ],
    "certeza": "medido",

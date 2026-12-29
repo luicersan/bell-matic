@@ -270,14 +270,24 @@
   "motivo": "Pivote"
  },
  {
-  "a": "808805",
-  "b": "870805",
-  "motivo": "La estrella mueve el disco del día"
+  "a": "867805",
+  "b": "RUEDA-DIA",
+  "motivo": "El pasador mueve la estrella del día"
  },
  {
-  "a": "867805",
+  "a": "RUEDA-DIA",
   "b": "808805",
-  "motivo": "El pasador del dedo mueve la estrella del día"
+  "motivo": "Gira en la guarda"
+ },
+ {
+  "a": "TRINQUETE-DIA",
+  "b": "870805",
+  "motivo": "El trinquete fija el disco del día"
+ },
+ {
+  "a": "TRINQUETE-DIA",
+  "b": "808805",
+  "motivo": "Pivota en la guarda"
  },
  {
   "a": "867805",
@@ -290,8 +300,23 @@
   "motivo": "Arandela"
  },
  {
-  "a": "254805",
-  "b": "934805",
-  "motivo": "Engrane"
+  "a": "934805",
+  "b": "INTERMEDIA-TREN-ALARMA",
+  "motivo": "La báscula lleva la rueda"
+ },
+ {
+  "a": "803805",
+  "b": "INTERMEDIA-AJUSTE",
+  "motivo": "La báscula lleva la rueda"
+ },
+ {
+  "a": "271805",
+  "b": "945805",
+  "motivo": "La rueda de horas pisa el talón de la palanca"
+ },
+ {
+  "a": "942805",
+  "b": "023155",
+  "motivo": "El cerrojo gira sobre el tubo"
  }
 ]
