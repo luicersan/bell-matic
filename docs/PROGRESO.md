@@ -2,25 +2,75 @@
 
 ## Estado
 
-- **Fase 0 (qué tenemos): terminada.**
-- **Fase 1 (datos y juez): terminada, pendiente de que Luis la apruebe.** La etiqueta `base-juez` no está creada.
-- **Todas las piezas están dibujadas, quietas y sin choques.** Lo pidió Luis antes de congelar los datos.
-- Fase 2: sin empezar. Antes hay que cumplir la lista de `PROMPTS.md`.
+- **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez` congela `datos/`, `juez/` y `tsconfig.json`.
+- **Fase 2: construida.** Están las nueve funciones de `SPEC.md`, más la esfera, las agujas, el anillo y la caja.
+- **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2».
+- **Sin publicar y sin subir a ningún sitio.** Luis quiere revisarlo antes. Todos los commits son locales.
 
-La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se retomó a las 15:02 sin pérdidas.
+### Órdenes
 
-### Qué funciona
-
-| Orden | Resultado |
+| Orden | Para qué |
 |---|---|
-| `npm run juez` | 36 bien, 0 fallos y 11 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
-| `npm run errores` | Detecta los 17 errores introducidos, cada uno en su bloque. Tarda casi dos minutos |
-| `npm run soluciones` | Lista las combinaciones de dientes posibles |
-| `npm run dev` | El movimiento completo, con rodaje y escape en marcha y un selector de capas |
+| `npm run dev` | Abrir el visor |
+| `npm run build` | Generar el sitio en `dist/` |
+| `npm run juez` | Juez completo, unos dos minutos |
+| `npm run errores` | Comprobar que el juez detecta 17 errores provocados, unos cuatro minutos |
+| `npm test` | Pruebas de la simulación, los sólidos y el paquete |
+| `npx tsx herramientas/choques.ts` | Choques con todo en reposo |
+| `npx tsx herramientas/barridos.ts` | Choques mientras se mueven los mandos, la alarma, el calendario y el rotor |
+| `npm run soluciones` | Combinaciones de dientes posibles |
 
-No ejecutes `juez` y `errores` a la vez: `errores` crea un momento `src/_error-de-prueba.ts`, con un fallo de tipos, y el juez lo vería.
+No ejecutes `juez` y `errores` a la vez, ni toques código mientras corre `errores`: crea un momento `src/_error-de-prueba.ts`, con un fallo de tipos.
 
-De lo pendiente, todo es de la fase 2 (funciones de alarma y calendario) menos la etiqueta.
+## Fase 2
+
+Se hizo en este equipo, sin contenedor ni máquina virtual, con permiso de Luis y una copia de seguridad previa.
+
+### Cómo está hecho
+
+| Archivo | Qué hace |
+|---|---|
+| `src/simulacion.ts` | El calibre entero, sin navegador: rodaje, minutería, calendario, alarma, corona, botón y automático. El estado depende del tiempo y de los mandos |
+| `src/mecanismos.ts` | Curvas de las levas, calculadas empujando contorno contra contorno: dedo y trinquete de fecha, estrella del día, corrector, trinquete y excéntrica del rotor |
+| `src/modelo.ts` | Coloca las piezas según el estado |
+| `src/paquete.ts` | Guarda la geometría ya calculada en `modelo.bin`, al compilar. El navegador no recorta la platina: abre en 1,2 s en este equipo, cuando antes tardaba unos 4 s |
+| `src/exterior.ts` | Esfera, agujas, anillo y caja, desde `datos/exterior.json` |
+| `src/aspecto.ts`, `materiales.ts`, `luz.ts`, `camara.ts` | Capas, aislamiento, despiece, certeza, metales y cámara |
+| `src/recorridos.ts`, `ficha.ts`, `sonido.ts`, `main.ts` | Recorridos, fichas, timbre sintetizado e interfaz |
+
+### Qué cambió en `datos/` antes de congelarlos
+
+Ahora hay 128 referencias y 163 unidades. Ningún número de dientes cambió de valor. Al poner en marcha los mecanismos salieron piezas mal colocadas:
+
+- **Cuatro ruedas separadas de la pieza que las sujeta**, porque giran por su cuenta: `RUEDA-DIA`, `TRINQUETE-DIA`, `INTERMEDIA-AJUSTE` e `INTERMEDIA-TREN-ALARMA`. Los dos conteos que tenían se movieron con ellas.
+- **Palancas:** el origen de cada una está ahora en su eje de giro, y tiene sus posturas (corona en 1, 2 y 3; botón fuera, dentro y a fondo). Ángulos y recorridos son estimados: se eligieron para que cada una toque a la siguiente.
+- **Palanca de desconexión (945805):** estaba girada. Bascula sobre su cabeza, y su punta sujeta el martillo.
+- **Trinquete (381610):** atravesaba el rochete. Su brazo pasa ahora por debajo y solo el pico llega a los dientes, como en la foto jpm12.
+- **Martillo, trinquete y corrector de fecha:** recolocados con las fotos y con el contacto que tienen que hacer.
+- **Tija y eje del botón:** más cortos, para que quepan en la caja.
+- **Nuevo `datos/exterior.json`:** medido en la foto `reloj-frontal.jpeg`. Las alturas, los colores y el perfil de la caja son estimados.
+
+### Lo que el juez no ve
+
+1. **Contactos declarados entre chapas finas.** Mide la penetración por el lado más corto. Si dos chapas de 0,15 mm se solapan de lleno, da menos de 0,1 mm y lo acepta. Así se coló el trinquete.
+2. **Partes que se mueven dentro de una misma pieza**, como el remache de una palanca.
+3. **Los mandos.** Comprueba choques en una hora de marcha, el disparo y el cambio de fecha, no mientras se mueve la corona o el botón. Para eso está `barridos.ts`.
+4. **La parte exterior.** `exterior.json` no pasa por ninguna prueba de fidelidad.
+
+### Límites conocidos
+
+- **Las alturas son estimadas**, todas. El modelo es coherente, pero nadie ha medido las reales.
+- **Un choque leve:** al dar cuerda a la alarma, la rueda intermedia entra hasta 0,05 mm en la rueda de alarma en dos posturas de paso (el límite entre dientes es 0,03). No se nota a la vista.
+- **Muelles:** la espiral respira y el muelle de alarma se enrolla, pero los muelles de lámina están rígidos.
+- **Al atrasar la hora cruzando la medianoche, la fecha retrocede.** No se ha comprobado que el reloj real lo haga.
+- **El vaivén del rotor en la muñeca** (110° cada 2,6 s) y lo que carga cada vuelta son estimados.
+- **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto, su caída y todo el tictac se hicieron sin poder oírlos: falta que Luis los escuche.
+- **iPhone:** solo se ha probado el tamaño de pantalla, en Chrome. Los 30 fps en un teléfono real están sin verificar.
+- **Segundero:** apagado de entrada y rotulado como inventado, porque al reloj de Luis le falta.
+
+### Revisión
+
+Pendiente.
 
 ## Repositorio
 
@@ -98,6 +148,8 @@ La lista de piezas no da cantidades. Las había puesto la primera parte de la fa
 Cada tornillo, tubo y rubí tiene su altura; cuando varía entre unidades, `altura` lleva un par por unidad. El juez las comprueba como las demás.
 
 ### La escena quieta (29-12-2026, por la tarde)
+
+Así estaba antes de la fase 2. Lo que cambió después está en «Fase 2».
 
 Están dibujadas las 124 referencias (159 unidades). Se mueven el rodaje, el áncora y el volante; lo demás está quieto. **0 choques** en una hora completa.
 
@@ -217,9 +269,9 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 
 ## Pendiente de Luis
 
-1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`.
-2. Preparar lo que pide `PROMPTS.md` antes de la fase 2.
-3. Qué segundero se modela. No bloquea.
+1. Revisar el visor y decidir si se publica y dónde.
+2. Escuchar el timbre y el tictac, y compararlos con su reloj.
+3. Abrirlo en su iPhone y mirar si va fluido.
 
 ## Intentado sin éxito
 
@@ -228,3 +280,5 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 - Dientes publicados de este calibre: ninguno encontrado.
 - Contar el barrilete buscando a la vez el centro y los dientes, o detectando el borde automáticamente en jpm20 y blue18: el borde sale con ±2 a 7 px de error y el número no vale.
 - Barrilete en jpm14: el arco visible es corto (coherencia 0,15).
+- Calcular en pantalla cada muelle de lámina doblándose: descartado, no hay medida de cuánto ceden.
+- Colocar las piezas de forma absoluta en cada fotograma: ocultaba al juez una pieza movida a propósito. Ahora se mueven respecto a donde están.

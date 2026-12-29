@@ -1,6 +1,6 @@
 # Especificación
 
-Estado: completa, a falta de que Luis apruebe los dientes y las tolerancias. Con su aprobación se crea la etiqueta `base-juez`.
+Estado: cerrada. Luis aprobó los dientes y las tolerancias, congelados con la etiqueta `base-juez`.
 
 ## Objetivo
 
@@ -34,7 +34,7 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 3. **Ficha de pieza:** nombre, referencia Seiko, función, dientes, medidas y certeza de cada dato.
 4. **Vista de certeza:** colorea las piezas según la certeza del dato elegido: dientes, planta o altura.
 5. **Corona de tres posiciones:** cuerda de la alarma, ajuste de la alarma, y ajuste de hora y fecha.
-6. **Botón de las 2:** activa y desactiva la alarma y cambia la fecha. Confirmar su lógica en la guía técnica.
+6. **Botón de las 2:** fuera, arma la alarma; dentro, la calla y deja darle cuerda; a fondo, adelanta la fecha.
 7. **Alarma completa:** cuerda, ajuste, disparo, martillo, sonido y parada al agotarse. El sonido se sintetiza, ajustado a lo medido en el vídeo 3; no se usa la grabación.
 8. **Carga automática:** el rotor carga el muelle real en los dos sentidos.
 9. **Recorridos guiados:** tren de rodaje, escape, carga automática, alarma y calendario.
@@ -99,6 +99,6 @@ El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 
 ## Preguntas abiertas
 
-- ¿Qué segundero se modela? Al reloj de Luis le falta. No bloquea la fase 1: pertenece a la fase de esfera y agujas.
+- ¿Qué segundero se modela? Al reloj de Luis le falta. Mientras tanto hay uno inventado, apagado de entrada y rotulado como tal.
 
 Las demás están resueltas. Las respuestas están en `docs/PROGRESO.md`.

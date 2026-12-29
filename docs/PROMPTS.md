@@ -43,6 +43,8 @@ Para ahí. Cuando lo apruebe, haz commit y crea la etiqueta base-juez.
 
 ## Fase 2. Sin supervisión
 
+**Hecha el 29-12-2026** en este equipo, sin contenedor, con permiso expreso de Luis y una copia de seguridad previa. Lo que sigue es el plan original.
+
 Antes de lanzarla:
 
 - [ ] SPEC.md cerrada y etiqueta `base-juez` creada
