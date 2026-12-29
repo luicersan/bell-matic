@@ -1,6 +1,6 @@
 """Cuenta dientes en las macros. Cada tira lleva encima el peine de N dientes (verde): si encaja en toda la vuelta, N es correcto."""
 import sys,glob,cv2,numpy as np
-sys.path.insert(0,'trabajo/medicion')
+sys.path.insert(0,'herramientas/medicion')
 from dientes import polar,espectro
 from scipy.optimize import minimize
 from concurrent.futures import ProcessPoolExecutor

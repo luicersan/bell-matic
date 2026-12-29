@@ -92,6 +92,15 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
   for (const [r, c] of Object.entries(d.contornos)) if (!NIVELES.includes(c.certeza) || !d.fuentes[c.fuente]) malos.push(`contorno ${r}`);
   a.mira('Todo dato tiene nivel y fuente', malos.length === 0, malos.length ? lista(malos) : Object.entries(cuenta).map(([k, v]) => `${v} ${k}s`).join(', '));
   a.mira('Ningún valor suelto', sueltos.length === 0, sueltos.length ? lista(sueltos) : 'todos con certeza');
+  // Un número de dientes solo es «medido» con dos fotos de movimientos reales, o con una y un cálculo. El catálogo no cuenta
+  const flojos: string[] = []; let contados = 0;
+  for (const p of d.piezas) for (const [parte, z] of Object.entries(p.dientes ?? {})) {
+    if (z.certeza !== 'medido') continue;
+    contados++;
+    const f = z.fuente.split('+'), fotos = f.filter((k) => /^(jpm|blue|b7021)/.test(k)).length, calculos = f.filter((k) => d.fuentes[k]?.startsWith('Cálculo')).length;
+    if (fotos === 0 || fotos + calculos < 2) flojos.push(`${p.ref}/${parte}: ${z.fuente}`);
+  }
+  a.mira('Dientes medidos: dos fotos reales, o foto y cálculo', flojos.length === 0, flojos.length ? lista(flojos) : `${contados} conteos`);
   const rub = d.piezas.reduce((s, p) => s + (p.rubies?.valor ?? 0), 0);
   a.mira('Suma de rubíes', rub === d.calibre.rubies.valor, `${rub} de ${d.calibre.rubies.valor}`);
   return a.filas;

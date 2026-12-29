@@ -32,10 +32,9 @@ function perfil(d: Datos, z: number, m: number, esPinon: boolean, fase: number):
 }
 
 /** Rueda de escape: dientes de talón inclinados en el sentido de avance (horario visto desde la esfera negado). */
-function perfilEscape(z: number, re: number, fase: number, sentido: number): Shape {
+function perfilEscape(d: Datos, z: number, re: number, fase: number, sentido: number): Shape {
   const s = new Shape();
-  const ri = re * 0.72;
-  const pts: [number, number][] = [[ri, 0], [re * 0.93, 0.36], [re, 0.44], [re * 0.985, 0.6], [re * 0.9, 0.52], [ri, 0.3]];
+  const pts = d.calibre.perfilEscape.silueta.valor.map(([r = 0, f = 0]): [number, number] => [r * re, f]);
   for (let i = 0; i < z; i++) {
     const orden = sentido > 0 ? pts : [...pts].reverse();
     orden.forEach(([r, f], k) => {
@@ -81,11 +80,11 @@ function cuerpo(d: Datos, p: Pieza, c: Cuerpo, fase: number): BufferGeometry {
     const z = p.dientes?.[c.parte]?.valor, m = p.modulos?.[c.parte]?.valor;
     if (!z || !m) throw new Error(`${p.ref}: engrane sin dientes o módulo`);
     const escape = p.ref === '251805' && c.parte === 'rueda';
-    const s = escape ? perfilEscape(z, z * m / 2, fase, 1) : perfil(d, z, m, c.parte === 'pinon', fase);
+    const s = escape ? perfilEscape(d, z, z * m / 2, fase, 1) : perfil(d, z, m, c.parte === 'pinon', fase);
     const brazos = p.medidas.brazos?.valor;
     if (brazos && c.parte === 'rueda') {
-      const paso = d.calibre.perfilDiente;
-      ventanas(s, d, brazos, escape ? z * m / 2 * 0.62 : m * (z / 2 - paso.llanta.valor), escape ? m * 0.25 : m);
+      const paso = d.calibre.perfilDiente, pe = d.calibre.perfilEscape;
+      ventanas(s, d, brazos, escape ? z * m / 2 * pe.llanta.valor : m * (z / 2 - paso.llanta.valor), escape ? m * pe.brazo.valor : m);
     }
     if (c.interior) s.holes.push(circulo(new Path(), c.interior));
     return extruir(s, c.z);

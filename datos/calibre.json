@@ -93,7 +93,7 @@
  },
  "perfilDiente": {
   "cabeza": {
-   "valor": 1.0,
+   "valor": 0.95,
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "En módulos; perfil de dibujo, no el de Seiko"
@@ -134,5 +134,56 @@
    "fuente": "criterio",
    "nota": "En módulos; perfil de dibujo, no el de Seiko"
   }
+ },
+ "perfilEscape": {
+  "silueta": {
+   "valor": [
+    [
+     0.72,
+     0.0
+    ],
+    [
+     0.93,
+     0.36
+    ],
+    [
+     1.0,
+     0.44
+    ],
+    [
+     0.985,
+     0.6
+    ],
+    [
+     0.9,
+     0.52
+    ],
+    [
+     0.72,
+     0.3
+    ]
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Vértices de un diente: radio en fracciones del exterior y ángulo en pasos. Dibujado"
+  },
+  "llanta": {
+   "valor": 0.62,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Radio interior del aro, en fracciones del exterior"
+  },
+  "brazo": {
+   "valor": 0.25,
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Ancho de brazos y cubo frente a una rueda normal"
+  }
+ },
+ "fraccionImpulso": {
+  "valor": 0.35,
+  "certeza": "estimado",
+  "fuente": "criterio",
+  "nota": "Parte de cada alternancia en la que avanza el escape; el resto está en reposo"
  }
 }

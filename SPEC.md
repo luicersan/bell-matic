@@ -70,7 +70,7 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 
 Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando todo está construido.
 
-`npm run errores` introduce doce errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
+`npm run errores` introduce trece errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
 
 ### Tolerancias
 

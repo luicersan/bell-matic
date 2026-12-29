@@ -2,14 +2,30 @@
 
 ## Estado
 
-- **Fase 0 (qué tenemos): terminada.** Decisiones tomadas el 29-12-2026.
-- Fase 1 (datos y juez): sin empezar. No hay código del visor.
+- **Fase 0 (qué tenemos): terminada.**
+- **Fase 1 (datos y juez): terminada, pendiente de que Luis la apruebe.** La etiqueta `base-juez` no está creada.
+- Fase 2: sin empezar. Antes hay que cumplir la lista de `PROMPTS.md`.
+
+La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se retomó a las 15:02 sin pérdidas.
+
+### Qué funciona
+
+| Orden | Resultado |
+|---|---|
+| `npm run juez` | 28 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
+| `npm run errores` | Detecta los 13 errores introducidos, cada uno en su bloque. Tarda algo más de un minuto |
+| `npm run soluciones` | Lista las combinaciones de dientes posibles |
+| `npm run dev` | El tren de rodaje en marcha: cinco ruedas |
+
+No ejecutes `juez` y `errores` a la vez: `errores` crea un momento `src/_error-de-prueba.ts`, con un fallo de tipos, y el juez lo vería.
+
+De lo pendiente, todo es de la fase 2 (alarma, calendario, las 119 referencias que faltan en la escena y sus ejes) menos la etiqueta.
 
 ## Repositorio
 
 El contenido de `bell-matic-3d/` se subió a la raíz, donde estaba `.git`. Se quitaron `SPEC.md` y `fuentes-4006a.md` de la raíz tras comprobar que eran idénticos, byte a byte, a los de la subcarpeta. Fotos y vídeos están en `referencias/`, con nombres nuevos (equivalencias en `INVENTARIO.md`).
 
-`trabajo/` no está en git: 85 MB con las dos guías, las fotos de los tres blogs, fotogramas, audio y `medicion/`. Para repetir las mediciones: Python con `opencv-python-headless`, `numpy`, `scipy`, `pillow` y `pymupdf`. No hay ffmpeg en el sistema; se usó el de `imageio-ffmpeg`.
+`trabajo/` no está en git: 85 MB con las dos guías, las fotos de los tres blogs, fotogramas, audio y `medicion/`. Para repetir las mediciones: Python con `opencv-python-headless`, `numpy`, `scipy`, `pillow` y `pymupdf`. Los scripts están en `herramientas/medicion/` y leen las fotos de `trabajo/`. No hay ffmpeg en el sistema; se usó el de `imageio-ffmpeg`.
 
 ## Diferencias entre 17 y 27 rubíes
 
@@ -42,6 +58,37 @@ El botón de las 2, según la guía (págs. 3-6):
 
 Otros datos: la fecha salta hacia medianoche y el día hacia la 1:00, no a la vez. El día se corrige moviendo las agujas entre las 21:30 y la 1:00. La guía pide una amplitud mínima de 180°. Muelle real 0,950 × 10,500 × 0,120 × 400 mm: aparece en Ranfft, sin otra fuente.
 
+## Fase 1: datos
+
+**`datos/` no se edita a mano.** Sale de `herramientas/genera-datos.py`, que se ejecuta desde la raíz y reproduce los archivos byte a byte. Se niega a escribir si existe la etiqueta `base-juez`.
+
+124 referencias, 162 unidades. Las piezas sin referencia Seiko llevan un nombre en mayúsculas (`PLATINA`, `CORONA-ALARMA`…).
+
+### Dientes del tren de rodaje
+
+| Rueda | Dientes | Piñón | Cómo se sabe |
+|---|---|---|---|
+| Barrilete | **70** | – | Medido en tres fotos |
+| Centro | 75 | 10 | La rueda, deducida: única solución de la relación 60:1. El piñón, deducido con margen ±1 |
+| Tercera | 64 | 8 | Medido en dos fotos, con un tramo tapado en cada una |
+| Segundos | 88 | 10 | Deducidos |
+| Escape | 15 | 8 | La rueda, medida; el piñón, deducido |
+
+Si la tercera estuviera mal contada en ±4, también valdría 72/8 × 60/9 en centro, tercera y segundos.
+
+**El barrilete pasó de 71 a 70.** El 71 venía del catálogo y de una sola foto oblicua. Con el centro sacado de la forma del borde, y no del reparto de los dientes, salen 69,96 (jpm16), 70,04 (jpm20) y 69,93 (blue18, de 17 rubíes). Si además se deja libre un descentrado por perspectiva, jpm16 mantiene 70,06, pero jpm20 sube a 71,55 y blue18 a 70,72. No se da peso a ese modelo porque en jpm20 exige un descentrado de 2,1°, contrario a su propio borde. Código: `herramientas/medicion/barrilete.py`. Coherencia: 70/10 da 6,00 vueltas en las 42 h de reserva.
+
+### Conteos débiles
+
+Siguen como «estimado». Ninguno altera la hora, la fecha ni la hora de la alarma:
+
+- 957805 (16 ± 1), 281805 (20 ± 1), 283805 (22 ± 1) y 803805 (15 ± 1): solo catálogo.
+- 934805 (34 ± 2): un arco en una foto; el catálogo da 32.
+- 254805, piñón (11 ± 1): 11 claros en jpm10; en jpm22 solo se ve un arco, que no distingue 11 de 12.
+- 282805 (14), CONEXION-ALARMA (32) y la rueda de sierra de 505690 (100): no se cuentan en ninguna imagen.
+
+934805 y el piñón de 254805 sí influyen en cuántos golpes da el martillo por vuelta del muelle de alarma. La cadencia se toma del vídeo 3.
+
 ## Prueba de medición
 
 Métodos: **A**, periodicidad del borde desenrollado (FFT); **B**, detección diente a diente; **C**, vueltas de fase; y revisión a ojo de las tiras. Código: `trabajo/medicion/dientes.py`.
@@ -62,7 +109,7 @@ De la rueda de segundos, el conteo a ojo sale del paso medio entre dientes, porq
 
 Deducción del 88: el escape tiene 15 dientes (contados), así que 19.800 / (2 × 15 × 60) = 11 vueltas por minuto. Segundos/piñón debe ser 11, y 88/8 es la única opción dentro del margen. Falta contar las 8 alas.
 
-Fuera de la prueba, provisionales: rueda de horas 36, tercera 64 (tiene un tramo tapado), barrilete 71 ± 1 (unos 13 dientes interpolados).
+Fuera de la prueba, provisionales: rueda de horas 36, tercera 64 (tiene un tramo tapado), barrilete 71 ± 1 (unos 13 dientes interpolados; en la fase 1 se corrigió a 70).
 
 Lo aprendido:
 
@@ -89,14 +136,30 @@ Escala: el catálogo rotula los tornillos «2/1», y el resto sale a tamaño nat
 
 Ya están en `SPEC.md`.
 
-## Pendiente de decidir
+## Decisiones tomadas sin Luis (29-12-2026, por la tarde)
 
-1. Qué segundero se modela. No bloquea la fase 1.
-2. «Límites» del juez: aclarar que 31,2 × 7,15 mm no incluye esfera, aro de alarma, tija ni botón. Se cierra en la fase 1, con las tolerancias.
-3. Regla propuesta para los dientes: dos fotos reales, o una foto y una ecuación.
+Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqueta.
+
+1. **Regla de los dientes, adoptada:** «medido» exige dos fotos de movimientos reales, o una foto y un cálculo. El juez lo comprueba.
+2. **Barrilete, 70 dientes.** El módulo pasa de 0,1763 a 0,1785 mm; los ejes no se mueven.
+3. **Piñón de 505690:** de «medido» a «deducido». Solo se contó en el catálogo; lo apoya la distancia al rochete.
+4. **Cabeza del diente dibujado:** de 1,00 a 0,95 módulos. Con 70 dientes, el barrilete rozaba el piñón de centro 0,030 mm, el límite exacto. Es un valor estimado del dibujo. No se tocó ninguna tolerancia.
+5. **Perfil del escape y fracción de impulso:** estaban sueltos en el código; ahora están en `datos/calibre.json`, como estimados.
+6. **Límites:** 31,2 × 7,15 mm no incluye esfera, agujas, anillo visible, tija, botón ni retenes.
+7. **Generador y scripts de medición a git**, en `herramientas/`. Estaban solo en `trabajo/`.
+8. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
+
+## Pendiente de Luis
+
+1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`.
+2. Preparar lo que pide `PROMPTS.md` antes de la fase 2.
+3. Qué segundero se modela. No bloquea.
+4. La transcripción `2026-12-29-080203-….txt` de la raíz: no está en git. Decidir si se borra.
 
 ## Intentado sin éxito
 
 - Tictac en los vídeos 1 y 2: no aparece.
 - Dientes de la rueda de centro: tapada en las macros e ilegible en el catálogo.
 - Dientes publicados de este calibre: ninguno encontrado.
+- Contar el barrilete buscando a la vez el centro y los dientes, o detectando el borde automáticamente en jpm20 y blue18: el borde sale con ±2 a 7 px de error y el número no vale.
+- Barrilete en jpm14: el arco visible es corto (coherencia 0,15).

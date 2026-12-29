@@ -3,8 +3,6 @@ import { dientes, type Datos } from './datos';
 import { velocidades } from './tren';
 
 const VUELTA = 2 * Math.PI;
-/** Parte de cada alternancia en la que el escape avanza; el resto está en reposo. */
-const FRACCION_IMPULSO = 0.35;
 
 /** Tren de rodaje. El estado depende solo del tiempo simulado, nunca de los fotogramas. */
 export function crearSimulacion(d: Datos, inicio = 0): Simulacion {
@@ -16,7 +14,7 @@ export function crearSimulacion(d: Datos, inicio = 0): Simulacion {
   const funciones: ReadonlySet<Funcion> = new Set<Funcion>(['rodaje']);
   const estado = (): Estado => {
     const n = tiempo * porSegundo, entero = Math.floor(n);
-    const f = Math.min(1, (n - entero) / FRACCION_IMPULSO);
+    const f = Math.min(1, (n - entero) / d.calibre.fraccionImpulso.valor);
     const andado = (entero + f * f * (3 - 2 * f)) / porSegundo;
     const angulos: Record<string, number> = {};
     // El minutero avanza en sentido horario visto desde la esfera: ángulo negativo

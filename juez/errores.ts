@@ -1,6 +1,8 @@
 /** Demuestra que el juez detecta errores: parte de una base correcta e introduce uno cada vez. */
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { promisify } from 'node:util';
 import { datos as reales, pieza, type Datos } from '../src/datos';
 import { motor } from '../src/motor';
 import type { Motor } from './contrato';
@@ -28,6 +30,7 @@ const ERRORES: { que: string; espera: string; datos?: Datos; motor?: Motor }[] =
   { que: 'La segundera baja 0,2 mm y toca la tercera', espera: 'Choques: Una hora completa', datos: cambia((d) => { const p = pieza(d, '241805'), c = p.cuerpos.find((q) => q.parte === 'rueda'); if (c) c.z = [4.48, 4.6]; }) },
   { que: 'El rotor sube hasta 7,40 mm', espera: 'Límites: Alturas', datos: cambia((d) => { const a = pieza(d, '500808').altura; a.valor = [6.42, 7.4]; }) },
   { que: 'Un dato medido pierde su fuente', espera: 'Certeza: Todo dato', datos: cambia((d) => { pieza(d, '285690').posicion.fuente = ''; }) },
+  { que: 'Un conteo de dientes se queda en una foto', espera: 'Certeza: Dientes medidos', datos: cambia((d) => { const z = pieza(d, '205805').dientes?.rueda; if (z) z.fuente = 'blue18+guia-p18'; }) },
   { que: 'La tercera desaparece de la escena', espera: 'Completitud: Tren de rodaje', motor: sinRueda },
   { que: 'El escape se dibuja 0,3 mm fuera de su sitio', espera: 'Fidelidad: Posición', motor: movida },
   { que: 'La alarma salta 7 minutos tarde', espera: 'Alarma: Salta a la hora', motor: motorDoble({ retrasoAlarma: 7 }) },
@@ -35,14 +38,28 @@ const ERRORES: { que: string; espera: string; datos?: Datos; motor?: Motor }[] =
   { que: 'La fecha cambia dos veces al día', espera: 'Calendario: La fecha', motor: motorDoble({ saltosFecha: 2 }) },
 ];
 
-const base = fallos(reales, motorDoble());
+/** Cada caso repite el juez entero, así que va en su propio proceso. El caso 0 es la base sin errores. */
+const caso = process.argv[2];
+if (caso !== undefined) {
+  const e = ERRORES[Number(caso) - 1];
+  if (caso !== '0' && !e) throw new Error(`No existe el caso ${caso}`);
+  process.stdout.write(JSON.stringify(fallos(e?.datos ?? reales, e?.motor ?? motorDoble())));
+  process.exit(0);
+}
+const corre = promisify(execFile), salidas: string[][] = [];
+let siguiente = 0;
+const obrero = async (): Promise<void> => {
+  for (let i = siguiente++; i <= ERRORES.length; i = siguiente++) salidas[i] = JSON.parse((await corre(process.execPath, [...process.execArgv, 'juez/errores.ts', String(i)], { maxBuffer: 1 << 24 })).stdout) as string[];
+};
+await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() * 2 / 3)) }, obrero));
+const base = salidas[0] ?? ['la base no se ha ejecutado'];
 console.log(base.length ? `La base ya falla:\n  ${base.join('\n  ')}\n` : 'Base sin errores: ningún bloque falla.\n');
 let bien = base.length === 0, n = 0;
 const anota = (que: string, espera: string, f: string[]): void => {
   const dado = f.find((x) => x.startsWith(espera)); if (!dado) bien = false;
   console.log(`${String(++n).padStart(2)}. ${que}\n    ${dado ? 'DETECTADO' : 'NO DETECTADO'}  ${dado ?? (f.join(' | ') || 'ningún fallo')}${f.length > 1 && dado ? `  (y ${f.length - 1} más)` : ''}`);
 };
-for (const e of ERRORES) anota(e.que, e.espera, fallos(e.datos ?? reales, e.motor ?? motorDoble()));
+ERRORES.forEach((e, i) => { anota(e.que, e.espera, salidas[i + 1] ?? []); });
 
 const intruso = 'src/_error-de-prueba.ts';
 try {

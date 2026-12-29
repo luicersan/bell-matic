@@ -626,16 +626,16 @@
   ],
   "dientes": {
    "rueda": {
-    "valor": 71,
+    "valor": 70,
     "certeza": "medido",
-    "fuente": "blue18+guia-p18",
-    "margen": 1,
-    "nota": "Macro oblicua con hueco; el catálogo da 71"
+    "fuente": "jpm16+jpm20+blue18",
+    "margen": 0,
+    "nota": "Contado con el centro sacado del borde: 69,96, 70,04 y 69,93. El catálogo da 71"
    }
   },
   "modulos": {
    "rueda": {
-    "valor": 0.1763,
+    "valor": 0.1785,
     "certeza": "deducido",
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
@@ -930,7 +930,7 @@
     "margen": 0.004
    },
    "pinon": {
-    "valor": 0.1763,
+    "valor": 0.1785,
     "certeza": "deducido",
     "fuente": "dientes y distancia entre ejes",
     "margen": 0.004
@@ -1033,7 +1033,7 @@
    "pinon": {
     "valor": 15,
     "certeza": "medido",
-    "fuente": "jpm08",
+    "fuente": "jpm08+relacion-12",
     "margen": 0,
     "nota": "Una foto y la relación 12:1"
    }
@@ -1447,7 +1447,7 @@
    "rueda": {
     "valor": 15,
     "certeza": "medido",
-    "fuente": "jpm16+guia-p18",
+    "fuente": "jpm16+guia-p18+alternancias",
     "margen": 0
    },
    "pinon": {
@@ -2033,14 +2033,14 @@
    "rueda": {
     "valor": 40,
     "certeza": "medido",
-    "fuente": "jpm08",
+    "fuente": "jpm08+relacion-12",
     "margen": 0,
     "nota": "Una foto y la relación 12:1"
    },
    "pinon": {
     "valor": 8,
     "certeza": "medido",
-    "fuente": "jpm08",
+    "fuente": "jpm08+relacion-12",
     "margen": 0,
     "nota": "Una foto y la relación 12:1"
    }
@@ -2151,7 +2151,7 @@
    "rueda": {
     "valor": 36,
     "certeza": "medido",
-    "fuente": "jpm09+guia-p18",
+    "fuente": "jpm09+guia-p18+relacion-12",
     "margen": 0,
     "nota": "Y la relación 12:1"
    }
@@ -2566,7 +2566,7 @@
    "rueda": {
     "valor": 32,
     "certeza": "medido",
-    "fuente": "jpm24",
+    "fuente": "jpm24+vuelta-24h",
     "margen": 0,
     "nota": "Tres dientes tapados; lo confirma la vuelta en 24 h"
    }
@@ -5025,7 +5025,7 @@
    "estrella": {
     "valor": 10,
     "certeza": "medido",
-    "fuente": "jpm10+guia-p19",
+    "fuente": "jpm10+jpm22",
     "margen": 0
    },
    "pinon": {
@@ -6674,7 +6674,7 @@
   "dientes": {
    "pinon": {
     "valor": 10,
-    "certeza": "medido",
+    "certeza": "deducido",
     "fuente": "guia-p18+jpm12",
     "margen": 1,
     "nota": "Contado en el catálogo; lo confirma la distancia al rochete"
