@@ -14,7 +14,7 @@ export interface Cuerpo {
   largo?: number; ancho?: number; alturaEje?: number; angulo?: number; centro?: number[]; desde?: number[]; dentroDe?: string;
 }
 export interface Pieza {
-  ref: string; nombre: string; nombreOriginal: Dato<string>; funcion: Dato<string>; capa: string; cantidad: number;
+  ref: string; nombre: string; nombreOriginal: Dato<string>; funcion: Dato<string>; capa: string; cantidad: number; unidades?: Dato<number>;
   posicion: Dato<number[] | number[][]>; giro: Dato<number>; cara: number; medidas: Record<string, Dato<number>>;
   altura: Dato<number[]>; cuerpos: Cuerpo[]; formaCuerpos: Dato<string>;
   dientes?: Record<string, Dato<number>>; modulos?: Record<string, Dato<number>>; centros?: Record<string, Dato<number[]>>;

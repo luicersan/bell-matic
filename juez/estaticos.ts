@@ -92,6 +92,15 @@ export function certeza({ datos: d }: Contexto): Resultado[] {
   for (const [r, c] of Object.entries(d.contornos)) if (!NIVELES.includes(c.certeza) || !d.fuentes[c.fuente]) malos.push(`contorno ${r}`);
   a.mira('Todo dato tiene nivel y fuente', malos.length === 0, malos.length ? lista(malos) : Object.entries(cuenta).map(([k, v]) => `${v} ${k}s`).join(', '));
   a.mira('Ningún valor suelto', sueltos.length === 0, sueltos.length ? lista(sueltos) : 'todos con certeza');
+  // Sin una posición por unidad, la escena completa sería imposible
+  const cortas: string[] = []; let unidades = 0;
+  for (const p of d.piezas) {
+    const v = p.posicion.valor, n = v.length === 0 ? 0 : Array.isArray(v[0]) ? v.length : p.cantidad;
+    unidades += p.cantidad;
+    if (n !== p.cantidad) cortas.push(`${p.ref}: ${n} posiciones para ${p.cantidad}`);
+    if (p.cantidad > 1 && p.unidades?.valor !== p.cantidad) cortas.push(`${p.ref}: cantidad sin fuente`);
+  }
+  a.mira('Cada unidad tiene posición, y cada cantidad, fuente', cortas.length === 0, cortas.length ? lista(cortas) : `${unidades} unidades`);
   // Un número de dientes solo es «medido» con dos fotos de movimientos reales, o con una y un cálculo. El catálogo no cuenta
   const flojos: string[] = []; let contados = 0;
   for (const p of d.piezas) for (const [parte, z] of Object.entries(p.dientes ?? {})) {

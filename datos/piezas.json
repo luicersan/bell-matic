@@ -2733,6 +2733,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  },
  {
@@ -6207,26 +6213,22 @@
    "fuente": "guia"
   },
   "capa": "alarma",
-  "cantidad": 3,
+  "cantidad": 2,
   "posicion": {
    "valor": [
     [
-     15.2,
-     6.3
+     8.25,
+     12.0
     ],
     [
-     -14.6,
-     7.5
-    ],
-    [
-     -1.5,
-     -16.4
+     -13.99,
+     -5.07
     ]
    ],
-   "certeza": "estimado",
-   "fuente": "b7021-10",
-   "margen": 2,
-   "nota": "Tres alrededor del borde"
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 0.5,
+   "nota": "Sobre los dos rebajes del canto con tornillo que no son los de la esfera"
   },
   "giro": {
    "valor": 0,
@@ -6279,6 +6281,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia",
+   "nota": "Dos tornillos, uno por retén; los dos se ven en la foto jpm18"
   }
  },
  {
@@ -7379,6 +7387,12 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  },
  {
@@ -7572,6 +7586,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  },
  {
@@ -7804,17 +7824,22 @@
    "nota": "Deducida del nombre oficial y del funcionamiento descrito"
   },
   "capa": "tornillos",
-  "cantidad": 1,
+  "cantidad": 2,
   "posicion": {
    "valor": [
     [
      5.166,
      5.474
+    ],
+    [
+     1.9,
+     -3.4
     ]
    ],
-   "certeza": "medido",
-   "fuente": "jpm11",
-   "margen": 0.3
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "margen": 1.5,
+   "nota": "El primero está medido en jpm11 (±0,3). El segundo no se ve en ninguna foto: puesto en el agujero del otro extremo de la pieza"
   },
   "giro": {
    "valor": 0,
@@ -7848,6 +7873,7 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "839805",
    "839805"
   ],
   "formaCuerpos": {
@@ -7855,6 +7881,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -8063,6 +8094,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -8080,7 +8116,7 @@
    "nota": "Deducida del nombre oficial y del funcionamiento descrito"
   },
   "capa": "tornillos",
-  "cantidad": 9,
+  "cantidad": 8,
   "posicion": {
    "valor": [
     [
@@ -8102,10 +8138,22 @@
     [
      14.106,
      2.969
+    ],
+    [
+     5.31,
+     11.4
+    ],
+    [
+     -10.99,
+     -6.02
+    ],
+    [
+     9.22,
+     -8.67
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm16+jpm22",
+   "fuente": "jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -8141,16 +8189,25 @@
   "cuerpos": [],
   "sujeta": [
    "122805",
+   "122805",
    "388805",
    "883805",
+   "947805",
    "195806",
-   "947805"
+   "195806",
+   "195806"
   ],
   "formaCuerpos": {
    "valor": "por capas",
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 8,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "2 del puente de centro + 1 + 1 + 1 + 3 de la platina de calendario"
   }
  },
  {
@@ -8168,12 +8225,21 @@
    "nota": "Deducida del nombre oficial y del funcionamiento descrito"
   },
   "capa": "tornillos",
-  "cantidad": 3,
+  "cantidad": 2,
   "posicion": {
-   "valor": [],
-   "certeza": "estimado",
-   "fuente": "criterio",
-   "nota": "Posición sin determinar"
+   "valor": [
+    [
+     8.25,
+     12.0
+    ],
+    [
+     -13.99,
+     -5.07
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 0.3
   },
   "giro": {
    "valor": 0,
@@ -8207,6 +8273,7 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "952805",
    "952805"
   ],
   "formaCuerpos": {
@@ -8214,6 +8281,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -8290,6 +8362,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 3,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -8432,6 +8509,8 @@
   "cuerpos": [],
   "sujeta": [
    "112806",
+   "112806",
+   "112806",
    "171805"
   ],
   "formaCuerpos": {
@@ -8439,6 +8518,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 4,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "3 del puente de barrilete + 1 del puente del volante"
   }
  },
  {
@@ -8458,10 +8543,20 @@
   "capa": "tornillos",
   "cantidad": 2,
   "posicion": {
-   "valor": [],
-   "certeza": "estimado",
-   "fuente": "criterio",
-   "nota": "Posición sin determinar"
+   "valor": [
+    [
+     -3.42,
+     13.75
+    ],
+    [
+     8.98,
+     -11.6
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 0.3,
+   "nota": "En el canto, junto a los agujeros de las patas de la esfera"
   },
   "giro": {
    "valor": 0,
@@ -8495,6 +8590,7 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "ESFERA",
    "ESFERA"
   ],
   "formaCuerpos": {
@@ -8502,6 +8598,13 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "medido",
+   "fuente": "jpm25",
+   "margen": 0,
+   "nota": "Uno por pata de la esfera"
   }
  },
  {
@@ -8793,10 +8896,23 @@
   "capa": "tornillos",
   "cantidad": 3,
   "posicion": {
-   "valor": [],
-   "certeza": "estimado",
-   "fuente": "criterio",
-   "nota": "Posición sin determinar"
+   "valor": [
+    [
+     -5.35,
+     4.93
+    ],
+    [
+     3.88,
+     3.72
+    ],
+    [
+     -2.57,
+     -6.5
+    ]
+   ],
+   "certeza": "medido",
+   "fuente": "jpm25+jpm24",
+   "margen": 0.3
   },
   "giro": {
    "valor": 0,
@@ -8830,6 +8946,8 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "808805",
+   "808805",
    "808805"
   ],
   "formaCuerpos": {
@@ -8837,6 +8955,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 3,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -9185,6 +9308,11 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 3,
+   "certeza": "documentado",
+   "fuente": "guia"
   }
  },
  {
@@ -9215,7 +9343,7 @@
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9237,6 +9365,7 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "PLATINA",
    "PLATINA"
   ],
   "formaCuerpos": {
@@ -9244,6 +9373,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Uno por tornillo"
   }
  },
  {
@@ -9278,7 +9413,7 @@
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9300,6 +9435,8 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "PLATINA",
+   "PLATINA",
    "PLATINA"
   ],
   "formaCuerpos": {
@@ -9307,6 +9444,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 3,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Uno por tornillo"
   }
  },
  {
@@ -9324,16 +9467,28 @@
    "nota": "Deducida del nombre oficial y del funcionamiento descrito"
   },
   "capa": "tubos",
-  "cantidad": 5,
+  "cantidad": 4,
   "posicion": {
    "valor": [
     [
      11.472,
      -7.366
+    ],
+    [
+     5.31,
+     11.4
+    ],
+    [
+     -10.99,
+     -6.02
+    ],
+    [
+     9.22,
+     -8.67
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9355,6 +9510,9 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "PLATINA",
+   "PLATINA",
+   "PLATINA",
    "PLATINA"
   ],
   "formaCuerpos": {
@@ -9362,6 +9520,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 4,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Uno por tornillo: 1 + 3"
   }
  },
  {
@@ -9388,7 +9552,7 @@
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9443,7 +9607,7 @@
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9506,7 +9670,7 @@
     ]
    ],
    "certeza": "medido",
-   "fuente": "jpm12+jpm16+jpm22",
+   "fuente": "jpm12+jpm16+jpm22+jpm25",
    "margen": 0.3
   },
   "giro": {
@@ -9528,6 +9692,8 @@
   },
   "cuerpos": [],
   "sujeta": [
+   "PLATINA",
+   "PLATINA",
    "PLATINA"
   ],
   "formaCuerpos": {
@@ -9535,6 +9701,12 @@
    "certeza": "estimado",
    "fuente": "criterio",
    "nota": "Radios y alturas internas repartidos dentro de la altura total; los contornos vienen del catálogo"
+  },
+  "unidades": {
+   "valor": 3,
+   "certeza": "deducido",
+   "fuente": "guia",
+   "nota": "Uno por tornillo"
   }
  },
  {
@@ -9597,6 +9769,12 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  },
  {
@@ -9849,6 +10027,12 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  },
  {
@@ -9912,6 +10096,12 @@
    "valor": 2,
    "certeza": "documentado",
    "fuente": "guia-p23"
+  },
+  "unidades": {
+   "valor": 2,
+   "certeza": "documentado",
+   "fuente": "guia-p23",
+   "nota": "Superior e inferior"
   }
  }
 ]

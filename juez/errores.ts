@@ -33,6 +33,7 @@ const ERRORES: { que: string; espera: string; datos?: Datos; motor?: Motor; viso
   { que: 'El rotor sube hasta 7,40 mm', espera: 'Límites: Alturas', datos: cambia((d) => { const a = pieza(d, '500808').altura; a.valor = [6.42, 7.4]; }) },
   { que: 'Un dato medido pierde su fuente', espera: 'Certeza: Todo dato', datos: cambia((d) => { pieza(d, '285690').posicion.fuente = ''; }) },
   { que: 'Un conteo de dientes se queda en una foto', espera: 'Certeza: Dientes medidos', datos: cambia((d) => { const z = pieza(d, '205805').dientes?.rueda; if (z) z.fuente = 'blue18+guia-p18'; }) },
+  { que: 'Un tornillo se queda sin posición', espera: 'Certeza: Cada unidad', datos: cambia((d) => { (pieza(d, '022257').posicion.valor as number[][]).pop(); }) },
   { que: 'La tercera desaparece de la escena', espera: 'Completitud: Tren de rodaje', motor: sinRueda },
   { que: 'El escape se dibuja 0,3 mm fuera de su sitio', espera: 'Fidelidad: Posición', motor: movida },
   { que: 'La tercera se dibuja un 5 % más pequeña', espera: 'Fidelidad: Tamaño en planta', motor: menor },

@@ -12,8 +12,8 @@ La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se
 
 | Orden | Resultado |
 |---|---|
-| `npm run juez` | 30 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
-| `npm run errores` | Detecta los 15 errores introducidos, cada uno en su bloque. Tarda un minuto y medio |
+| `npm run juez` | 31 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
+| `npm run errores` | Detecta los 16 errores introducidos, cada uno en su bloque. Tarda un minuto y medio |
 | `npm run soluciones` | Lista las combinaciones de dientes posibles |
 | `npm run dev` | El tren de rodaje en marcha: cinco ruedas |
 
@@ -62,7 +62,7 @@ Otros datos: la fecha salta hacia medianoche y el día hacia la 1:00, no a la ve
 
 **`datos/` no se edita a mano.** Sale de `herramientas/genera-datos.py`, que se ejecuta desde la raíz y reproduce los archivos byte a byte. Se niega a escribir si existe la etiqueta `base-juez`.
 
-124 referencias, 162 unidades. Las piezas sin referencia Seiko llevan un nombre en mayúsculas (`PLATINA`, `CORONA-ALARMA`…).
+124 referencias, 159 unidades. Las piezas sin referencia Seiko llevan un nombre en mayúsculas (`PLATINA`, `CORONA-ALARMA`…).
 
 ### Dientes del tren de rodaje
 
@@ -77,6 +77,28 @@ Otros datos: la fecha salta hacia medianoche y el día hacia la 1:00, no a la ve
 Si la tercera estuviera mal contada en ±4, también valdría 72/8 × 60/9 en centro, tercera y segundos.
 
 **El barrilete pasó de 71 a 70.** El 71 venía del catálogo y de una sola foto oblicua. Con el centro sacado de la forma del borde, y no del reparto de los dientes, salen 69,96 (jpm16), 70,04 (jpm20) y 69,93 (blue18, de 17 rubíes). Si además se deja libre un descentrado por perspectiva, jpm16 mantiene 70,06, pero jpm20 sube a 71,55 y blue18 a 70,72. No se da peso a ese modelo porque en jpm20 exige un descentrado de 2,1°, contrario a su propio borde. Código: `herramientas/medicion/barrilete.py`. Coherencia: 70/10 da 6,00 vueltas en las 42 h de reserva.
+
+### Tornillos, tubos y retenes
+
+La lista de piezas no da cantidades. Las había puesto la primera parte de la fase 1 sin fuente, y varias estaban mal. Ahora salen del desmontaje de la guía (págs. 8-17):
+
+| Referencia | Antes | Ahora |
+|---|---|---|
+| 022257, tornillo común | 9 | 8: puente de centro 2, muelle del tirete 1, muelle del corrector 1, muelle de la palanca de alarma 1, platina de calendario 3 |
+| 022266, tornillo del retén | 3 | 2 |
+| 952805, retén del anillo | 3 | 2; los dos se ven en jpm18 |
+| 022250, sujeción de transmisión | 1 | 2 |
+| 023155, tubo | 5 | 4 |
+
+16 unidades no tenían posición. Con los datos congelados, el juez no habría podido aprobar nunca. Las nuevas se midieron en jpm25, ajustada con tres ejes conocidos (residuo máximo 0,05 mm) y contrastada con jpm24. Solo queda estimado el segundo tornillo de 022250, que no se ve en ninguna foto.
+
+`sujeta` lleva ahora una entrada por posición, en el mismo orden.
+
+La altura de tornillos, tubos y rubíes figura como `[0, 7.15]`: significa «sin fijar». La fase 2 la saca de la pieza que sujetan o que los lleva; el juez no la comprueba.
+
+### Cruces entre piezas
+
+`herramientas/medicion/planta.py` cruza en planta y altura las piezas con forma: 0 cruces. No cubre movimiento, tornillos, tubos ni rubíes, ni las platinas y puentes, que se vacían alrededor de las demás. **Riesgo:** si al dibujar esas piezas en la fase 2 aparece un choque debido a una altura estimada, `datos/` ya estará congelado.
 
 ### Conteos débiles
 
@@ -149,11 +171,12 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 7. **Generador y scripts de medición a git**, en `herramientas/`. Estaban solo en `trabajo/`.
 8. **El juez ya no usa código del visor.** Leía los datos y calculaba las relaciones con `src/datos.ts` y `src/tren.ts`: un cambio en el visor podía cambiar el veredicto. Ahora tiene su propio `juez/calculo.ts` y comprueba que el visor recibe `datos/` sin retocar. También vigila `tsconfig.json`.
 9. **Tamaño en planta:** comprobación nueva. Antes, una pieza en miniatura habría aprobado. No cubre las formas especiales (ejes, espirales, sectores del rotor…).
-10. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
+10. **Cantidades y posiciones de tornillos corregidas** (tabla de arriba). El juez exige una posición por unidad y una fuente para cada cantidad.
+11. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
 
 ## Pendiente de Luis
 
-1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`.
+1. Aprobar los dientes y las tolerancias (tabla en `SPEC.md`). Después: `git tag base-juez`. Alternativa más segura: dibujar primero todas las piezas quietas, corregir las alturas que choquen y crear entonces la etiqueta.
 2. Preparar lo que pide `PROMPTS.md` antes de la fase 2.
 3. Qué segundero se modela. No bloquea.
 4. La transcripción `2026-12-29-080203-….txt` de la raíz: no está en git. Decidir si se borra.

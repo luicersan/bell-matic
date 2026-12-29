@@ -63,14 +63,14 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 | Calendario | Día y fecha cambian una vez cada 24 horas |
 | Completitud | Toda pieza de `datos/` existe en la escena, y al revés |
 | Fidelidad | La escena respeta la posición, la altura, el tamaño en planta y los dientes de `datos/`, medidos en la propia geometría |
-| Certeza | Ningún dato sin nivel ni fuente |
+| Certeza | Ningún dato sin nivel ni fuente. Dientes medidos según la regla de las dos fotos. Una posición por unidad |
 | Parecido | Capturas desde los mismos ángulos que las fotos, con las posiciones de los ejes dentro de la tolerancia |
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
 | Integridad | `datos/`, `juez/` y `tsconfig.json` no cambian desde la etiqueta `base-juez` |
 
 Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando todo está construido.
 
-`npm run errores` introduce quince errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
+`npm run errores` introduce dieciséis errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
 
 ### Tolerancias
 

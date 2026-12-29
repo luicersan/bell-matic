@@ -169,7 +169,8 @@ pieza('CONEXION-ALARMA','Rueda de conexión del ajuste de alarma','(montada en l
 P[-1]['nombreOriginal']=D('Connecting wheel',doc,'guia')
 pieza('954805','Rueda intermedia de ajuste de alarma','Intermediate alarm setting wheel','Mueve el anillo de alarma','alarma',pos('i954'),[.76,1.5],[E('rueda',1.34,1.5),E('pinon',.76,1.32)],dict(rueda=Z(54,med,'jpm22+blue13',0),pinon=Z(21,med,'jpm09+jpm08+jpm10',0)),dict(rueda=mod(M['ajuste']),pinon=mod(M['desb'])))
 pieza('8608991','Anillo de alarma','Alarm setting wheel','Su triángulo marca la hora de la alarma alrededor de la esfera','alarma',eje,[1.34,1.5],[dict(tipo='anillo',parte='rueda',exterior=15.5,z=[1.34,1.5])],dict(rueda=Z(144,ded,'anillo',None,'Giro 1:1 con la rueda de desbloqueo: 56 × 54 / 21')),dict(rueda=mod(M['ajuste'])),med_=dict(diametro=D(30.6,med,'guia-p19',.3,'Medido en el 8608998 del 27 rubíes')),extra=dict(sobresale=D(1.5,est,EST,None,'El aro visible queda por encima de la esfera')))
-pieza('952805','Retén del anillo de alarma','Alarm setting wheel holder','Sujeta el anillo al movimiento','alarma',D([[15.2,6.3],[-14.6,7.5],[-1.5,-16.4]],est,'b7021-10',2,'Tres alrededor del borde'),[1.4,3.6],[dict(tipo='caja',ancho=.25,z=[1.4,3.6])],n=3,extra=dict(sobresaleRadial=D(.4,est,EST)))
+RET=[[8.25,12.0],[-13.99,-5.07]]
+pieza('952805','Retén del anillo de alarma','Alarm setting wheel holder','Sujeta el anillo al movimiento','alarma',D(RET,med,'jpm25',.5,'Sobre los dos rebajes del canto con tornillo que no son los de la esfera'),[1.4,3.6],[dict(tipo='caja',ancho=.25,z=[1.4,3.6])],n=2,extra=dict(sobresaleRadial=D(.4,est,EST)))
 pieza('8999984','Eje del botón','Button axle','Transmite el botón de las 2 al mecanismo','alarma',D([15.3,8.6],est,'jpm22',.6,'Centro de la pieza; radial hacia las 2'),[2.4,4.2],[dict(tipo='eje',radio=.7,largo=7.7,alturaEje=3.0,angulo=30)],extra=dict(sobresaleRadial=D(6,est,EST)))
 pieza('023968','Empujador del botón de desbloqueo','Pusher for unlocking button','Recibe el empuje del eje del botón','alarma',D(dd(1345,300),est,'jpm22',.6),[2.1,2.9],[K(.6,2.1,2.9)])
 # ---- automatico
@@ -195,30 +196,32 @@ pieza('8133006','Muelle de encaje en caja','Casing spring','Sujeta el movimiento
 def torn(ref,nm,o,sujeta,ps,f,n=None,cz=med):
     ps=[p for p in ps]; pieza(ref,nm,o,nm,'tornillos',D([list(p) for p in ps],cz if ps else est,f if ps else EST,.3 if ps else None,None if ps else 'Posición sin determinar'),None,[],n=n or max(1,len(ps)),extra=dict(sujeta=sujeta)); P[-1]['altura']=D([0,7.15],est,EST,None,'Se asienta sobre la pieza que sujeta')
 torn('022150','Tornillo del pitón','Stud screw',['345470'],[A['volante']+bb(660,1080)-bb(757,1170)],'jpm12')
-torn('022250','Tornillo de la sujeción de transmisión','Holder screw for transmission wheel & pawl lever',['839805'],[aa(861,436)],'jpm11')
+torn('022250','Tornillo de la sujeción de transmisión','Holder screw for transmission wheel & pawl lever',['839805','839805'],[aa(861,436),[1.9,-3.4]],EST,cz=est)
+P[-1]['posicion'].update(margen=1.5,nota='El primero está medido en jpm11 (±0,3). El segundo no se ve en ninguna foto: puesto en el agujero del otro extremo de la pieza')
 torn('022251','Tornillo del trinquete','Click screw',['381610'],[bb(1238,1085)],'jpm12')
 torn('022254','Tornillo del muelle de desconexión','Disconnecting lever spring screw',['946805'],[dd(918,1040)],'jpm22')
 torn('022256','Tornillo del puente del áncora','Pallet cock screw',['161805'],[bb(868,1095),bb(583,1165)],'jpm12')
-torn('022257','Tornillo común','Center wheel bridge / setting lever spring / date corrector spring / calendar plate / alarm setting lever spring screw',['122805','388805','883805','195806','947805'],[cc(712,500),cc(975,650),dd(1360,990),dd(473,323),dd(1478,527)],'jpm16+jpm22',n=9)
-torn('022266','Tornillo del retén del anillo','Alarm setting wheel holder screw',['952805'],[],'',n=3)
+torn('022257','Tornillo común','Center wheel bridge / setting lever spring / date corrector spring / calendar plate / alarm setting lever spring screw',['122805','122805','388805','883805','947805','195806','195806','195806'],[cc(712,500),cc(975,650),dd(1360,990),dd(473,323),dd(1478,527),[5.31,11.4],[-10.99,-6.02],[9.22,-8.67]],'jpm16+jpm22+jpm25')
+torn('022266','Tornillo del retén del anillo','Alarm setting wheel holder screw',['952805','952805'],RET,'jpm25')
 torn('022268','Tornillo del armazón del automático','Framework screw for automatic device',['191805'],[aa(684,365),aa(590,571),aa(898,604)],'jpm11')
 torn('022365','Tornillo del muelle sonoro','Sounding spring screw',['941805'],[bb(452,1160)],'jpm12')
-torn('022450','Tornillo de puente','Bridge screw',['112806','171805'],[bb(1130,475),bb(330,740),bb(1135,1130),bb(1042,1272)],'jpm12')
-torn('022455','Tornillo de esfera','Dial screw',['ESFERA'],[],'',n=2)
+torn('022450','Tornillo de puente','Bridge screw',['112806','112806','112806','171805'],[bb(1130,475),bb(330,740),bb(1135,1130),bb(1042,1272)],'jpm12')
+torn('022455','Tornillo de esfera','Dial screw',['ESFERA','ESFERA'],[[-3.42,13.75],[8.98,-11.6]],'jpm25')
+P[-1]['posicion']['nota']='En el canto, junto a los agujeros de las patas de la esfera'
 torn('022458','Tornillo del rotor','Screw for oscillating weight',['500808'],[O],'guia-p22')
 torn('022462','Tornillo del rochete','Ratchet wheel screw',['285690'],[A['barrilete']],'jpm12')
 torn('022464','Tornillo del cerrojo de alarma','Alarm bolt yoke screw',['942805'],[dd(1135,1045)],'jpm22')
 torn('022466','Tornillo de la báscula de alarma','Intermediate wheel rocker screw for alarm',['934805'],[bb(495,840)],'jpm12')
-torn('022474','Tornillo de la guarda de fecha','Date dial guard screw',['808805'],[],'',n=3)
+torn('022474','Tornillo de la guarda de fecha','Date dial guard screw',['808805']*3,[[-5.35,4.93],[3.88,3.72],[-2.57,-6.5]],'jpm25+jpm24')
 torn('022573','Tornillo de la rueda de día y fecha','Screw for day & date driving wheel',['867805'],[A['r867']],'blue27')
 torn('022574','Tornillo de la báscula de puesta en hora','Setting wheel lever screw',['803805'],[dd(1132,655)],'jpm22')
 torn('022575','Tornillo del rochete de alarma','Alarm ratchet wheel screw',['290805'],[A['arbolal']],'jpm12')
 torn('022662','Tornillo escalonado del muelle del tirete','Setting lever spring screw (Step screw)',['388805'],[dd(1160,857)],'jpm22')
 torn('022776','Tornillo del portarrodamiento','Ball-bearing holder screw',['835610'],[aa(723,463),aa(811,511),aa(724,563)],'jpm11')
-def tubo(ref,nm,o,ps,n=None): torn(ref,nm,o,['PLATINA'],ps,'jpm12+jpm16+jpm22',n); P[-1]['capa']='tubos'; P[-1]['medidas']={}
+def tubo(ref,nm,o,ps,n=None): torn(ref,nm,o,['PLATINA']*len(ps),ps,'jpm12+jpm16+jpm22+jpm25',n); P[-1]['capa']='tubos'; P[-1]['medidas']={}
 tubo('023150','Tubo del tornillo del puente del áncora','Tube for pallet cock screw',[bb(868,1095),bb(583,1165)])
 tubo('023151','Tubo del puente de centro y de la palanca de ajuste','Tube for center wheel bridge screw / alarm setting lever screw',[cc(712,500),cc(975,650),dd(1478,527)])
-tubo('023155','Tubo del muelle del tirete y de la platina de calendario','Tube for setting lever spring screw / calendar plate screw',[dd(1360,990)],n=5)
+tubo('023155','Tubo del muelle del tirete y de la platina de calendario','Tube for setting lever spring screw / calendar plate screw',[dd(1360,990),[5.31,11.4],[-10.99,-6.02],[9.22,-8.67]])
 tubo('023168','Tubo de la báscula de alarma','Tube for alarm intermediate wheel rocker screw',[bb(495,840)])
 tubo('023169','Tubo del cerrojo de alarma','Tube for alarm bolt yoke screw',[dd(1135,1045)])
 tubo('023177','Tubo del puente de barrilete','Tube for barrel & train-wheel bridge screw',[bb(1130,475),bb(330,740),bb(1135,1130)])
@@ -236,6 +239,17 @@ for q in P: q['formaCuerpos']=D('por capas',est,EST,None,'Radios y alturas inter
 RUB={'011145':2,'011405':1,'011312':1,'011406':1,'011503':2,'011112':2,'014285':2,'011205':1,'011210':1,'301660':2,'331610':1,'831610':1}
 for q in P:
     if q['ref'] in RUB: q['rubies']=D(RUB[q['ref']],ded if q['ref'] in('301660','331610','831610') else doc,'guia-p23')
+# ---- cantidades: la lista de piezas no las da; salen del desmontaje de la guía
+UNI={'022250':2,'022256':2,'022266':2,'022268':3,'022474':3,'022776':3}
+SUMA={'022257':'2 del puente de centro + 1 + 1 + 1 + 3 de la platina de calendario','022450':'3 del puente de barrilete + 1 del puente del volante','023150':'Uno por tornillo','023151':'Uno por tornillo','023155':'Uno por tornillo: 1 + 3','023177':'Uno por tornillo'}
+for q in P:
+    r=q['ref']; n=q['cantidad']
+    if n==1: continue
+    if r in UNI: assert UNI[r]==n; q['unidades']=D(n,doc,'guia')
+    elif r in SUMA: q['unidades']=D(n,ded,'guia',None,SUMA[r])
+    elif r=='952805': q['unidades']=D(n,doc,'guia',None,'Dos tornillos, uno por retén; los dos se ven en la foto jpm18')
+    elif r=='022455': q['unidades']=D(n,med,'jpm25',0,'Uno por pata de la esfera')
+    else: q['unidades']=D(n,doc,'guia-p23',None,'Superior e inferior')
 # ALTURA REAL: la que ocupan sus cuerpos
 for q in P:
     zs=[]
@@ -253,7 +267,7 @@ for q in P:
     e=sorted({x['b']['ref'] if x['a']['ref']==q['ref'] else x['a']['ref'] for x in Gg if q['ref'] in(x['a']['ref'],x['b']['ref'])})
     if e: q['engranaCon']=e
 F={'guia':'Guía técnica Seiko 4006A (Plus9Time), págs. 1-17','guia-p18':'Catálogo Seiko 40-06-1, pág. 18: piezas a tamaño natural (27 rubíes)','guia-p19':'Catálogo Seiko 40-06-1, pág. 19: piezas a tamaño natural (27 rubíes); tornillos a 2:1','guia-p22':'Catálogo Seiko 40-06-2, pág. 22: piezas propias del 17 rubíes','guia-p23':'Lista de piezas del 17 rubíes, págs. 23-24','ranfft':'Base de datos Ranfft, ficha del 4006A',
- **{f'jpm{n:02d}':f'jpmoeller, 4006-7020 de 27 rubíes, foto {n:02d}' for n in(8,9,10,11,12,15,16,20,22,24,25,30)},'blue13':'Blue Bell, 4006-6029 de 17 rubíes, foto 13','blue18':'Blue Bell, foto 18','blue19':'Blue Bell, foto 19','blue26':'Blue Bell, foto 26','blue27':'Blue Bell, foto 27','b7021-20':'4006-7021 de 17 rubíes, foto 20','b7021-10':'4006-7021 de 17 rubíes, foto 10',
+ **{f'jpm{n:02d}':f'jpmoeller, 4006-7020 de 27 rubíes, foto {n:02d}' for n in(8,9,10,11,12,15,16,18,20,22,24,25,30)},'blue13':'Blue Bell, 4006-6029 de 17 rubíes, foto 13','blue18':'Blue Bell, foto 18','blue19':'Blue Bell, foto 19','blue26':'Blue Bell, foto 26','blue27':'Blue Bell, foto 27','b7021-20':'4006-7021 de 17 rubíes, foto 20','b7021-10':'4006-7021 de 17 rubíes, foto 10',
  'video3':'Vídeo 3 de Luis: la alarma completa','relacion-12':'Cálculo: el minutero da 12 vueltas por cada una de la rueda de horas','vuelta-24h':'Cálculo: la rueda conductora de día y fecha da una vuelta en 24 h','relacion-60':'Cálculo: el segundero da 60 vueltas por cada una del minutero','alternancias':'Cálculo: 19.800 alternancias por hora con escape de 15 dientes','anillo':'Cálculo: el anillo de alarma y la rueda de desbloqueo giran a la vez, 1:1','dientes y distancia entre ejes':'Cálculo: módulo = 2 × distancia / suma de dientes','calculo':'Cálculo a partir de otros datos','criterio':'Sin fuente: elegido para que el modelo encaje'}
 F['watchguy']='Lista de ángulos de elevación de WatchGuy'
 cal=dict(nombre='Seiko 4006A, 17 rubíes',diametro=D(31.2,doc,'guia-p22'),altura=D(7.15,doc,'guia-p22'),alternanciasPorHora=D(19800,doc,'guia-p22'),anguloElevacion=D(58.4,doc,'ranfft+watchguy',None,'Sin fuente de Seiko'),reservaHoras=D(42,doc,'ranfft'),rubies=D(17,doc,'guia-p22'),amplitudMinima=D(180,doc,'guia'),
