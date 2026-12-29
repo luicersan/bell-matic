@@ -1,23 +1,19 @@
-import { type BufferGeometry, Color, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
+import { type BufferGeometry, Group, Mesh, Quaternion, Vector3 } from 'three';
 import type { Modelo } from '../juez/contrato';
 import type { Datos } from './datos';
 import { forma, type Metal, type Prisma } from './formas';
+import { material } from './materiales';
 import type { EstadoReloj, Postura } from './simulacion';
 import { solido, tumba } from './solido';
 import { fases } from './tren';
 import { type Unidad, vacia } from './vaciado';
 
-const METALES: Record<Metal, { color: number; metalness: number; roughness: number }> = {
-  laton: { color: 0xd9b25a, metalness: 0.85, roughness: 0.42 },
-  acero: { color: 0xaab0b8, metalness: 0.85, roughness: 0.45 },
-  niquel: { color: 0xc9c6bb, metalness: 0.8, roughness: 0.55 },
-  rubi: { color: 0xb3123c, metalness: 0.1, roughness: 0.2 },
-};
-
 export interface Construida { ref: string; ejemplar: number; x: number; y: number; mallas: { geometria: BufferGeometry; metal: Metal }[] }
 export interface Obra { unidades: Construida[]; vaciados: Record<string, { conserva: number; sueltos: number }> }
 
 const hechas = new WeakMap<Datos, Obra>();
+/** Entrega la geometría ya calculada al compilar. */
+export const siembraObra = (d: Datos, o: Obra): void => { hechas.set(d, o); };
 
 /** Geometría de todas las unidades de datos/. Se calcula una vez por juego de datos. */
 export function construye(d: Datos): Obra {
@@ -46,27 +42,32 @@ export function construye(d: Datos): Obra {
 }
 
 const EJE_Z = new Vector3(0, 0, 1), eje = new Vector3(), giro = new Quaternion(), centro = new Vector3();
-/** Lleva un objeto a su sitio más su postura. La bisagra gira sobre un eje horizontal a la altura dada. */
-function coloca(o: Group, x: number, y: number, angulo: number, p: Postura | undefined): void {
-  o.position.set(x + (p?.x ?? 0), y + (p?.y ?? 0), p?.z ?? 0); o.quaternion.setFromAxisAngle(EJE_Z, angulo);
-  const b = p?.bisagra; if (!b) return;
-  giro.setFromAxisAngle(eje.set(Math.cos(b.direccion), Math.sin(b.direccion), 0), b.giro); centro.set(0, 0, -b.altura);
-  o.position.add(centro); o.position.sub(centro.applyQuaternion(giro)); o.quaternion.premultiply(giro);
+/** Coloca la postura encima del sitio que ya tenga el objeto: el despiece también lo desplaza. `puesto` guarda lo aplicado la vez anterior. */
+function coloca(o: Group, puesto: Vector3, angulo: number, p: Postura | undefined): void {
+  o.position.sub(puesto); puesto.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0); o.quaternion.setFromAxisAngle(EJE_Z, angulo);
+  const b = p?.bisagra;
+  if (b) {
+    // El eje de la bisagra pasa a su altura, no por el origen del objeto
+    giro.setFromAxisAngle(eje.set(Math.cos(b.direccion), Math.sin(b.direccion), 0), b.giro); centro.set(0, 0, -b.altura);
+    puesto.add(centro); puesto.sub(centro.applyQuaternion(giro)); o.quaternion.premultiply(giro);
+  }
+  o.position.add(puesto);
 }
 
 export function crearModelo(d: Datos): Modelo {
   const raiz = new Group();
-  const { unidades } = construye(d), piezas = unidades.map((u) => {
+  const piezas = construye(d).unidades.map((u) => {
     const objeto = new Group(); objeto.name = u.ref;
-    for (const m of u.mallas) { const { color, ...resto } = METALES[m.metal]; objeto.add(new Mesh(m.geometria, new MeshStandardMaterial({ color: new Color(color), ...resto }))); }
+    for (const m of u.mallas) objeto.add(new Mesh(m.geometria, material(m.metal)));
     objeto.position.set(u.x, u.y, 0); raiz.add(objeto);
     return { ref: u.ref, ejemplar: u.ejemplar, objeto };
   });
+  const puestos = piezas.map(() => new Vector3());
   return {
     raiz, piezas,
     colocar(e) {
       const posturas = (e as Partial<EstadoReloj>).posturas ?? {};
-      piezas.forEach((p, i) => coloca(p.objeto, unidades[i]?.x ?? 0, unidades[i]?.y ?? 0, e.angulos[p.ref] ?? 0, posturas[p.ref]));
+      piezas.forEach((p, i) => { const q = puestos[i]; if (q) coloca(p.objeto, q, e.angulos[p.ref] ?? 0, posturas[p.ref]); });
       raiz.updateMatrixWorld(true);
     },
   };

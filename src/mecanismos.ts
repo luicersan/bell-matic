@@ -40,6 +40,8 @@ function leva(d: Datos, rueda: string, palanca: string, postura: string, puntos 
 }
 
 const hechas = new WeakMap<Datos, Curvas>();
+/** Entrega las curvas ya calculadas al compilar. */
+export const siembraCurvas = (d: Datos, c: Curvas): void => { hechas.set(d, c); };
 export function curvas(d: Datos): Curvas {
   const ya = hechas.get(d); if (ya) return ya;
   const tramo = 60, sueltaDia = (d.calibre.dia.salto.valor - 24) * 15, pf = 360 / dientes(d, { ref: '801805', parte: 'rueda' }), pd = 360 / dientes(d, { ref: 'RUEDA-DIA', parte: 'rueda' });

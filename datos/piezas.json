@@ -4258,13 +4258,13 @@
    {
     "tipo": "eje",
     "radio": 0.55,
-    "largo": 10.2,
-    "desfase": 3.1,
+    "largo": 8.4,
+    "desfase": 2.2,
     "alturaEje": 3.5
    }
   ],
   "sobresaleRadial": {
-   "valor": 6.8,
+   "valor": 5.2,
    "certeza": "estimado",
    "fuente": "criterio"
   },
@@ -7999,8 +7999,8 @@
    {
     "tipo": "eje",
     "radio": 0.7,
-    "largo": 7.7,
-    "desfase": 0,
+    "largo": 6.7,
+    "desfase": -0.5,
     "alturaEje": 3.0,
     "angulo": 30
    }

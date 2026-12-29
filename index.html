@@ -2,33 +2,107 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15181c">
+  <meta name="description" content="El movimiento Seiko 4006A de 17 rubíes en 3D: se mueve, suena y se desmonta.">
   <title>Bell-Matic 3D</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
 <body>
-  <canvas id="lienzo" aria-label="Movimiento Seiko 4006A en 3D"></canvas>
-  <header>
-    <h1>Seiko 4006A</h1>
-    <p>Todas las piezas. Se mueven el rodaje y el escape.</p>
+  <canvas id="lienzo" aria-label="Movimiento Seiko 4006A en 3D. Arrastra para girar, toca una pieza para ver su ficha."></canvas>
+  <div id="carga" role="status"><p>Montando el movimiento…</p><progress id="avance" max="1"></progress></div>
+
+  <header id="cabecera">
+    <h1>Seiko 4006A <span>Bell-Matic, 17 rubíes</span></h1>
+    <p id="reloj"><output id="hora" aria-label="Hora simulada">10:08:00</output><span id="fecha"></span></p>
   </header>
-  <output id="hora" aria-label="Hora simulada">10:08:00</output>
-  <section id="mandos" aria-label="Mandos">
-    <button id="marcha" type="button">Pausa</button>
-    <label>Velocidad
-      <select id="velocidad">
-        <option value="0.1">Lenta, 1/10</option>
-        <option value="1" selected>Real</option>
-        <option value="60">60 veces</option>
-        <option value="600">600 veces</option>
-      </select>
-    </label>
-    <button id="cara" type="button">Ver desde la esfera</button>
+
+  <div id="mesa">
+    <nav id="pestanas" aria-label="Paneles">
+      <button type="button" data-panel="marcha">Marcha</button>
+      <button type="button" data-panel="mandos">Mandos</button>
+      <button type="button" data-panel="vista">Vista</button>
+      <button type="button" data-panel="recorridos">Recorridos</button>
+      <button type="button" data-panel="piezas">Piezas</button>
+    </nav>
+
+    <section id="panel-marcha" class="panel" hidden>
+      <div class="fila"><button id="marcha" type="button" class="principal">Pausa</button>
+        <label class="campo">Hora <input id="pon-hora" type="time" value="10:08"></label></div>
+      <fieldset class="grupo" id="velocidad"><legend>Velocidad</legend>
+        <label><input type="radio" name="velocidad" value="0.1"><span>1/10</span></label>
+        <label><input type="radio" name="velocidad" value="1" checked><span>Real</span></label>
+        <label><input type="radio" name="velocidad" value="60"><span>× 60</span></label>
+        <label><input type="radio" name="velocidad" value="600"><span>× 600</span></label>
+      </fieldset>
+      <fieldset class="grupo" id="modo"><legend>El reloj está</legend>
+        <label><input type="radio" name="modo" value="muñeca" checked><span>En la muñeca</span></label>
+        <label><input type="radio" name="modo" value="mesa"><span>Sobre la mesa</span></label>
+      </fieldset>
+      <div class="medidor"><span>Cuerda de la marcha</span><meter id="cuerda" min="0" max="1" low="0.1" value="1"></meter><output id="cuerda-texto"></output></div>
+      <button id="rotor" type="button" disabled>Mantén pulsado para girar el rotor</button>
+    </section>
+
+    <section id="panel-mandos" class="panel" hidden>
+      <fieldset class="grupo" id="boton"><legend>Botón de las 2</legend>
+        <label><input type="radio" name="boton" value="fuera" checked><span>Fuera</span></label>
+        <label><input type="radio" name="boton" value="dentro"><span>Dentro</span></label>
+        <label><input type="radio" name="boton" value="fondo"><span>A fondo</span></label>
+      </fieldset>
+      <p id="boton-texto" class="tenue"></p>
+      <fieldset class="grupo" id="corona"><legend>Corona</legend>
+        <label><input type="radio" name="corona" value="1" checked><span>1.ª posición</span></label>
+        <label><input type="radio" name="corona" value="2"><span>2.ª</span></label>
+        <label><input type="radio" name="corona" value="3"><span>3.ª</span></label>
+      </fieldset>
+      <p id="corona-texto" class="tenue"></p>
+      <div class="fila"><button id="gira-menos" type="button"></button><button id="gira-mas" type="button"></button></div>
+      <div class="medidor"><span>Alarma a las <output id="alarma-hora"></output></span><meter id="alarma-cuerda" min="0" max="1" low="0.1" value="0"></meter><output id="alarma-texto"></output></div>
+      <div class="fila"><button id="prueba" type="button" class="principal">Hacerla sonar ahora</button>
+        <label class="interruptor"><input id="sonido" type="checkbox"> Sonido</label></div>
+    </section>
+
+    <section id="panel-vista" class="panel" hidden>
+      <fieldset class="grupo" id="lado"><legend>Mirar desde</legend>
+        <button type="button" data-lado="esfera">La esfera</button><button type="button" data-lado="puentes">Los puentes</button><button type="button" data-lado="perfil">El perfil</button>
+      </fieldset>
+      <label class="campo ancho">Despiece <input id="despiece" type="range" min="0" max="1" step="0.01" value="0"></label>
+      <fieldset class="grupo" id="color"><legend>Color según la certeza de</legend>
+        <label><input type="radio" name="color" value="metal" checked><span>Ninguna</span></label>
+        <label><input type="radio" name="color" value="dientes"><span>Dientes</span></label>
+        <label><input type="radio" name="color" value="planta"><span>Planta</span></label>
+        <label><input type="radio" name="color" value="altura"><span>Altura</span></label>
+      </fieldset>
+      <ul id="leyenda" hidden></ul>
+      <fieldset class="lista"><legend>Alrededor del calibre</legend>
+        <label><input id="ver-esfera" type="checkbox" checked> Esfera, agujas y anillo</label>
+        <label><input id="ver-segundero" type="checkbox"> Segundero (inventado: al reloj real le falta)</label>
+        <label><input id="ver-caja" type="checkbox"> Caja</label>
+      </fieldset>
+      <fieldset class="lista" id="capas"><legend>Capas</legend></fieldset>
+    </section>
+
+    <section id="panel-recorridos" class="panel" hidden><ul id="recorridos"></ul></section>
+
+    <section id="panel-piezas" class="panel" hidden>
+      <label class="campo ancho">Buscar por nombre o referencia <input id="busca" type="search" autocomplete="off"></label>
+      <ul id="piezas"></ul>
+    </section>
+  </div>
+
+  <aside id="ficha" aria-live="polite" hidden>
+    <button id="ficha-cierra" class="cierra" type="button" aria-label="Cerrar la ficha">×</button>
+    <div id="ficha-datos"></div>
+    <div class="fila"><button id="aisla" type="button">Aislar</button><button id="acerca" type="button">Acercar</button></div>
+  </aside>
+
+  <section id="guia" aria-live="polite" hidden>
+    <button id="guia-cierra" class="cierra" type="button" aria-label="Salir del recorrido">×</button>
+    <p id="guia-donde" class="tenue"></p><h2 id="guia-titulo"></h2><p id="guia-texto"></p>
+    <div class="fila"><button id="guia-antes" type="button">Anterior</button><button id="guia-despues" type="button" class="principal">Siguiente</button></div>
   </section>
-  <details id="capas"><summary>Capas</summary></details>
-  <aside id="ficha" aria-live="polite"></aside>
-  <footer>Fiel en planta y funcionamiento. Las alturas son estimadas: no hay fuente que las dé.</footer>
+  <footer>Planta y funcionamiento, fieles al original. Las alturas son estimadas: ninguna fuente las da.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,0 +1,426 @@
+{
+ "fuentes": {
+  "frontal": "Foto propia reloj-frontal.jpeg. Escala: el borde del disco del día, de 8,7 mm, cae en la línea que separa las dos ventanas (12,6 px/mm)"
+ },
+ "esfera": {
+  "radio": {
+   "valor": 14.6,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "z": {
+   "valor": [
+    -0.65,
+    -0.25
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Apoya en la arandela 491400"
+  },
+  "color": {
+   "valor": "#3b3e38",
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Leído en una foto con luz de interior"
+  },
+  "referencia": {
+   "valor": "4006-7080T",
+   "certeza": "documentado",
+   "fuente": "frontal",
+   "nota": "Impresa en la esfera"
+  }
+ },
+ "textos": [
+  {
+   "texto": "SEIKO",
+   "y": {
+    "valor": 5.9,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "alto": {
+    "valor": 1.15,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.2
+   },
+   "relieve": true
+  },
+  {
+   "texto": "BELL-MATIC",
+   "y": {
+    "valor": -4.55,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "alto": {
+    "valor": 0.85,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.2
+   },
+   "cursiva": true
+  },
+  {
+   "texto": "17 JEWELS",
+   "y": {
+    "valor": -5.95,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "alto": {
+    "valor": 0.62,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.2
+   }
+  },
+  {
+   "texto": "JAPAN 4006 - 7080T",
+   "y": {
+    "valor": -12.3,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "alto": {
+    "valor": 0.38,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.15
+   },
+   "arco": true
+  }
+ ],
+ "indices": {
+  "interior": {
+   "valor": 9.2,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "exterior": {
+   "valor": 13.0,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "ancho": {
+   "valor": 1.0,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.15
+  },
+  "ancho12": {
+   "valor": 1.6,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.2
+  },
+  "z": {
+   "valor": [
+    -0.95,
+    -0.65
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  }
+ },
+ "minutos": {
+  "interior": {
+   "valor": 13.65,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "exterior": {
+   "valor": 14.6,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "z": {
+   "valor": [
+    -1.1,
+    -0.65
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "nota": "Aro oscuro con las marcas de los minutos"
+ },
+ "ventana": {
+  "x": {
+   "valor": [
+    4.9,
+    13.1
+   ],
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "alto": {
+   "valor": 4.1,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "hueco": {
+   "valor": [
+    5.5,
+    11.8
+   ],
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "altoHueco": {
+   "valor": 2.65,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "corte": {
+   "valor": 8.8,
+   "certeza": "deducido",
+   "fuente": "frontal",
+   "margen": 0.2,
+   "nota": "Borde del disco del día"
+  }
+ },
+ "manecillas": {
+  "hora": {
+   "largo": {
+    "valor": 7.7,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "cola": {
+    "valor": 2.6,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "ancho": {
+    "valor": 1.1,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.15
+   },
+   "z": {
+    "valor": [
+     -1.02,
+     -0.85
+    ],
+    "certeza": "estimado",
+    "fuente": "criterio"
+   }
+  },
+  "minuto": {
+   "largo": {
+    "valor": 11.7,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "cola": {
+    "valor": 2.3,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.4
+   },
+   "ancho": {
+    "valor": 1.05,
+    "certeza": "medido",
+    "fuente": "frontal",
+    "margen": 0.15
+   },
+   "z": {
+    "valor": [
+     -1.42,
+     -1.22
+    ],
+    "certeza": "estimado",
+    "fuente": "criterio"
+   }
+  },
+  "segundo": {
+   "largo": {
+    "valor": 12.4,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "cola": {
+    "valor": 3.5,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "ancho": {
+    "valor": 0.18,
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "z": {
+    "valor": [
+     -1.85,
+     -1.72
+    ],
+    "certeza": "estimado",
+    "fuente": "criterio"
+   },
+   "nota": "Al reloj de Luis le falta: su forma es inventada, solo para ver girar la rueda de segundos"
+  }
+ },
+ "aro": {
+  "interior": {
+   "valor": 14.6,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4
+  },
+  "exterior": {
+   "valor": 16.8,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.6
+  },
+  "z": {
+   "valor": [
+    -1.5,
+    -0.3
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio"
+  },
+  "estrias": {
+   "valor": 180,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 40,
+   "nota": "Contadas en un tramo"
+  },
+  "triangulo": {
+   "valor": [
+    3.2,
+    1.9
+   ],
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.4,
+   "nota": "Ancho y alto de la marca roja, con un triángulo claro dentro"
+  },
+  "color": {
+   "valor": "#b8202e",
+   "certeza": "estimado",
+   "fuente": "criterio"
+  }
+ },
+ "fechas": {
+  "radio": {
+   "valor": 10.3,
+   "certeza": "medido",
+   "fuente": "blue27",
+   "margen": 0.3
+  },
+  "alto": {
+   "valor": 1.45,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.2
+  }
+ },
+ "dias": {
+  "radio": {
+   "valor": 7.08,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.2
+  },
+  "alto": {
+   "valor": 0.98,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.15
+  },
+  "textos": {
+   "valor": [
+    "SUN",
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI",
+    "SAT"
+   ],
+   "certeza": "deducido",
+   "fuente": "frontal",
+   "nota": "En la foto solo se lee WED; el disco lleva la semana dos veces"
+  }
+ },
+ "caja": {
+  "ancho": {
+   "valor": 39,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 1
+  },
+  "alto": {
+   "valor": 45,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 1.5
+  },
+  "bisel": {
+   "valor": 18.3,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.6
+  },
+  "z": {
+   "valor": [
+    -3.4,
+    8.6
+   ],
+   "certeza": "estimado",
+   "fuente": "criterio",
+   "nota": "Sin medir"
+  },
+  "corona": {
+   "valor": [
+    2.45,
+    2.3
+   ],
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.3,
+   "nota": "Radio y largo"
+  },
+  "coronaX": {
+   "valor": 18.6,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 1
+  },
+  "boton": {
+   "valor": [
+    1.4,
+    1.6
+   ],
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.3,
+   "nota": "Radio y largo"
+  },
+  "botonR": {
+   "valor": 19.2,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 1
+  }
+ }
+}

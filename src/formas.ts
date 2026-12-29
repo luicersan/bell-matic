@@ -3,7 +3,8 @@ import { circulo, corona, corta, mueve, radio, rectangulo, type Region, resta, s
 
 const VUELTA = 2 * Math.PI, rad = (g: number): number => g * Math.PI / 180;
 
-export type Metal = 'laton' | 'acero' | 'niquel' | 'rubi';
+/** `muelle`: espirales, que la vista enrolla y desenrolla. */
+export type Metal = 'laton' | 'acero' | 'niquel' | 'rubi' | 'muelle';
 /** Región extruida entre dos alturas, en ejes locales de la pieza. `barrido`: lo que ocupa al moverse. `gira`: parte dentada, que no se vacía. */
 export interface Prisma { area: Region; barrido: Region; z0: number; z1: number; metal: Metal; gira?: boolean }
 /** Cuerpo de eje horizontal: sus prismas se extruyen a lo largo del eje, con el origen en la posición de la pieza. */
@@ -92,6 +93,7 @@ function contorno(d: Datos, p: Pieza): Region {
 
 function metal(p: Pieza, c: Cuerpo): Metal {
   if (c.rubi || p.capa === 'rubíes') return 'rubi';
+  if (c.tipo === 'espiral') return 'muelle';
   if (p.vaciado) return 'niquel';
   return p.capa === 'tubos' || (c.parte === 'rueda' && !['251805', '205805', '285690', '290805', '801805', '870805', 'RUEDA-DIA', '282805', '283805'].includes(p.ref)) ? 'laton' : 'acero';
 }
