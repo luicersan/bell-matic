@@ -79,7 +79,7 @@ export async function calidad(cap: Promise<Captura>): Promise<Resultado[]> {
 export async function integridad(): Promise<Resultado[]> {
   const a = new Acta('Integridad');
   try { await corre('git', ['rev-parse', '--verify', 'refs/tags/base-juez']); } catch { a.pendiente('datos/ y juez/ sin cambios desde base-juez', 'la etiqueta aún no existe'); return a.filas; }
-  const { stdout: x } = await corre('git', ['diff', '--name-only', 'base-juez', '--', 'datos', 'juez']);
+  const { stdout: x } = await corre('git', ['diff', '--name-only', 'base-juez', '--', 'datos', 'juez', 'tsconfig.json']);
   const { stdout: y } = await corre('git', ['ls-files', '--others', '--exclude-standard', '--', 'datos', 'juez']);
   const c = `${x}${y}`.split('\n').filter(Boolean);
   a.mira('datos/ y juez/ sin cambios desde base-juez', c.length === 0, c.length ? lista(c) : 'idénticos');

@@ -12,8 +12,8 @@ La sesión del 29-12-2026 se cortó a las 8:36, a mitad de `npm run errores`. Se
 
 | Orden | Resultado |
 |---|---|
-| `npm run juez` | 28 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
-| `npm run errores` | Detecta los 13 errores introducidos, cada uno en su bloque. Tarda algo más de un minuto |
+| `npm run juez` | 30 bien, 0 fallos y 15 pendientes. Termina con código 1 porque lo pendiente cuenta como no superado |
+| `npm run errores` | Detecta los 15 errores introducidos, cada uno en su bloque. Tarda un minuto y medio |
 | `npm run soluciones` | Lista las combinaciones de dientes posibles |
 | `npm run dev` | El tren de rodaje en marcha: cinco ruedas |
 
@@ -147,7 +147,9 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 5. **Perfil del escape y fracción de impulso:** estaban sueltos en el código; ahora están en `datos/calibre.json`, como estimados.
 6. **Límites:** 31,2 × 7,15 mm no incluye esfera, agujas, anillo visible, tija, botón ni retenes.
 7. **Generador y scripts de medición a git**, en `herramientas/`. Estaban solo en `trabajo/`.
-8. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
+8. **El juez ya no usa código del visor.** Leía los datos y calculaba las relaciones con `src/datos.ts` y `src/tren.ts`: un cambio en el visor podía cambiar el veredicto. Ahora tiene su propio `juez/calculo.ts` y comprueba que el visor recibe `datos/` sin retocar. También vigila `tsconfig.json`.
+9. **Tamaño en planta:** comprobación nueva. Antes, una pieza en miniatura habría aprobado. No cubre las formas especiales (ejes, espirales, sectores del rotor…).
+10. **La etiqueta `base-juez` no se crea**, porque congela los datos y `PROMPTS.md` pide aprobación. Tampoco se empieza la fase 2: exige un entorno aislado que solo Luis puede preparar.
 
 ## Pendiente de Luis
 

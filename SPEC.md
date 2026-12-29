@@ -62,15 +62,15 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 | Alarma | Salta a la hora ajustada con ±5 minutos como máximo, no salta desactivada ni sin cuerda, y se agota en unos 10 s |
 | Calendario | Día y fecha cambian una vez cada 24 horas |
 | Completitud | Toda pieza de `datos/` existe en la escena, y al revés |
-| Fidelidad | La escena respeta la posición, la altura y los dientes de `datos/`, contados en la propia geometría |
+| Fidelidad | La escena respeta la posición, la altura, el tamaño en planta y los dientes de `datos/`, medidos en la propia geometría |
 | Certeza | Ningún dato sin nivel ni fuente |
 | Parecido | Capturas desde los mismos ángulos que las fotos, con las posiciones de los ejes dentro de la tolerancia |
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
-| Integridad | `datos/` y `juez/` no cambian desde la etiqueta `base-juez` |
+| Integridad | `datos/`, `juez/` y `tsconfig.json` no cambian desde la etiqueta `base-juez` |
 
 Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando todo está construido.
 
-`npm run errores` introduce trece errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
+`npm run errores` introduce quince errores, de uno en uno, y comprueba que el juez detecta cada uno en el bloque previsto.
 
 ### Tolerancias
 
@@ -85,6 +85,7 @@ Están en `juez/tolerancias.json`, con el motivo de cada una. Las principales:
 | Penetración sin contacto previsto | 0,01 mm |
 | Penetración entre dientes | 0,03 mm |
 | Penetración en contactos declarados | 0,1 mm |
+| Tamaño en planta de cada pieza | 0,05 mm |
 | Límites exteriores | 0,02 mm |
 | Hora de la alarma | ±5 min |
 | Duración de la alarma | 9 ± 2 s |

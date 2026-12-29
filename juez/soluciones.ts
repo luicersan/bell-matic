@@ -1,5 +1,5 @@
 /** Busca todas las combinaciones de dientes compatibles con los conteos y las relaciones de SPEC.md. */
-import { datos, pieza } from '../src/datos';
+import { datos, pieza } from './calculo';
 
 const rango = (n: number, m: number): number[] => Array.from({ length: 2 * m + 1 }, (_, i) => n - m + i);
 const v = (r: string, k: string): number => pieza(datos, r).dientes?.[k]?.valor ?? NaN;

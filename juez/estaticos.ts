@@ -1,5 +1,5 @@
-import { centro, dientes, modulo, pieza, type Dato, type Extremo } from '../src/datos';
-import { relacion } from '../src/tren';
+import type { Dato, Extremo } from '../src/datos';
+import { centro, dientes, modulo, pieza, relacion } from './calculo';
 import { Acta, lista, T, type Contexto, type Resultado } from './tipos';
 
 const casi = (a: number, b: number, t: number): boolean => Math.abs(a - b) <= t;
@@ -117,8 +117,10 @@ export function limitesDatos({ datos: d }: Contexto): Resultado[] {
   return a.filas;
 }
 
-export function completitud({ datos: d, motor }: Contexto): Resultado[] {
+export function completitud({ datos: d, motor, visor }: Contexto): Resultado[] {
   const a = new Acta('Completitud');
+  const retocados = (Object.keys(d) as (keyof typeof d)[]).filter((k) => JSON.stringify(d[k]) !== JSON.stringify(visor[k]));
+  a.mira('El visor recibe datos/ sin retocar', retocados.length === 0, retocados.length ? lista(retocados) : 'idénticos');
   const m = motor.crearModelo(d), escena = new Map<string, number>();
   for (const p of m.piezas) escena.set(p.ref, (escena.get(p.ref) ?? 0) + 1);
   const sobran = [...escena.keys()].filter((r) => !d.piezas.some((p) => p.ref === r));

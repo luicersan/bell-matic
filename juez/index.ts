@@ -1,5 +1,6 @@
-import { datos } from '../src/datos';
+import { datos as visor } from '../src/datos';
 import { motor } from '../src/motor';
+import { datos } from './calculo';
 import { choques, fidelidad, limitesEscena } from './escena';
 import { certeza, completitud, engranes, limitesDatos, relaciones } from './estaticos';
 import { alarma, calendario } from './funciones';
@@ -7,7 +8,7 @@ import { calidad, captura, integridad, parecido } from './navegador';
 import { imprime } from './tabla';
 import type { Contexto, Resultado } from './tipos';
 
-const t0 = performance.now(), ctx: Contexto = { datos, motor };
+const t0 = performance.now(), ctx: Contexto = { datos, motor, visor };
 /** Un bloque que revienta cuenta como fallo; nunca se omite. */
 const bloque = (nombre: string, f: (c: Contexto) => Resultado[]): Resultado[] => {
   try { const r = f(ctx); return r.length ? r : [{ bloque: nombre, prueba: 'Bloque', estado: 'FALLA', detalle: 'no comprobó nada' }]; } catch (e) { return [{ bloque: nombre, prueba: 'Bloque', estado: 'FALLA', detalle: e instanceof Error ? e.message : String(e) }]; }

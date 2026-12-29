@@ -1,5 +1,6 @@
 import { Box3, type Object3D, Vector3 } from 'three';
-import { pieza, type Datos } from '../src/datos';
+import type { Datos, Pieza } from '../src/datos';
+import { pieza } from './calculo';
 import type { Estado, Modelo, Simulacion } from './contrato';
 import { choque, cuentaDientes, solido, type Solido } from './solidos';
 import { Acta, lista, T, type Contexto, type Resultado } from './tipos';
@@ -54,11 +55,28 @@ export function choques({ datos: d, motor }: Contexto): Resultado[] {
   return a.filas;
 }
 
+/** Radio máximo alrededor del eje de la pieza según sus formas en datos/. Sin valor si alguna forma no lo define. */
+function radioPlanta(d: Datos, p: Pieza): number | undefined {
+  if (p.centros || !p.cuerpos.length) return undefined;
+  let r = 0;
+  for (const c of p.cuerpos) {
+    if (c.tipo === 'disco' && c.radio) r = Math.max(r, c.radio);
+    else if (c.tipo === 'contorno') for (const [x = 0, y = 0] of d.contornos[p.ref]?.contorno ?? []) r = Math.max(r, Math.hypot(x, y));
+    else if (c.tipo === 'engrane' && c.parte) {
+      const z = p.dientes?.[c.parte]?.valor ?? 0, m = p.modulos?.[c.parte]?.valor ?? 0;
+      // En el escape y en la estrella de alarma el módulo es diámetro exterior / dientes
+      const puntas = p.ref === '251805' && c.parte === 'rueda' || c.parte === 'estrella';
+      r = Math.max(r, m * z / 2 + (puntas ? 0 : m * d.calibre.perfilDiente.cabeza.valor));
+    } else return undefined;
+  }
+  return r || undefined;
+}
+
 /** La escena no puede encoger, mover ni simplificar piezas para pasar las demás pruebas. */
 export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
-  const a = new Acta('Fidelidad'), pos: string[] = [], alt: string[] = [], dien: string[] = [];
+  const a = new Acta('Fidelidad'), pos: string[] = [], alt: string[] = [], dien: string[] = [], plan: string[] = [];
   const m = motor.crearModelo(d); m.colocar(motor.crearSimulacion(d).estado());
-  const v = new Vector3(); let nd = 0;
+  const v = new Vector3(), w = new Vector3(); let nd = 0, np = 0;
   for (const e of m.piezas) {
     const p = d.piezas.find((q) => q.ref === e.ref); if (!p) continue;
     const c = p.posicion.valor, [x, y] = Array.isArray(c[0]) ? (c[e.ejemplar] as number[] | undefined) ?? [] : (c as number[]);
@@ -68,6 +86,12 @@ export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
     if (p.capa !== 'tornillos' && p.capa !== 'tubos' && p.capa !== 'rubíes') {
       if (Math.abs(-caja.max.z - z0) > T.limite || Math.abs(-caja.min.z - z1) > T.limite) alt.push(`${e.ref}: ${(-caja.max.z).toFixed(2)} a ${(-caja.min.z).toFixed(2)}, datos ${z0} a ${z1}`);
     }
+    const debe = radioPlanta(d, p);
+    if (debe !== undefined) {
+      let r = 0; np++;
+      for (let i = 0; i < s.puntos.length; i += 3) { w.set(s.puntos[i] ?? 0, s.puntos[i + 1] ?? 0, s.puntos[i + 2] ?? 0).applyMatrix4(e.objeto.matrixWorld); r = Math.max(r, Math.hypot(w.x - v.x, w.y - v.y)); }
+      if (Math.abs(r - debe) > T.planta) plan.push(`${e.ref}: radio ${r.toFixed(2)}, debe ser ${debe.toFixed(2)}`);
+    }
     if (!p.centros) for (const q of p.cuerpos) {
       if (q.tipo !== 'engrane' || !q.parte || !q.z) continue;
       const n = p.dientes?.[q.parte]?.valor ?? 0, k = cuentaDientes(s, q.z[0] ?? 0, q.z[1] ?? 0); nd++;
@@ -76,6 +100,7 @@ export function fidelidad({ datos: d, motor }: Contexto): Resultado[] {
   }
   a.mira('Posición de cada pieza', pos.length === 0, pos.length ? lista(pos) : `${m.piezas.length} piezas`);
   a.mira('Altura de cada pieza', alt.length === 0, alt.length ? lista(alt) : `${m.piezas.length} piezas`);
+  a.mira('Tamaño en planta de cada pieza', plan.length === 0, plan.length ? lista(plan) : `${np} piezas`);
   a.mira('Dientes contados en la geometría', dien.length === 0, dien.length ? lista(dien) : `${nd} ruedas y piñones`);
   return a.filas;
 }
