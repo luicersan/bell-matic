@@ -2,7 +2,9 @@
 
 Visor web en 3D del Seiko Bell-Matic de calibre 4006A, versión de 17 rubíes: un automático con alarma mecánica. Se puede poner en marcha, desmontar por capas, armar la alarma y oírla.
 
-![El visor, con la caja puesta](docs/visor.png)
+**[Abrir el visor](https://luicersan.github.io/bell-matic/)**
+
+[![El visor, con la caja puesta](docs/visor.png)](https://luicersan.github.io/bell-matic/)
 
 ## Qué se puede hacer
 

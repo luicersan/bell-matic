@@ -6,8 +6,7 @@
 - **Fase 2: construida.** Están las nueve funciones de `SPEC.md`, más la esfera, las agujas, el anillo y la caja.
 - **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2». Luis probó el visor en su iPhone y pidió cambios: ver «Lo que pidió Luis tras probarlo».
 - **El juez pasa entero:** 65 bien, 0 fallos, código 0. La etiqueta `base-juez-3`, aprobada por Luis el 30-12-2026, recoge la esfera y la caja nuevas; no cambia ninguna tolerancia. `npm run errores` se repitió ese día con la caja nueva, antes de la etiqueta: base limpia y 25 de 25 detectados en 512 s.
-- **Todo está confirmado en `master`.** Los commits son locales.
-- **Sin subir.** No hay repositorio remoto. Lo que falta está en «Pasos para publicar».
+- **Publicado el 30-12-2026.** Repositorio: https://github.com/luicersan/bell-matic. Web: https://luicersan.github.io/bell-matic/. **Cada subida a `master` cambia la web**, así que sigue haciendo falta que Luis la pida.
 
 ### Órdenes
 
@@ -108,7 +107,7 @@ Cuatro cambios en lo congelado, aprobados por Luis:
 3. **Carga del rotor.** Desaparece el dato 0,0033. Una vuelta del rochete enrolla lo que el barrilete suelta en una de las suyas, así que la carga sale de los dientes: 6 vueltas para 42 h, y 0,0030 por vuelta del rotor. Las 8 vueltas de la guía no lo contradicen: son con el muelle suelto del todo, y un reloj parado conserva parte. Usar 8 para las 42 h habría creado o perdido vueltas. **El llenado apenas se alarga**, de 9,6 a 10,6 minutos: es rápido porque el vaivén no descansa, no por la carga de cada vuelta.
 4. **Juez.** Bloques nuevos «Corona y botón» y «Automático», choques con los mandos y con el rotor, orientación, visibilidad y certeza de `exterior.json`. Vigila también `tests/` y `vite.config.ts`. Hay ocho errores provocados más. No se tocó ninguna tolerancia anterior; hay dos nuevas, `orientacion` y `mandos`.
 
-Para publicar el repositorio, ver «Preparado para hacerse público».
+Para publicar el repositorio, ver «Publicación».
 
 ### Lo que pidió Luis tras probarlo (30-12-2026)
 
@@ -152,27 +151,21 @@ Con cuatro fotos nuevas y una grabación (ver `INVENTARIO.md`). La interfaz le g
 
 **Para comparar otra vez:** `npx tsx trabajo/fase3/banco-foto.ts` dibuja la caja desde los ángulos de las fotos, y `trabajo/fase3/hoja.py` las pone al lado (`trabajo/` no está en git).
 
-## Preparado para hacerse público (30-12-2026)
+## Publicación (30-12-2026)
 
-Luis quiere publicar el repositorio y ha aprobado estos cambios. **Todavía no se ha subido nada.**
+Luis aprobó estos cambios y la subida. Se usa su cuenta personal de GitHub, `luicersan`.
 
 - **Historial reescrito en local, dos veces.** Primero se quitaron de `INVENTARIO.md` las cifras del número de serie, salvo las dos primeras, y de `REVISION.md` la mención a un programa del equipo. Después se quitaron esas dos. Los commits conservan fecha, autor y mensaje, pero tienen otros identificadores. Las etiquetas `base-juez` y `base-juez-2` apuntan a los nuevos.
 - **Copias de antes de cada reescritura** en `trabajo/copia-antes-de-publicar/`, que no está en git. No deben subirse.
 - **`README.md`**, con aviso de que no hay relación con Seiko, y **`LICENSE`** MIT para el código.
 - **`public/licencias.txt`** lleva a la web los textos de licencia de three.js, three-mesh-bvh y clipper2-ts. Hay que rehacerlo si se actualiza alguna.
-- **`.github/workflows/web.yml`** pasa las pruebas, compila y publica en GitHub Pages con cada subida a `master`. Usa Node 24; en este equipo hay Node 18. No se ha ejecutado nunca en GitHub. No pasa el juez, que necesita Chrome y tarda unos tres minutos.
+- **`.github/workflows/web.yml`** pasa las pruebas, compila y publica en GitHub Pages con cada subida a `master`. Usa Node 24; en este equipo hay Node 18. La primera ejecución, el 30-12-2026, fue bien y tardó menos de un minuto. No pasa el juez, que necesita Chrome y tarda unos tres minutos.
 - **El correo de los commits** se verá: a Luis no le importa.
 
-### Pasos para publicar
+- **Qué se subió:** `master` y las tres etiquetas `base-juez…`. Nunca uses `git push --mirror`: enviaría referencias locales que no deben salir.
+- **Comprobado en la web publicada:** abre con tamaño de iPhone 17 en Chrome sin errores en la consola, y su geometría es idéntica a la compilada en este equipo.
 
-Falta el permiso de Luis para subir. Después:
-
-1. Crear el repositorio público, sin archivos iniciales.
-2. Subir solo `master` y las tres etiquetas `base-juez…`. Nunca `git push --mirror`.
-3. Activar Pages con origen «GitHub Actions». La primera ejecución fallará si aún no estaba activado: basta con repetirla.
-4. Abrir la web publicada, también en el iPhone, y poner su dirección en el `README.md`.
-
-**No bloquea:** `npm audit` da tres avisos, dos de ellos críticos, en Vitest y en dos dependencias suyas. Solo se usan para las pruebas: en lo que llega a la web no hay ninguno. El arreglo que propone `npm audit fix --force` baja Vitest a la versión 2; no se ha aplicado.
+**Pendiente, sin prisa:** `npm audit` da tres avisos, dos de ellos críticos, en Vitest y en dos dependencias suyas. Solo se usan para las pruebas: en lo que llega a la web no hay ninguno. El arreglo que propone `npm audit fix --force` baja Vitest a la versión 2; no se ha aplicado.
 
 ## Repositorio
 
@@ -371,9 +364,8 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 
 ## Pendiente de Luis
 
-1. Dar permiso para crear el repositorio, subirlo y publicar la web.
-2. Decir si en su iPhone va fluido.
-3. Escuchar el timbre y el tictac, y compararlos con su reloj.
+1. Decir si en su iPhone va fluido.
+2. Escuchar el timbre y el tictac, y compararlos con su reloj.
 
 ## Intentado sin éxito
 
