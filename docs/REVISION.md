@@ -149,7 +149,7 @@ Con 750 × 342 px se aplica el diseño estrecho: el panel ocupa todo el ancho y 
 ### M12. Datos personales si se publica
 
 - El JavaScript publicado contiene «Vídeo 3 de Luis» (`datos/fuentes.json:28`). Ninguna ficha lo muestra, porque ninguna pieza cita esa fuente, pero está en el archivo público.
-- Si se publica el repositorio, todos los commits llevan un correo personal, y `INVENTARIO.md` da parte del número de serie del reloj.
+- Si se publica el repositorio, todos los commits llevan un correo personal. (Aquí se avisaba también del número de serie; ya no está.)
 
 **Comprobado.** Publicar solo `dist/` evita lo segundo.
 
