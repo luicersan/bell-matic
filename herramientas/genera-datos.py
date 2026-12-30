@@ -1,5 +1,6 @@
 """Vuelca las mediciones de la fase 1 a datos/*.json. Ejes: x hacia las 3 (corona), y hacia las 12, vistos desde la esfera; z=0 lado esfera, 7,15 lado rotor."""
 import json,os,subprocess,sys,numpy as np
+import letras
 if subprocess.run(['git','tag','-l','base-juez*'],capture_output=True).stdout.strip() and '--forzar' not in sys.argv:
     sys.exit('datos/ está congelada por una etiqueta base-juez. No se ha escrito nada.')
 os.makedirs('trabajo/fase1',exist_ok=True)
@@ -8,9 +9,10 @@ dd=lambda px,py:np.array([(px-846)*.02232,-(py-660)*.02232])           # n123, l
 cc=lambda px,py:np.array([(px-783)*.02449,(py-695)*.02449])            # n108, tren
 def bb(px,py): t=np.radians(62.4); x,y=(px-796)*.0247,(py-803)*.0247; return np.array([np.cos(t)*x-np.sin(t)*y,np.sin(t)*x+np.cos(t)*y])  # n104
 def aa(px,py): t=np.radians(81.9); x,y=(px-752)*.0564,(py-513)*.0564; return np.array([np.cos(t)*x-np.sin(t)*y,np.sin(t)*x+np.cos(t)*y])  # jpm 11
+def red(v): return [red(q) for q in v] if isinstance(v,(list,tuple)) else round(float(v),3)
 def D(v,c,f,m=None,n=None):
     if isinstance(v,np.ndarray): v=v.tolist()
-    if isinstance(v,(list,tuple)): v=[round(float(x),3) if not isinstance(x,(list,tuple)) else [round(float(q),3) for q in x] for x in v]
+    if isinstance(v,(list,tuple)): v=red(v)
     elif isinstance(v,float): v=round(v,4)
     d=dict(valor=v,certeza=c,fuente=f)
     if m is not None: d['margen']=m
@@ -386,18 +388,26 @@ contactos=[dict(a='936805',b='254805',motivo='La estrella de alarma empuja las p
 W=lambda n,o:json.dump(o,open(f'datos/{n}.json','w',encoding='utf8',newline='\n'),ensure_ascii=False,indent=1)
 W('piezas',P); W('engranes',Gg); W('fuentes',F); W('calibre',cal); W('contactos',contactos)
 # ---- exterior: lo que rodea al calibre. No son piezas del 4006A: salen de una foto propia del reloj
-F2='frontal'; fr=lambda v,m=.4,n=None:D(v,med,F2,m,n); es=lambda v,n=None:D(v,est,EST,None,n)
+F2,F4='frontal','videos'; fr=lambda v,m=.4,n=None:D(v,med,F2,m,n); es=lambda v,n=None:D(v,est,EST,None,n)
 W('exterior',dict(
- fuentes={F2:'Foto propia reloj-frontal.jpeg. Escala: el borde del disco del día, de 8,7 mm, cae en la línea que separa las dos ventanas (12,6 px/mm)'},
- esfera=dict(radio=fr(14.6),agujero=es(.95,'Radio del paso de las agujas'),z=es([-.65,-.25],'Apoya en la arandela 491400'),color=es('#3b3e38','Leído en una foto con luz de interior'),referencia=D('4006-7080T',doc,F2,None,'Impresa en la esfera')),
- textos=[dict(texto='SEIKO',y=fr(5.9),alto=fr(1.15,.2),relieve=True),dict(texto='BELL-MATIC',y=fr(-4.55),alto=fr(.85,.2),cursiva=True),dict(texto='17 JEWELS',y=fr(-5.95),alto=fr(.62,.2)),dict(texto='JAPAN 4006 - 7080T',y=fr(-12.3),alto=fr(.38,.15),arco=True)],
- indices=dict(interior=fr(9.2),exterior=fr(13.0),ancho=fr(1.0,.15),ancho12=fr(1.6,.2),z=es([-.95,-.65]),esquina=es(.05),bisel=es(.08),luz=es([.75,.55],'Largo de la pasta luminosa y distancia de su centro a la punta')),
- minutos=dict(interior=fr(13.65),exterior=fr(14.6),z=es([-1.1,-.65]),trazo=es([.09,.22],'Ancho de las marcas: minuto y cada cinco'),marcasEsfera=es([1.75,1.35],'Principio y final de las marcas de la esfera, desde su borde'),nota='Aro oscuro con las marcas de los minutos'),
- ventana=dict(x=fr([4.9,13.1]),alto=fr(4.1),hueco=fr([5.5,11.8]),altoHueco=fr(2.65),corte=D(8.8,ded,F2,.2,'Borde del disco del día'),esquina=es([.45,.2],'Radio de las esquinas del marco, por fuera y por dentro'),bisel=es(.1),barra=es(.12,'Ancho de la barra que separa las dos ventanas'),zBarra=es([-.7,-.5])),
- manecillas=dict(eje=es(.1,'Radio del agujero del cubo'),hora=dict(cubo=es(.95),luz=es([3.465,7.0],'De dónde a dónde llega la pasta luminosa'),largo=fr(7.7),cola=fr(2.6),ancho=fr(1.1,.15),z=es([-1.02,-.85])),minuto=dict(cubo=es(.9),luz=es([4.095,10.8],'De dónde a dónde llega la pasta luminosa'),largo=fr(11.7),cola=fr(2.3),ancho=fr(1.05,.15),z=es([-1.42,-1.22])),
-  segundo=dict(cubo=es(.45),largo=es(12.4),cola=es(3.5),ancho=es(.18),z=es([-1.85,-1.72]),nota='Al reloj fotografiado le falta: su forma es inventada, solo para ver girar la rueda de segundos')),
- aro=dict(interior=fr(14.6),exterior=fr(16.8,.6),z=es([-1.5,-.3]),estrias=fr(180,40,'Contadas en un tramo'),estria=es([.26,.12],'Ancho y alto de cada estría'),bisel=es(.08),triangulo=fr([3.2,1.9],.4,'Ancho y alto de la marca roja, con un triángulo claro dentro'),trianguloClaro=es([.55,.75],'Parte del ancho y del alto de la marca roja'),zMarca=es([.14,.03],'Lo que sobresalen la marca roja y, sobre ella, el triángulo'),color=es('#b8202e')),
- fechas=dict(radio=D(10.3,med,'blue27',.3),alto=D(1.45,med,F2,.2)),dias=dict(radio=fr(7.08,.2),alto=fr(.98,.15),textos=dict(valor=['SUN','MON','TUE','WED','THU','FRI','SAT'],certeza=ded,fuente=F2,nota='En la foto solo se lee WED; el disco lleva la semana dos veces')),
+ fuentes={F2:'Foto propia reloj-frontal.jpeg, enderezada con una homografía (error medio 1 px, 33,5 px/mm). Escala: la punta exterior de los índices a 13,0 mm del eje; las piezas más altas que la esfera salen hasta 0,1 mm más grandes',F4:'Vídeos propios video-1 y video-2, con sol directo'},
+ esfera=dict(radio=fr(14.6),agujero=es(.95,'Radio del paso de las agujas'),z=es([-.65,-.25],'Apoya en la arandela 491400'),color=es('#817f78','Metal bajo el barniz oscuro: ajustado a ojo para que pase de casi negro a champán como en los vídeos'),
+  cepillado=D('vertical',med,F4,None,'Rayas finas de las 12 a las 6: la esfera entera se enciende y se apaga al inclinarla'),rayas=es([22,70],'Rayas por milímetro, gruesas y finas'),brillo=es([.42,.86,.16],'Aspereza, anisotropía y cuánto cambia el brillo de una raya a otra'),referencia=D('4006-7080T',doc,F2,None,'Impresa en la esfera')),
+ textos=[dict(texto='SEIKO',relieve=es(.16,'Alto de las letras, que son una pieza aplicada'),contornos=fr(letras.seiko(),.05)),dict(texto='BELL-MATIC',contornos=fr(letras.bellmatic(),.05)),dict(texto='17 JEWELS',contornos=fr(letras.joyas(),.05)),dict(texto='JAPAN 4006',contornos=fr(letras.japan(),.08)),dict(texto='-7080T',contornos=fr(letras.referencia(),.08))],
+ emblemas=dict(grande=fr([letras.emblema()],.04,'Bajo «17 JEWELS»'),ojo=fr([-.034,-6.73,.14],.03,'Centro y radio de su agujero'),pequeno=fr(letras.llama(),.05,'Entre las 12 y la 1, solo el perfil')),
+ indices=dict(interior=fr(9.2),exterior=fr(13.0),ancho=fr(1.13,.08),ancho12=fr(1.77,.08),z=es([-.95,-.65]),carril=fr([.27,.18],.04,'Ancho de los dos carriles laterales: índice normal y el de las 12'),ranura=es(.045,'Hueco entre los carriles y la barra central'),hueco=fr(1.08,.08,'Largo del hueco con pasta luminosa, en el extremo de fuera'),borde=fr(.07,.03,'Grueso de la pared que cierra el hueco por fuera'),barraZ=es(.03,'Lo que la barra central queda por debajo de los carriles'),luzZ=es(.15,'Hondura de la pasta'),bisel=es(.035)),
+ minutos=dict(interior=fr(12.67,.06),exterior=fr(13.0,.06),trazo=fr(.11,.03),nota='Cuatro marcas entre cada dos índices, impresas en la esfera'),
+ escala=dict(interior=fr(13.45,.1),exterior=fr(14.4,.1),marca=fr([13.6,14.36],.08,'De dónde a dónde llega cada marca'),marcas=D(72,med,F2,None,'Una cada 5°: diez minutos de la hora de la alarma'),gruesa=D(3,med,F2,None,'Una de cada tres es gruesa: las medias horas'),trazo=fr([.07,.2],.03,'Ancho de la fina y de la gruesa'),z=es([-1.1,-.65]),color=es('#23241f'),falda=es('#4a4b44','Franja lisa de 14,4 a 14,6 mm'),nota='Aro oscuro fijo'),
+ ventana=dict(x=fr([4.95,13.6],.1),alto=fr(3.92,.1),canto=fr(.41,.05,'Ancho del borde plano del marco'),hueco=fr([5.76,12.6],.12,'Fondo del embudo'),altoHueco=fr(2.15,.1),esquina=fr([.62,.12],.12,'Radio de las esquinas del marco, por fuera y por dentro'),z=es([-1.18,-.25],'Del canto del marco al fondo del embudo'),bisel=es(.04)),
+ manecillas=dict(eje=es(.1,'Radio del agujero del cubo'),caida=es(.07,'Lo que bajan los costados desde la arista central'),hondo=es(.07,'Hondura de la pasta luminosa'),
+  hora=dict(cubo=fr(1.18,.08),largo=fr(7.97),cola=fr(2.68),ancho=fr(1.44,.06),punta=fr(.42,.08,'Radio de las esquinas'),luz=fr([4.3,7.2],.1,'De dónde a dónde llega la pasta luminosa'),anchoLuz=fr(.6,.05),z=es([-1.42,-1.22])),
+  minuto=dict(cubo=fr(.88,.08),largo=fr(12.1),cola=fr(2.64),ancho=fr(1.1,.06),punta=fr(.36,.08,'Radio de las esquinas'),luz=fr([4.44,10.9],.1,'De dónde a dónde llega la pasta luminosa'),anchoLuz=fr(.44,.05),z=es([-1.85,-1.65])),
+  centro=fr([.48,.36,.28],.05,'Arandela, su agujero y la punta del eje'),
+  segundo=dict(cubo=es(.45),largo=es(12.4),cola=es(3.5),ancho=es(.18),z=es([-2.25,-2.14]),nota='Al reloj fotografiado le falta: su forma es inventada, solo para ver girar la rueda de segundos'),
+  sombra=es([.16,-.2,.22,.5],'Desplazamiento en x e y, difuminado y fuerza de las sombras que se dibujan bajo las agujas y los índices')),
+ aro=dict(interior=fr(14.6),exterior=fr(16.8,.6),z=es([-1.6,-.3]),estriado=fr([14.85,16.05],.12,'Franja estriada'),estrias=D(120,med,F2,2,'Vueltas de fase en las zonas nítidas de la foto: entre 119 y 121'),diente=fr(.5,.06,'Parte del paso que ocupa el canto'),inclinacion=es(.42,'Lo que baja la franja de fuera a dentro'),hondo=es(.26,'Hondura entre dientes'),fondo=es('#3a352e','Color del fondo, que en la foto casi siempre queda en sombra'),color=es('#c22a3a'),
+  marca=fr([3.15,.62,.82],.1,'Largo del encaste rojo, y parte de su ancho y de su alto que ocupa el triángulo claro'),bordeMarca=es(.07,'Filete metálico alrededor'),colorClaro=es('#b9b48f','Pasta luminosa envejecida')),
+ fechas=dict(radio=D(10.3,med,'blue27',.3),alto=D(1.45,med,F2,.2)),dias=dict(radio=fr(7.36,.2),alto=fr(.98,.15),ancho=fr(2.75,.15,'Ancho del texto: la letra es estrecha'),textos=dict(valor=['SUN','MON','TUE','WED','THU','FRI','SAT'],certeza=ded,fuente=F2,nota='En la foto solo se lee WED; el disco lleva la semana dos veces')),
  caja=dict(ancho=fr(39,1),alto=fr(45,1.5),bisel=fr(18.3,.6),z=es([-3.4,8.6],'Sin medir'),corona=fr([2.45,2.3],.3,'Radio y largo'),coronaX=fr(18.6,1),boton=fr([1.4,1.6],.3,'Radio y largo'),botonR=fr(19.2,1),botonMontado=D(20.2,ded,'calculo',None,'Distancia al eje a la que se dibuja: el límite del margen de botonR. Más adentro lo taparía la caja, y en la foto sobresale'),
   asas=dict(dentro=fr(9.6,.7,'Medio hueco entre las asas, en su punta'),fuera=fr(11.7,.7,'Medio ancho de la caja en la punta de las asas')),hueco=es(16.95,'Radio interior'),arista=es([1.1,.5,.4],'Biseles del cuerpo, del aro de la esfera y del fondo'),aroEsfera=es(2.4,'Alto del aro que rodea el cristal'),fondo=es([1.2,1.5],'Lo que el fondo sobrepasa el hueco, y su grosor'),cuerpoZ=es([2,1.6],'Lo que el cuerpo queda por debajo del cristal y por encima del fondo'),
   cristal=es([.3,.6],'Desde el borde del aro'),estriasCorona=es(30),estriaCorona=es(.24,'Lado de cada estría de la corona'))))

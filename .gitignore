@@ -4,3 +4,4 @@ trabajo/
 referencias/**
 !referencias/**/
 !referencias/**/.gitkeep
+__pycache__/
