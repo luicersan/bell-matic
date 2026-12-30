@@ -1,4 +1,4 @@
-"""Contornos de los rótulos de la esfera, en mm desde el eje. Leídos sobre la foto frontal enderezada.
+"""Contornos de los rótulos de la esfera y del fondo, en mm desde el eje. Leídos sobre las fotos frontal y trasera enderezadas.
 Cada letra es una lista de polígonos que se solapan: quien los dibuja los une."""
 import re
 import numpy as np
@@ -64,7 +64,7 @@ def bellmatic():
 # ---- Letra fina, en una caja de lado 1 que se estira a su sitio
 FINA={'1':['M .5 0 L .5 1'],'7':['M 0 1 L 1 1 L .38 0'],'J':['M 1 1 L 1 .4 C 1 -.13 .1 -.13 0 .3'],'E':['M 1 1 L 0 1 L 0 0 L 1 0','M 0 .5 L .9 .5'],'W':['M 0 1 L .28 0 L .5 1 L .72 0 L 1 1'],'L':['M 0 1 L 0 0 L 1 0'],
  'S':['M .96 .76 C .9 1 .7 1 .5 1 C .15 1 .02 .92 .02 .74 C .02 .5 .35 .54 .5 .51 C .8 .47 1 .46 1 .25 C 1 .05 .8 0 .5 0 C .2 0 .06 .04 0 .24'],'A':['M 0 0 L .5 1 L 1 0','M .2 .33 L .8 .33'],'P':['M 0 0 L 0 1 L .6 1 C 1.13 1 1.13 .42 .6 .42 L 0 .42'],'N':['M 0 0 L 0 1 L 1 0 L 1 1'],
- '4':['M .75 0 L .75 1 L 0 .3 L 1.05 .3'],'0':['M .5 1 C 1.17 1 1.17 0 .5 0 C -.17 0 -.17 1 .5 1'],'6':['M .9 .95 C .25 1.05 0 .65 0 .33 C 0 -.11 1 -.11 1 .3 C 1 .68 .15 .68 .03 .38'],'8':['M .5 .53 C .02 .53 .02 1 .5 1 C .98 1 .98 .53 .5 .53','M .5 .53 C -.17 .53 -.17 0 .5 0 C 1.17 0 1.17 .53 .5 .53'],'T':['M 0 1 L 1 1','M .5 1 L .5 0'],'-':['M 0 .5 L 1 .5']}
+ '4':['M .75 0 L .75 1 L 0 .3 L 1.05 .3'],'0':['M .5 1 C 1.17 1 1.17 0 .5 0 C -.17 0 -.17 1 .5 1'],'6':['M .9 .95 C .25 1.05 0 .65 0 .33 C 0 -.11 1 -.11 1 .3 C 1 .68 .15 .68 .03 .38'],'8':['M .5 .53 C .02 .53 .02 1 .5 1 C .98 1 .98 .53 .5 .53','M .5 .53 C -.17 .53 -.17 0 .5 0 C 1.17 0 1.17 .53 .5 .53'],'T':['M 0 1 L 1 1','M .5 1 L .5 0'],'-':['M 0 .5 L 1 .5'],'I':['M .5 0 L .5 1'],'R':['M 0 0 L 0 1 L .6 1 C 1.13 1 1.13 .46 .6 .46 L 0 .46','M .55 .46 L 1 0'],'O':['M .5 1 C 1.17 1 1.17 0 .5 0 C -.17 0 -.17 1 .5 1'],'F':['M 0 0 L 0 1 L 1 1','M 0 .52 L .85 .52']}
 def fina(ch, w, h, g):
     r=[]
     for d in FINA[ch]:
@@ -88,6 +88,28 @@ def referencia(): return arco(zip('-7080T',(-6.7,-8.2,-9.9,-11.6,-13.3,-15.0)))
 def emblema():
     m=[(645,978),(660,957),(703,914),(718,906),(770,906),(768,920),(752,938),(757,950),(800,964)]; c=np.array([734.,981.]); m=np.array(m,float); p=np.r_[m,2*c-m]
     return redondea([np.c_[p[:,0]/172.3-4.3,-3.8-(p[:,1]-475)/172.3]])[0]
-def llama():
-    f=lambda d: np.array([[x/330+2.3,12-y/330] for x,y in camino(d)])
-    return redondea(trazo(f('M 317 150 C 316 195 300 210 285 220 C 235 245 235 262 250 290 C 260 315 270 322 288 335'),.055)+trazo(f('M 350 228 C 356 290 350 330 325 362 C 312 376 303 382 288 392'),.075))
+
+# ---- Grabados del fondo, vistos desde atrás. En el calibre la y crece hacia las 12, que en la foto trasera quedan abajo.
+# Los ángulos se leyeron en el fondo desenrollado: grados en sentido horario desde lo alto de la foto. La caja sale girada 2 grados en ella.
+TORCIDA=2.
+def del_reves(ps): return redondea([np.c_[p[:,0],-p[:,1]] for p in ps])
+def en_arco(letras, R, h, w, g, hacia_fuera=True):
+    r=[]
+    for ch,ang in letras:
+        a=np.radians(ang-TORCIDA); fuera=np.array([np.sin(a),np.cos(a)]); lee=np.array([np.cos(a),-np.sin(a)])
+        if not hacia_fuera: fuera,lee=-fuera,-lee
+        c=R*np.array([np.sin(a),np.cos(a)])
+        for p in fina(ch,w,h,g): r.append(c+(p[:,:1]-w/2)*lee+(p[:,1:]-h/2)*fuera)
+    return r
+def fondo(K=16.8):
+    """K: mm desde el eje hasta el centro de las muescas. El número de serie no se dibuja: es de un reloj concreto. De la referencia falta la última cifra, gastada."""
+    a=lambda t,x: list(zip(t,x)); r=[]
+    r+=en_arco(a('STAINLESSSTEEL4006-700',(201.8,209.2,216.2,221.5,227,234.5,242.7,250.2,257.5,273.7,280.2,288,295.3,302.3,320.5,328,335.5,344,355.5,366,373.5,381)),10.6,1.3,.8,.12)
+    r+=en_arco(a('WATERPROOF',(45.2,53.5,60.5,67.5,74.5,81.8,89,96.5,104.5,112)),10.7,1.3,.8,.12)
+    r+=en_arco(a('JAPANJ',(170.3,166,161.7,157.5,153,143.6)),11.6,1.0,.62,.1,False)
+    return del_reves(r)
+def logo_fondo():
+    r=[]; giro=np.radians(20+TORCIDA); G=np.array([[np.cos(giro),np.sin(giro)],[-np.sin(giro),np.cos(giro)]])
+    r+=[((np.array(p)-[-.07,6.18])*[1.85,1.85])@G for p in seiko()]
+    m=(np.array(emblema())-[-.034,-6.73])*2.5; r+=[m@G+[1.6,-3.7]]
+    return del_reves(r)

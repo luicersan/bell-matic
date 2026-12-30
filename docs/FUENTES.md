@@ -28,6 +28,12 @@ https://www.spareparts-watches.com/product/1889324/seiko-4006a-27-and-17-jewels
 
 Por tanto, las fotos del de 27 sirven para las demás piezas. Anota siempre de qué versión es cada foto.
 
+## Exterior
+
+La esfera y la caja no salen de publicaciones, sino de fotos propias. Cada medida de `datos/exterior.json` cita la suya, y las fotos están descritas en `INVENTARIO.md`.
+
+Lo único tomado de fuera son anuncios de relojes hermanos, ninguno de esta referencia: 4006-7002 y 4006-7012 con cristal acrílico, y 4006-6031 con unos 13 mm de grueso. No se guardaron los enlaces, así que no se pueden volver a consultar.
+
 ## Funcionamiento
 
 - La corona no da cuerda al movimiento, solo a la alarma.

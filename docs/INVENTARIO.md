@@ -1,6 +1,6 @@
 # Inventario de referencias
 
-Fase 0, 28-12-2026. «17» y «27» son la versión del calibre en rubíes.
+Fase 0, 28-12-2026; ampliado el 30-12-2026 con cuatro fotos y una grabación propias. «17» y «27» son la versión del calibre en rubíes.
 Nitidez: **alta** = se cuentan dientes; **media** = se ven formas y posiciones; **baja** = solo contexto.
 
 ## 1. Material propio (`referencias/`)
@@ -11,6 +11,11 @@ Todo es exterior. **No hay ninguna imagen propia del movimiento.** `referencias/
 |---|---|---|---|---|---|
 | `propias/reloj-frontal.jpeg` (2268×4032) | Esfera, agujas, anillo de alarma, caja, corona y botón. Esfera «JAPAN 4006-7080T», «17 JEWELS» | 17 | Frontal, inclinado unos 15-20° y girado | Alta | Esfera, índices, agujas y colores. No para medir sin corregir la perspectiva |
 | `propias/reloj-trasera.jpeg` (2268×4032) | Fondo roscado de seis muescas, corona y botón. «4006-700?», «WATERPROOF», «JAPAN J», número de serie (no se copia aquí) | 17 | Trasera, algo inclinada | Alta | Fondo y caja. Identificación del reloj |
+| `propias/boton-fuera.jpeg` (2880×5120) | Botón de las 2 **fuera**, corona, bisel y cristal | 17 | Oblicuo, de cerca | Alta | Forma del botón, de la corona y del cristal |
+| `propias/boton-dentro.jpeg` (2880×5120) | Lo mismo, con el botón **dentro** | 17 | Oblicuo, de cerca | Alta | Recorrido del botón |
+| `propias/costado-9.jpeg` (2268×4032) | Costado de las 9 | 17 | Perfil, algo picado | Alta | Alturas de la caja, del bisel y del cristal |
+| `propias/costado-3.jpeg` (2268×4032) | Costado de las 3, con corona y botón | 17 | Perfil, algo picado | Media | Alturas de la corona, del botón y de la arista |
+| `trabajo/audio/audio-tick-reloj.mp4` | Grabación del tictac con el móvil pegado al reloj, 10,5 s | 17 | — | Muy baja: pico de −53 dBFS | Tictac. Solo asoma por encima de 8 kHz, a 5,50 golpes por segundo, que son las 19.800 alternancias por hora |
 | `videos/video-1.mp4` | Esfera al sol, la mano la mueve | 17 | Oblicuo, móvil | Media, con reflejos | Brillo de la esfera y del anillo |
 | `videos/video-2.mp4` | Esfera inclinándose: pasa de negro a plateado | 17 | Oblicuo, móvil | Media | Comportamiento del acabado metálico |
 | `videos/video-3.mp4` | Se gira el anillo con la corona de las 3 a casi las 2, **salta la alarma** y se agota | 17 | Casi frontal | Media | **El más valioso:** sonido y secuencia real de la alarma |
@@ -113,6 +118,8 @@ Es el modelo más parecido al propio.
 
 ## 4. Fotos que faltan, por importancia
 
+Lista de la fase 0, con lo recibido después anotado en las filas 7, 10 y 11.
+
 «Fondo» = basta con abrir el fondo. «Desmontar» = trabajo de relojero; no lo intentes solo para esto.
 
 | N.º | Qué | Cómo | Requiere | Por qué |
@@ -123,10 +130,10 @@ Es el modelo más parecido al propio.
 | 4 | **Puente 112806 y platina 195806** | Cenital, las dos caras, 3.000 px o más | Desmontar | Son propias del 17 y solo hay fotos de 800 px |
 | 5 | **Escape** | Macro de áncora, rueda de escape, volante y espiral | Parte con el fondo | El áncora solo se ve en miniatura en el catálogo |
 | 6 | **Martillo en marcha** | Vídeo a 240 fps de la alarma con el fondo abierto | Fondo | Recorrido del martillo y golpes por diente |
-| 7 | **Sonido limpio** | Nota de voz sin pasar por WhatsApp, a 5 cm, habitación en silencio: alarma con toda la cuerda y 30 s de tictac | Nada | El audio actual está comprimido y no tiene tictac |
+| 7 | **Sonido limpio** | Nota de voz sin pasar por WhatsApp, a 5 cm, habitación en silencio: alarma con toda la cuerda y 30 s de tictac | Nada | **En parte:** el tictac se grabó el 30-12-2026, muy flojo. El timbre sigue saliendo del vídeo 3, comprimido |
 | 8 | **Corona y botón** | Lado calendario en las 3 posiciones de la corona × 2 del botón | Desmontar | Movimiento real de las palancas |
 | 9 | **Palanca Magic Lever** | Puente automático por debajo | Quitar rotor y puente | Hoy solo hay catálogo y dibujo |
-| 10 | **Exterior** | Frontal, trasera y cuatro perfiles, perpendiculares, con luz difusa y calibre | Nada | Para la fase de esfera y caja |
-| 11 | **Segundero** | Decidir cuál se modela | Nada | Al tuyo le falta |
+| 10 | **Exterior** | Frontal, trasera y cuatro perfiles, perpendiculares, con luz difusa y calibre | Nada | **En parte:** hay frontal, trasera, los costados de las 3 y las 9, y el botón. Faltan los perfiles de las 12 y las 6, y medidas con calibre |
+| 11 | **Segundero** | Decidir cuál se modela | Nada | Al tuyo le falta. Mientras tanto hay uno inventado, apagado de entrada |
 
 Consejo: envía los archivos originales por cable, AirDrop o nube. WhatsApp los recomprime.

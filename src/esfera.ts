@@ -88,7 +88,7 @@ export function crearCara(): Cara {
   // ---- lo impreso: planos finos, nítidos a cualquier distancia
   const impreso: BufferGeometry[] = [], cinta = (r0: number, r1: number, w: number, grados: number): BufferGeometry => new ShapeGeometry(rect(-w / 2, r0, w / 2, r1)).rotateZ(-grados * RAD);
   for (const t of x.textos) if (!('relieve' in t)) impreso.push(new ShapeGeometry(formas(t.contornos.valor)));
-  const [ox = 0, oy = 0, or = 0] = x.emblemas.ojo.valor, grande = formas(x.emblemas.grande.valor); for (const s of grande) s.holes.push(new Path().absarc(ox, oy, or, 0, VUELTA, true)); impreso.push(new ShapeGeometry(grande, 24), new ShapeGeometry(formas(x.emblemas.pequeno.valor)));
+  const [ox = 0, oy = 0, or = 0] = x.emblemas.ojo.valor, grande = formas(x.emblemas.grande.valor); for (const s of grande) s.holes.push(new Path().absarc(ox, oy, or, 0, VUELTA, true)); impreso.push(new ShapeGeometry(grande, 24));
   for (let i = 0; i < 60; i++) if (i % 5 && i !== 14 && i !== 16) impreso.push(cinta(mi.interior.valor, mi.exterior.valor, mi.trazo.valor, 6 * i)); // a las 14 y 16 las tapa el marco de la ventana
   pon(esfera, junta(impreso), tinta).position.z = frente + 0.006;
   for (const t of x.textos) if (t.relieve) pon(esfera, extruye(formas(t.contornos.valor), [zE[0] - t.relieve.valor, zE[0]], 0.02), plata);
