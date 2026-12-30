@@ -8,8 +8,10 @@ import { type Region, trozos, une } from './poligonos';
  * Todo sale de datos/exterior.json, medido en la foto frontal; las alturas son estimadas. En datos/, z crece hacia los puentes.
  */
 export const VUELTA = 2 * Math.PI, RAD = Math.PI / 180;
+/** Lo impreso va pegado a su fondo: de lejos, sin esto, la tarjeta gráfica no distingue cuál está delante. */
+const ENCIMA = { polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -24 };
 export const plata = new MeshStandardMaterial({ color: 0xf4f1e4, metalness: 0.6, roughness: 0.3 });
-const cepillada = new MeshStandardMaterial({ color: 0xf0ecdc, metalness: 0.55, roughness: 0.42 }), pasta = new MeshStandardMaterial({ color: 0x9d9882, metalness: 0, roughness: 0.95 }), filete = new MeshStandardMaterial({ color: 0x3d3b30, metalness: 0.2, roughness: 0.8 }), tinta = new MeshStandardMaterial({ color: 0xe9e7dc, metalness: 0, roughness: 0.7 });
+const cepillada = new MeshStandardMaterial({ color: 0xf0ecdc, metalness: 0.55, roughness: 0.42 }), pasta = new MeshStandardMaterial({ color: 0x9d9882, metalness: 0, roughness: 0.95 }), filete = new MeshStandardMaterial({ color: 0x3d3b30, metalness: 0.2, roughness: 0.8 }), tinta = new MeshStandardMaterial({ color: 0xe9e7dc, metalness: 0, roughness: 0.7, ...ENCIMA });
 type Par = [number, number];
 const par = (v: number[]): Par => [v[0] ?? 0, v[1] ?? 0];
 
@@ -68,7 +70,7 @@ function sombra(radio: number, lado: number, borroso: number, fuerza: number, pi
   const l = document.createElement('canvas'); l.width = l.height = lado; const c = l.getContext('2d'); if (!c) throw new Error('El navegador no permite dibujar en 2D');
   // Se dibuja fuera del lienzo y solo cae dentro su sombra: así el difuminado funciona también en Safari
   const k = lado / 2 / radio; c.shadowColor = `rgba(0,0,0,${fuerza})`; c.shadowBlur = borroso * k * 2; c.shadowOffsetX = 4 * lado; c.setTransform(k, 0, 0, -k, lado / 2 - 4 * lado, lado / 2); c.fillStyle = '#000'; pinta(c);
-  const m = new Mesh(new PlaneGeometry(2 * radio, 2 * radio), new MeshBasicMaterial({ map: new CanvasTexture(l), transparent: true, depthWrite: false })); m.renderOrder = 1; return m;
+  const m = new Mesh(new PlaneGeometry(2 * radio, 2 * radio), new MeshBasicMaterial({ map: new CanvasTexture(l), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8 })); m.renderOrder = 1; return m;
 }
 
 export interface Cara { esfera: Group; hora: Group; minuto: Group; segundero: Group; aro: Group; gira(hora: number, minuto: number, sube: number): void }
@@ -111,7 +113,7 @@ export function crearCara(): Cara {
   pon(esfera, extruye(corona(es.exterior.valor, es.interior.valor), ze), new MeshStandardMaterial({ color: new Color(es.color.valor), metalness: 0.35, roughness: 0.5 }));
   pon(esfera, torno([[es.exterior.valor, ze[0]], [ar.interior.valor, ze[0] - 0.1]]), new MeshStandardMaterial({ color: new Color(es.falda.valor), metalness: 0.5, roughness: 0.5 }));
   for (let i = 0; i < n; i++) if (Math.abs(i / n - 0.25) > 0.021) marcas.push(cinta(m0, m1, i % es.gruesa.valor ? fina : gruesa, 360 * i / n));
-  pon(esfera, junta(marcas), new MeshStandardMaterial({ color: 0xc9c8bd, roughness: 0.6 })).position.z = -ze[0] + 0.006;
+  pon(esfera, junta(marcas), new MeshStandardMaterial({ color: 0xc9c8bd, roughness: 0.6, ...ENCIMA })).position.z = -ze[0] + 0.006;
 
   // ---- ventana: marco plano y un embudo que baja hasta los discos
   const [zv0, zv1] = par(v.z.valor), marco = redondeado(vx0, -va, vx1, va, eF) as Shape, zc = zv0 + v.bisel.valor;

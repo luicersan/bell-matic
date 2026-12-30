@@ -52,7 +52,7 @@ function arranca(): void {
   const modelo = crearModelo(datos), exterior = crearExterior(datos, modelo), aspecto = new Aspecto(datos, modelo, exterior), sonido = new Sonido(datos);
   escena.add(modelo.raiz); sim.ponerCalendario(1, 3); aspecto.exteriorVisible(); exterior.segundero.visible = false; // como en la foto: miércoles 1
 
-  const camara = new PerspectiveCamera(28, 1, 0.5, 400), orbita = new OrbitControls(camara, lienzo), vuelo = new Vuelo(camara, orbita);
+  const camara = new PerspectiveCamera(28, 1, 1, 400), orbita = new OrbitControls(camara, lienzo), vuelo = new Vuelo(camara, orbita);
   orbita.enableDamping = true; orbita.minDistance = 6; orbita.maxDistance = 260; orbita.zoomToCursor = true;
   let foto: OrthographicCamera | undefined, lado: Lado = 'puentes', panel: string | undefined;
 
