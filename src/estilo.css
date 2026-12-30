@@ -1,7 +1,7 @@
 /* Una lámina técnica: papel gris, tinta y, en rojo, solo la alarma. Lo elegido se reconoce por la tinta, sin barras ni marcos. */
 :root {
   color-scheme: light; --papel: #d3d4cf; --sombra: #c2c4bd; --tinta: #1b1c19; --gris: #52544d; --rojo: #a31b29;
-  --margen: 28px; --lado: 332px; --cabeza: 104px;
+  --margen: 28px; --lado: 346px; --cabeza: 104px;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -21,7 +21,7 @@ progress { width: 220px; height: 3px; appearance: none; border: 0; background: v
 #cabecera { position: fixed; z-index: 3; top: 0; left: 0; right: 0; padding: var(--margen) var(--margen) 0; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
 h1 { font-size: 14px; font-weight: 400; line-height: 1.3; } #rotulo { display: block; width: 190px; margin-bottom: 7px; fill: var(--tinta); }
 #reloj { display: grid; justify-items: end; gap: 2px; } #reloj p { display: grid; justify-items: end; }
-#hora { font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; } #fecha { font-size: 14px; margin-top: 5px; }
+#hora { font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; } #fecha { font-size: 14px; margin-top: 5px; white-space: nowrap; }
 #sonido { pointer-events: auto; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; background: none; border: 0; font-size: 14px; }
 #sonido svg { width: 22px; fill: var(--tinta); } #sonido .ondas, #sonido .aspa { fill: none; stroke: var(--tinta); stroke-width: 1.8; } #sonido[aria-pressed="true"] .aspa, #sonido[aria-pressed="false"] .ondas { display: none; }
 
@@ -47,7 +47,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend, .campo { pa
 .grupo span, .grupo > button { display: grid; place-items: center; min-height: 40px; padding: 0 9px; border: 0; background: var(--sombra); line-height: 1.2; text-align: center; }
 .grupo label:hover span, .grupo > button:hover:not(:disabled) { background: #b4b7ae; }
 .grupo input:checked + span { background: var(--tinta); color: var(--papel); } .grupo input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; z-index: 1; }
-#color span { padding: 0 5px; font-size: 14px; }
+#color span { padding: 0 3px; font-size: 14px; }
 .campo { display: flex; align-items: center; gap: 8px; margin: 0; } .campo.ancho { display: grid; gap: 4px; }
 input[type="time"], input[type="search"] { min-height: 44px; width: 100%; padding: 0 10px; background: #e4e5e1; border: 0; font-size: 16px; appearance: none; }
 input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--tinta); margin: 0; flex: none; }
@@ -77,7 +77,7 @@ body.guiado #mesa, body.guiado #ficha { display: none; }
 @media (max-width: 760px) and (max-aspect-ratio: 5/4) {
   :root { --margen: 16px; }
   #cabecera { padding-top: calc(12px + env(safe-area-inset-top)); } #rotulo { width: 148px; } #hora { font-size: 28px; }
-  #reloj { position: relative; padding-left: 48px; } #sonido { position: absolute; left: 0; top: -9px; width: 44px; justify-content: center; } #sonido-texto { position: absolute; opacity: 0; } #sonido.espera #sonido-texto { opacity: 1; top: 60px; right: -100px; width: 140px; text-align: right; color: var(--gris); }
+  #reloj { position: relative; padding: 0 0 24px 48px; } #fecha { position: absolute; right: 0; top: 28px; width: max-content; max-width: 190px; white-space: normal; text-align: right; line-height: 1.25; } #sonido { position: absolute; left: 0; top: -9px; width: 44px; justify-content: center; } #sonido-texto { position: absolute; opacity: 0; } #sonido.espera #sonido-texto { opacity: 1; top: 60px; right: -100px; width: 140px; text-align: right; color: var(--gris); }
   /* Los nombres, en una fila al pie; lo abierto queda encima */
   #mesa { top: auto; right: 0; width: auto; max-height: 50dvh; padding: 0 0 env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, auto); grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
   .indice { grid-row: 2; width: auto; min-height: 56px; padding: 0 2px; font-size: 16px; text-align: center; } .indice:first-of-type { padding-left: 10px; } .indice:last-of-type { padding-right: 10px; }

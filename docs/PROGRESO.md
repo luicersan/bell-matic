@@ -4,7 +4,8 @@
 
 - **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez-2` congela `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts`. La anterior, `base-juez`, sigue en su sitio como historia.
 - **Fase 2: construida.** Están las nueve funciones de `SPEC.md`, más la esfera, las agujas, el anillo y la caja.
-- **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2».
+- **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2». Luis probó el visor en su iPhone y pidió cambios: ver «Lo que pidió Luis tras probarlo».
+- **Falta una etiqueta.** Rehacer la esfera cambió `datos/exterior.json`. Hasta que Luis apruebe `base-juez-3`, el juez da 64 bien y 1 FALLA, la de integridad, y sale con código 1. `npm run errores` no se ha repetido desde entonces.
 - **Sin publicar y sin subir a ningún sitio.** Luis quiere revisarlo antes. Todos los commits son locales.
 
 ### Órdenes
@@ -34,7 +35,9 @@ Se hizo en este equipo, sin contenedor ni máquina virtual, con permiso de Luis 
 | `src/mecanismos.ts` | Curvas de las levas, calculadas empujando contorno contra contorno: dedo y trinquete de fecha, estrella del día, corrector, trinquete y excéntrica del rotor |
 | `src/modelo.ts` | Coloca las piezas según el estado |
 | `src/paquete.ts` | Guarda la geometría ya calculada en `modelo.bin`, al compilar. El navegador no recorta la platina: abre en 1,2 s en este equipo, cuando antes tardaba unos 4 s |
-| `src/exterior.ts` | Esfera, agujas, anillo y caja, desde `datos/exterior.json` |
+| `src/esfera.ts` | La cara: esfera cepillada, rótulos, índices, escala, ventana, agujas y aro, desde `datos/exterior.json` |
+| `src/exterior.ts` | Rótulos de los discos y caja, desde `datos/exterior.json` |
+| `herramientas/letras.py` | Contornos de las letras de la esfera, en mm. Los usa `genera-datos.py` |
 | `src/aspecto.ts`, `materiales.ts`, `luz.ts`, `camara.ts` | Capas, aislamiento, despiece, certeza, metales y cámara |
 | `src/recorridos.ts`, `ficha.ts`, `sonido.ts`, `main.ts` | Recorridos, fichas, timbre sintetizado e interfaz |
 
@@ -65,7 +68,7 @@ Ahora hay 128 referencias y 163 unidades. Ningún número de dientes cambió de 
 - **Muelles:** la espiral respira y el muelle de alarma se enrolla, pero los muelles de lámina están rígidos.
 - **El vaivén del rotor en la muñeca** (110° cada 2,6 s, sin descanso) es estimado. Llena el muelle en unos once minutos; en una muñeca real se tarda mucho más. El panel lo dice.
 - **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto, su caída y todo el tictac se hicieron sin poder oírlos: falta que Luis los escuche.
-- **iPhone:** solo se ha probado el tamaño de pantalla, en Chrome. Los 30 fps en un teléfono real están sin verificar.
+- **iPhone:** Luis lo abrió en el suyo antes de rehacer la esfera y la interfaz. No dijo nada de la fluidez. Los cambios posteriores solo se han probado en Chrome, con el tamaño y el toque de un iPhone 13.
 - **Segundero:** apagado de entrada y rotulado como inventado, porque al reloj de Luis le falta.
 
 ### Revisión
@@ -92,7 +95,7 @@ La hizo un agente que no había participado. Su informe está en `REVISION.md`, 
 
 De los leves, corregidos: vueltas del muelle real sacadas de los dientes, aviso de que el tictac es inventado, hora que ya no se anuncia cada segundo, «A fondo» como botón aparte y giro de la cámara con las flechas.
 
-Leves sin corregir: grabados del rotor y del puente del volante, pitón sin dibujar, número vecino que asoma en la ventana de fecha, aguja horaria que roza el marco de la ventana y valores sueltos en `src/sonido.ts`.
+Leves sin corregir: grabados del rotor y del puente del volante, pitón sin dibujar, número vecino que asoma en la ventana de fecha al inclinar el reloj y valores sueltos en `src/sonido.ts`.
 
 ### Segunda etiqueta, `base-juez-2`
 
@@ -104,6 +107,27 @@ Cuatro cambios en lo congelado, aprobados por Luis:
 4. **Juez.** Bloques nuevos «Corona y botón» y «Automático», choques con los mandos y con el rotor, orientación, visibilidad y certeza de `exterior.json`. Vigila también `tests/` y `vite.config.ts`. Hay ocho errores provocados más. No se tocó ninguna tolerancia anterior; hay dos nuevas, `orientacion` y `mandos`.
 
 Si se publicara este repositorio, y no solo `dist/`, saldrían también el correo de los commits y parte del número de serie del reloj, que está en `INVENTARIO.md`.
+
+### Lo que pidió Luis tras probarlo (30-12-2026)
+
+**Esfera.** Se enderezó `reloj-frontal.jpeg` con una homografía (error medio 1 px, 33,5 px/mm) y se midió otra vez. Lo que estaba mal y cómo está ahora:
+
+| Qué | Antes | Ahora |
+|---|---|---|
+| Letras | Helvetica del sistema | Contornos propios calcados de la foto: SEIKO de remates cuadrados y en relieve, BELL-MATIC cursiva ancha, 17 JEWELS fina y espaciada, JAPAN 4006 -7080T en arco |
+| Emblemas | No estaban | El de debajo de «17 JEWELS» y el pequeño entre las 12 y la 1 |
+| Índices | Bloques lisos de 1,0 mm | Dos carriles, barra central y hueco con pasta en la punta; 1,13 mm, y 1,77 el de las 12 |
+| Textura | Color liso | Cepillado de las 12 a las 6. Como en los vídeos 1 y 2, pasa de casi negra a plateada al inclinarla |
+| Aro oscuro | 60 marcas de minutos | 72 marcas, una cada 5°: es la escala de la alarma, diez minutos por marca y media hora las gruesas |
+| Aro de la alarma | 180 estrías finas | 120 ± 2 dientes anchos, de moneda, y la marca roja encastrada con su triángulo |
+| Agujas | Planas; la de horas medía 1,1 mm de ancho | Dos vertientes y ranura con pasta; 1,44 mm la de horas. Más altas: ya no rozan el marco |
+| Ventana | Hueco recto con una barra | Embudo inclinado; la división es el borde del disco del día |
+
+Son estimados los colores, las alturas, el relieve y la finura de las rayas. La foto no se usa como textura.
+
+**Sonido.** Ningún navegador deja sonar una página hasta que alguien la toca, y además el visor arrancaba en silencio. Ahora el tictac empieza con el primer toque, sea donde sea. Hay un botón siempre visible, y si se silencia lo recuerda. El tictac suena unas tres veces más fuerte.
+
+**Interfaz.** Rehecha: fondo gris claro, tinta negra, sin tarjetas, bordes ni dorados. El rojo queda para la alarma. La cabecera usa las letras de la esfera. Los apartados son un índice que se abre en su sitio y, en el teléfono, una fila de palabras al pie; lo elegido se distingue solo por la tinta. El reloj se aleja solo al abrir un panel, para que quepa entero.
 
 ## Repositorio
 
@@ -302,9 +326,10 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 
 ## Pendiente de Luis
 
-1. Revisar el visor y decidir si se publica y dónde.
-2. Escuchar el timbre y el tictac, y compararlos con su reloj.
-3. Abrirlo en su iPhone y mirar si va fluido.
+1. Aprobar o no la etiqueta `base-juez-3`.
+2. Ver en su iPhone la esfera y la interfaz nuevas, y decir si va fluido.
+3. Escuchar el timbre y el tictac, y compararlos con su reloj.
+4. Decidir si se publica y dónde.
 
 ## Intentado sin éxito
 
