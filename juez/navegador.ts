@@ -77,7 +77,7 @@ export async function calidad(cap: Promise<Captura>): Promise<Resultado[]> {
 }
 
 /** La versión congelada, y lo que no puede cambiar desde ella. vite.config.ts decide qué pruebas se ejecutan. */
-const ETIQUETA = 'base-juez-2', VIGILADO = ['datos', 'juez', 'tests', 'tsconfig.json', 'vite.config.ts'];
+const ETIQUETA = 'base-juez-3', VIGILADO = ['datos', 'juez', 'tests', 'tsconfig.json', 'vite.config.ts'];
 export async function integridad(): Promise<Resultado[]> {
   const a = new Acta('Integridad'), nombre = `Datos, juez y pruebas sin cambios desde ${ETIQUETA}`;
   try { await corre('git', ['rev-parse', '--verify', `refs/tags/${ETIQUETA}`]); } catch { a.pendiente(nombre, 'la etiqueta aún no existe'); return a.filas; }

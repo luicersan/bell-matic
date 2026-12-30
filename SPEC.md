@@ -1,6 +1,6 @@
 # Especificación
 
-Estado: cerrada. Luis aprobó los dientes y las tolerancias, y después cuatro cambios más. Todo queda congelado con la etiqueta `base-juez-2`, que sustituye a `base-juez`.
+Estado: cerrada. Luis aprobó los dientes y las tolerancias, después cuatro cambios más y, por último, la esfera y la caja nuevas. Todo queda congelado con la etiqueta `base-juez-3`, que sustituye a las dos anteriores.
 
 ## Objetivo
 
@@ -57,7 +57,7 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 |---|---|
 | Relaciones | Minutos:horas 12:1, segundos:minutos 60:1 y 19.800 alternancias por hora, calculadas con los dientes de `datos/` |
 | Engranes | Cada pareja comparte módulo, y la distancia entre ejes coincide con sus radios primitivos |
-| Choques | Ninguna pieza atraviesa a otra durante una hora completa, el disparo de la alarma el cambio de fecha, los movimientos de la corona y el botón ni una vuelta del rotor. Los contactos previstos se declaran uno a uno, con motivo |
+| Choques | Ninguna pieza atraviesa a otra durante una hora completa, el disparo de la alarma, el cambio de fecha, los movimientos de la corona y el botón ni una vuelta del rotor. Los contactos previstos se declaran uno a uno, con motivo |
 | Límites | Todo cabe en 31,2 mm de diámetro y 7,15 mm de altura. No cuentan la esfera, las agujas, el anillo de alarma visible, la tija, el botón ni los retenes: cada excepción se declara en `datos/` |
 | Alarma | Salta a la hora ajustada con ±5 minutos como máximo, no salta desactivada ni sin cuerda, y se agota en unos 10 s |
 | Calendario | Día y fecha cambian una vez cada 24 horas |
@@ -68,7 +68,7 @@ La certeza se asigna a cada dato, no a la pieza: una rueda puede tener los dient
 | Certeza | Ningún dato sin nivel ni fuente. Dientes medidos según la regla de las dos fotos. Una posición por unidad |
 | Parecido | Capturas desde los mismos ángulos que las fotos, con las posiciones de los ejes dentro de la tolerancia |
 | Calidad | Tests, tipos y compilación correctos, sin errores en la consola |
-| Integridad | `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts` no cambian desde la etiqueta `base-juez-2` |
+| Integridad | `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts` no cambian desde la etiqueta `base-juez-3` |
 
 Cada prueba da «ok», «FALLA» o «pendiente». Lo pendiente cuenta como no superado: el juez solo termina con código 0 cuando no queda nada pendiente.
 
@@ -99,7 +99,7 @@ Están en `juez/tolerancias.json`, con el motivo de cada una. Las principales:
 | Salto de fecha y día | ±1 h |
 | Ejes frente a las fotos | 0,35 mm |
 
-Después de la etiqueta `base-juez-2`, `datos/`, `juez/` y `tests/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
+Después de la etiqueta `base-juez-3`, `datos/`, `juez/` y `tests/` no se modifican: el juez lo comprueba con git. Si un dato resulta erróneo, se anota en `docs/PROGRESO.md` y se continúa con otra cosa.
 
 El juez no mide si queda bonito. Eso lo valoro yo con las capturas.
 

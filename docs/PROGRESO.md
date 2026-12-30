@@ -2,11 +2,12 @@
 
 ## Estado
 
-- **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez-2` congela `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts`. La anterior, `base-juez`, sigue en su sitio como historia.
+- **Fases 0 y 1: terminadas.** Luis dio por buenos los dientes y las tolerancias. La etiqueta `base-juez-3` congela `datos/`, `juez/`, `tests/`, `tsconfig.json` y `vite.config.ts`. Las anteriores, `base-juez` y `base-juez-2`, siguen en su sitio como historia.
 - **Fase 2: construida.** Están las nueve funciones de `SPEC.md`, más la esfera, las agujas, el anillo y la caja.
 - **Fase 3 (revisión):** ver «Revisión», al final de «Fase 2». Luis probó el visor en su iPhone y pidió cambios: ver «Lo que pidió Luis tras probarlo».
-- **Falta una etiqueta.** Rehacer la esfera cambió `datos/exterior.json`. Hasta que Luis apruebe `base-juez-3`, el juez da 64 bien y 1 FALLA, la de integridad, y sale con código 1. `npm run errores` no se ha repetido desde entonces.
-- **Sin publicar y sin subir a ningún sitio.** Luis quiere revisarlo antes. Todos los commits son locales.
+- **El juez pasa entero:** 65 bien, 0 fallos, código 0. La etiqueta `base-juez-3`, aprobada por Luis el 30-12-2026, recoge la esfera y la caja nuevas; no cambia ninguna tolerancia. `npm run errores` se repitió ese día con la caja nueva, antes de la etiqueta: base limpia y 25 de 25 detectados en 512 s.
+- **Todo está confirmado en `master`.** Los commits son locales.
+- **Sin subir.** No hay repositorio remoto. Lo que falta está en «Pasos para publicar».
 
 ### Órdenes
 
@@ -15,7 +16,7 @@
 | `npm run dev` | Abrir el visor |
 | `npm run build` | Generar el sitio en `dist/` |
 | `npm run juez` | Juez completo, unos tres minutos |
-| `npm run errores` | Comprobar que el juez detecta 25 errores provocados, unos siete minutos |
+| `npm run errores` | Comprobar que el juez detecta 25 errores provocados, unos nueve minutos |
 | `npm test` | Pruebas de la simulación, los sólidos y el paquete |
 | `npx tsx herramientas/choques.ts` | Choques con todo en reposo |
 | `npx tsx herramientas/barridos.ts` | Choques mientras se mueven los mandos, la alarma, el calendario y el rotor |
@@ -36,8 +37,9 @@ Se hizo en este equipo, sin contenedor ni máquina virtual, con permiso de Luis 
 | `src/modelo.ts` | Coloca las piezas según el estado |
 | `src/paquete.ts` | Guarda la geometría ya calculada en `modelo.bin`, al compilar. El navegador no recorta la platina: abre en 1,2 s en este equipo, cuando antes tardaba unos 4 s |
 | `src/esfera.ts` | La cara: esfera cepillada, rótulos, índices, escala, ventana, agujas y aro, desde `datos/exterior.json` |
-| `src/exterior.ts` | Rótulos de los discos y caja, desde `datos/exterior.json` |
-| `herramientas/letras.py` | Contornos de las letras de la esfera, en mm. Los usa `genera-datos.py` |
+| `src/caja.ts` | La caja: cuerpo con asas, bisel, cristal, fondo grabado, corona y botón, desde `datos/exterior.json` |
+| `src/exterior.ts` | Rótulos de los discos, y une cara y caja con la simulación |
+| `herramientas/letras.py` | Contornos de las letras de la esfera y del fondo, en mm. Los usa `genera-datos.py` |
 | `src/aspecto.ts`, `materiales.ts`, `luz.ts`, `camara.ts` | Capas, aislamiento, despiece, certeza, metales y cámara |
 | `src/recorridos.ts`, `ficha.ts`, `sonido.ts`, `main.ts` | Recorridos, fichas, timbre sintetizado e interfaz |
 
@@ -67,13 +69,13 @@ Ahora hay 128 referencias y 163 unidades. Ningún número de dientes cambió de 
 - **Un choque leve:** al dar cuerda a la alarma, la rueda intermedia entra hasta 0,05 mm en la rueda de alarma en dos posturas de paso (el límite entre dientes es 0,03). No se nota a la vista.
 - **Muelles:** la espiral respira y el muelle de alarma se enrolla, pero los muelles de lámina están rígidos.
 - **El vaivén del rotor en la muñeca** (110° cada 2,6 s, sin descanso) es estimado. Llena el muelle en unos once minutos; en una muñeca real se tarda mucho más. El panel lo dice.
-- **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto, su caída y todo el tictac se hicieron sin poder oírlos: falta que Luis los escuche.
-- **iPhone:** Luis lo abrió en el suyo antes de rehacer la esfera y la interfaz. No dijo nada de la fluidez. Los cambios posteriores solo se han probado en Chrome, con el tamaño y el toque de un iPhone 13.
+- **Sonido:** los cuatro tonos y la cadencia están medidos en el vídeo 3. Su reparto y su caída son inventados. El tictac imita una grabación de Luis (ver «Segunda ronda»). Falta que Luis los escuche.
+- **iPhone:** Luis lo abrió en el suyo antes de rehacer la esfera y la interfaz. No dijo nada de la fluidez. El 30-12-2026 vio en él la caja nueva y solo pidió cambiar tres textos. No dijo nada de la fluidez ni del sonido. Lo demás se ha probado en Chrome, con el tamaño y el toque de un iPhone 17, no en Safari.
 - **Segundero:** apagado de entrada y rotulado como inventado, porque al reloj de Luis le falta.
 
 ### Revisión
 
-La hizo un agente que no había participado. Su informe está en `REVISION.md`, sin retocar: describe el visor antes de estas correcciones.
+La hizo un agente que no había participado. Su informe está en `REVISION.md`, sin más retoques que quitar dos datos personales y actualizar el identificador de un commit: describe el visor antes de estas correcciones.
 
 | Hallazgo | Qué se hizo |
 |---|---|
@@ -106,7 +108,7 @@ Cuatro cambios en lo congelado, aprobados por Luis:
 3. **Carga del rotor.** Desaparece el dato 0,0033. Una vuelta del rochete enrolla lo que el barrilete suelta en una de las suyas, así que la carga sale de los dientes: 6 vueltas para 42 h, y 0,0030 por vuelta del rotor. Las 8 vueltas de la guía no lo contradicen: son con el muelle suelto del todo, y un reloj parado conserva parte. Usar 8 para las 42 h habría creado o perdido vueltas. **El llenado apenas se alarga**, de 9,6 a 10,6 minutos: es rápido porque el vaivén no descansa, no por la carga de cada vuelta.
 4. **Juez.** Bloques nuevos «Corona y botón» y «Automático», choques con los mandos y con el rotor, orientación, visibilidad y certeza de `exterior.json`. Vigila también `tests/` y `vite.config.ts`. Hay ocho errores provocados más. No se tocó ninguna tolerancia anterior; hay dos nuevas, `orientacion` y `mandos`.
 
-Si se publicara este repositorio, y no solo `dist/`, saldrían también el correo de los commits y parte del número de serie del reloj, que está en `INVENTARIO.md`.
+Para publicar el repositorio, ver «Preparado para hacerse público».
 
 ### Lo que pidió Luis tras probarlo (30-12-2026)
 
@@ -115,7 +117,7 @@ Si se publicara este repositorio, y no solo `dist/`, saldrían también el corre
 | Qué | Antes | Ahora |
 |---|---|---|
 | Letras | Helvetica del sistema | Contornos propios calcados de la foto: SEIKO de remates cuadrados y en relieve, BELL-MATIC cursiva ancha, 17 JEWELS fina y espaciada, JAPAN 4006 -7080T en arco |
-| Emblemas | No estaban | El de debajo de «17 JEWELS» y el pequeño entre las 12 y la 1 |
+| Emblemas | No estaban | El de debajo de «17 JEWELS». El pequeño entre las 12 y la 1 era suciedad: Luis lo comprobó en su reloj y se quitó |
 | Índices | Bloques lisos de 1,0 mm | Dos carriles, barra central y hueco con pasta en la punta; 1,13 mm, y 1,77 el de las 12 |
 | Textura | Color liso | Cepillado de las 12 a las 6. Como en los vídeos 1 y 2, pasa de casi negra a plateada al inclinarla |
 | Aro oscuro | 60 marcas de minutos | 72 marcas, una cada 5°: es la escala de la alarma, diez minutos por marca y media hora las gruesas |
@@ -125,9 +127,52 @@ Si se publicara este repositorio, y no solo `dist/`, saldrían también el corre
 
 Son estimados los colores, las alturas, el relieve y la finura de las rayas. La foto no se usa como textura.
 
-**Sonido.** Ningún navegador deja sonar una página hasta que alguien la toca, y además el visor arrancaba en silencio. Ahora el tictac empieza con el primer toque, sea donde sea. Hay un botón siempre visible, y si se silencia lo recuerda. El tictac suena unas tres veces más fuerte.
+**Sonido.** Ningún navegador deja sonar una página hasta que alguien la toca, y además el visor arrancaba en silencio. Ahora el tictac empieza con el primer toque, sea donde sea. Hay un botón siempre visible, y si se silencia lo recuerda.
 
 **Interfaz.** Rehecha: fondo gris claro, tinta negra, sin tarjetas, bordes ni dorados. El rojo queda para la alarma. La cabecera usa las letras de la esfera. Los apartados son un índice que se abre en su sitio y, en el teléfono, una fila de palabras al pie; lo elegido se distingue solo por la tinta. El reloj se aleja solo al abrir un panel, para que quepa entero.
+
+### Segunda ronda de Luis (30-12-2026): caja, cristal y tictac
+
+Con cuatro fotos nuevas y una grabación (ver `INVENTARIO.md`). La interfaz le gusta: solo se han tocado textos. Tras ver la caja en su iPhone pidió acortar las notas de «Marcha» y «Vista» y quitar la del sonido en «Mandos». Que el timbre y el tictac son sintetizados lo dice el `README.md`.
+
+| Qué | Cómo está ahora |
+|---|---|
+| Cuerpo | Cada costado tiene dos caras separadas por una arista que llega a la punta de las asas. Las asas caen hacia el fondo. Antes era una silueta plana extruida |
+| Bisel y cristal | Aro escalonado y cristal con canto vertical y cúpula. Solo suma reflejos: no tapa la esfera ni obliga a dibujar la escena dos veces. No deforma lo que hay detrás, y el de verdad sí lo hace un poco en el borde |
+| Fondo | Aro con seis muescas, escalón, círculos y rótulos en hueco. **Sin el número de serie**, que es de un reloj concreto, y sin la última cifra de «4006-700?», que está gastada |
+| Corona | Unas 24 estrías anchas y tapa abombada. Sale y gira con la tija |
+| Botón de las 2 | Tapa, ranura, cuello y anillo. Se mueve con el mando: fuera, dentro y a fondo |
+| Tictac | Chasquido de 8 a 14 kHz con un roce 16 ms antes y un golpe de cada dos más flojo, como en la grabación. El pico queda unas nueve veces por debajo del anterior |
+
+**Cómo se midió.** Contorno: foto frontal enderezada. Fondo: foto trasera enderezada con las seis muescas (error máximo 3,5 px). Alturas: fotos de los costados, corregidas con la inclinación y comparadas con capturas del modelo; margen de medio milímetro. Grueso total: unos 13,3 mm; un anuncio de una referencia hermana da unos 13.
+
+**Cristal original.** No hay fuente de esta referencia. Luis dice que el suyo es acrílico, y así se anuncian la 4006-7002 y la 4006-7012: consta como «deducido».
+
+**No salió bien a la primera:** dar un volumen fijo al tictac con fases al azar, que lo hacía sonar hasta 15 dB distinto en cada carga. Ahora las fases son fijas.
+
+**Para comparar otra vez:** `npx tsx trabajo/fase3/banco-foto.ts` dibuja la caja desde los ángulos de las fotos, y `trabajo/fase3/hoja.py` las pone al lado (`trabajo/` no está en git).
+
+## Preparado para hacerse público (30-12-2026)
+
+Luis quiere publicar el repositorio y ha aprobado estos cambios. **Todavía no se ha subido nada.**
+
+- **Historial reescrito en local, dos veces.** Primero se quitaron de `INVENTARIO.md` las cifras del número de serie, salvo las dos primeras, y de `REVISION.md` la mención a un programa del equipo. Después se quitaron esas dos. Los commits conservan fecha, autor y mensaje, pero tienen otros identificadores. Las etiquetas `base-juez` y `base-juez-2` apuntan a los nuevos.
+- **Copias de antes de cada reescritura** en `trabajo/copia-antes-de-publicar/`, que no está en git. No deben subirse.
+- **`README.md`**, con aviso de que no hay relación con Seiko, y **`LICENSE`** MIT para el código.
+- **`public/licencias.txt`** lleva a la web los textos de licencia de three.js, three-mesh-bvh y clipper2-ts. Hay que rehacerlo si se actualiza alguna.
+- **`.github/workflows/web.yml`** pasa las pruebas, compila y publica en GitHub Pages con cada subida a `master`. Usa Node 24; en este equipo hay Node 18. No se ha ejecutado nunca en GitHub. No pasa el juez, que necesita Chrome y tarda unos tres minutos.
+- **El correo de los commits** se verá: a Luis no le importa.
+
+### Pasos para publicar
+
+Falta el permiso de Luis para subir. Después:
+
+1. Crear el repositorio público, sin archivos iniciales.
+2. Subir solo `master` y las tres etiquetas `base-juez…`. Nunca `git push --mirror`.
+3. Activar Pages con origen «GitHub Actions». La primera ejecución fallará si aún no estaba activado: basta con repetirla.
+4. Abrir la web publicada, también en el iPhone, y poner su dirección en el `README.md`.
+
+**No bloquea:** `npm audit` da tres avisos, dos de ellos críticos, en Vitest y en dos dependencias suyas. Solo se usan para las pruebas: en lo que llega a la web no hay ninguno. El arreglo que propone `npm audit fix --force` baja Vitest a la versión 2; no se ha aplicado.
 
 ## Repositorio
 
@@ -257,7 +302,7 @@ Siguen como «estimado». Ninguno altera la hora, la fecha ni la hora de la alar
 
 ## Prueba de medición
 
-Métodos: **A**, periodicidad del borde desenrollado (FFT); **B**, detección diente a diente; **C**, vueltas de fase; y revisión a ojo de las tiras. Código: `trabajo/medicion/dientes.py`.
+Métodos: **A**, periodicidad del borde desenrollado (FFT); **B**, detección diente a diente; **C**, vueltas de fase; y revisión a ojo de las tiras. Código: `herramientas/medicion/dientes.py`.
 
 | Rueda | A | B | C | A ojo | Resultado |
 |---|---|---|---|---|---|
@@ -326,13 +371,13 @@ Pidió avanzar en su ausencia. Puede revertir cualquiera antes de crear la etiqu
 
 ## Pendiente de Luis
 
-1. Aprobar o no la etiqueta `base-juez-3`.
-2. Ver en su iPhone la esfera y la interfaz nuevas, y decir si va fluido.
+1. Dar permiso para crear el repositorio, subirlo y publicar la web.
+2. Decir si en su iPhone va fluido.
 3. Escuchar el timbre y el tictac, y compararlos con su reloj.
-4. Decidir si se publica y dónde.
 
 ## Intentado sin éxito
 
+- Compilar con el servidor de `dist/` abierto: a veces Windows no deja reemplazar `modelo.bin` (error EPERM) y `dist/` queda a medias. Se arregla parando el servidor, compilando y abriéndolo otra vez.
 - Tictac en los vídeos 1 y 2: no aparece.
 - Dientes de la rueda de centro: tapada en las macros e ilegible en el catálogo.
 - Dientes publicados de este calibre: ninguno encontrado.
