@@ -9,7 +9,7 @@ import { type Region, trozos, une } from './poligonos';
  */
 export const VUELTA = 2 * Math.PI, RAD = Math.PI / 180;
 export const plata = new MeshStandardMaterial({ color: 0xf4f1e4, metalness: 0.6, roughness: 0.3 });
-const cepillada = new MeshStandardMaterial({ color: 0xf0ecdc, metalness: 0.55, roughness: 0.42 }), pasta = new MeshStandardMaterial({ color: 0x9d9882, metalness: 0, roughness: 0.95 }), tinta = new MeshStandardMaterial({ color: 0xe9e7dc, metalness: 0, roughness: 0.7 });
+const cepillada = new MeshStandardMaterial({ color: 0xf0ecdc, metalness: 0.55, roughness: 0.42 }), pasta = new MeshStandardMaterial({ color: 0x9d9882, metalness: 0, roughness: 0.95 }), filete = new MeshStandardMaterial({ color: 0x3d3b30, metalness: 0.2, roughness: 0.8 }), tinta = new MeshStandardMaterial({ color: 0xe9e7dc, metalness: 0, roughness: 0.7 });
 type Par = [number, number];
 const par = (v: number[]): Par => [v[0] ?? 0, v[1] ?? 0];
 
@@ -55,8 +55,8 @@ float rayas(vec2 p, float n, float largo) {
   float a = mix(azar2(vec2(i, v.x)), azar2(vec2(i, v.x + 1.0)), w.x), b = mix(azar2(vec2(i + 1.0, v.y)), azar2(vec2(i + 1.0, v.y + 1.0)), w.y);
   return (mix(a, b, f) - 0.5) * nitidez;
 }`).replace('#include <color_fragment>', `#include <color_fragment>
-float raya = rayas(vLocal.xy, ${gruesas.toFixed(1)}, 9.0) * 0.55 + rayas(vLocal.xy, ${finas.toFixed(1)}, 5.0) * 0.9 + rayas(vLocal.xy, ${(gruesas / 4).toFixed(1)}, 14.0) * 0.12;
-diffuseColor.rgb *= 1.0 + raya * ${(cambio * 4).toFixed(3)};`)
+float raya = rayas(vLocal.xy, ${gruesas.toFixed(1)}, 9.0) * 0.32 + rayas(vLocal.xy, ${finas.toFixed(1)}, 5.0) * 0.8 + rayas(vLocal.xy, ${(gruesas / 4).toFixed(1)}, 14.0) * 0.12;
+diffuseColor.rgb *= 1.0 + raya * ${(cambio * 3).toFixed(3)};`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
 roughnessFactor = clamp(roughnessFactor + raya * ${cambio.toFixed(3)}, 0.1, 1.0);`);
   };
@@ -79,7 +79,8 @@ export function crearCara(): Cara {
   const [sx = 0, sy = 0, borroso = 0, fuerza = 0] = mn.sombra.valor;
 
   // ---- esfera
-  const [hx0, hx1] = par(v.hueco.valor), hv = v.altoHueco.valor / 2, [eF, eD] = par(v.esquina.valor), plano = corona(R, x.esfera.agujero.valor); plano.holes.push(redondeado(hx0, -hv, hx1, hv, eD, new Path()));
+  const [hx0, hx1] = par(v.hueco.valor), hv = v.altoHueco.valor / 2, [eF, eD] = par(v.esquina.valor), plano = corona(R, x.esfera.agujero.valor); const [vx0, vx1] = par(v.x.valor), va = v.alto.valor / 2, k = v.canto.valor, ix0 = vx0 + k, ix1 = vx1 - k, iy = va - k;
+  plano.holes.push(redondeado(ix0 - 0.05, -iy - 0.05, ix1 + 0.05, iy + 0.05, eD, new Path())); // el embudo de la ventana pasa por dentro
   pon(esfera, extruye(plano, zE), metalDeEsfera());
 
   // ---- lo impreso: planos finos, nítidos a cualquier distancia
@@ -113,7 +114,7 @@ export function crearCara(): Cara {
   pon(esfera, junta(marcas), new MeshStandardMaterial({ color: 0xc9c8bd, roughness: 0.6 })).position.z = -ze[0] + 0.006;
 
   // ---- ventana: marco plano y un embudo que baja hasta los discos
-  const [vx0, vx1] = par(v.x.valor), va = v.alto.valor / 2, [zv0, zv1] = par(v.z.valor), k = v.canto.valor, marco = redondeado(vx0, -va, vx1, va, eF) as Shape, ix0 = vx0 + k, ix1 = vx1 - k, iy = va - k, zc = zv0 + v.bisel.valor;
+  const [zv0, zv1] = par(v.z.valor), marco = redondeado(vx0, -va, vx1, va, eF) as Shape, zc = zv0 + v.bisel.valor;
   marco.holes.push(new Path([new Vector2(ix0, -iy), new Vector2(ix0, iy), new Vector2(ix1, iy), new Vector2(ix1, -iy)])); pon(esfera, extruye(marco, [zv0, zE[0]], v.bisel.valor), plata);
   const F: [number, number, number][] = [[ix0, -iy, zc], [ix1, -iy, zc], [ix1, iy, zc], [ix0, iy, zc]], H: [number, number, number][] = [[hx0, -hv, zv1], [hx1, -hv, zv1], [hx1, hv, zv1], [hx0, hv, zv1]];
   pon(esfera, facetas([0, 1, 2, 3].map((i) => { const j = (i + 1) % 4; return [F[i], F[j], H[j], H[i]] as [number, number, number][]; })), cepillada);
@@ -128,7 +129,7 @@ export function crearCara(): Cara {
   const manecilla = (q: Q): { g: Group; s: Mesh } => {
     const g = new Group(), [u0, u1] = par(q.z.valor), caida = mn.caida.valor, medias = [1, -1].map((s) => { const b = extruye(new Shape(silueta(q, s).map(([a, c]) => new Vector2(a, c))), [u0, u1]), f = b.getAttribute('position'); for (let i = 0; i < f.count; i++) if (f.getZ(i) > -(u0 + u1) / 2) f.setZ(i, f.getZ(i) - caida * Math.abs(f.getX(i)) / (q.ancho.valor / 2)); return b; });
     const m = junta(medias); m.computeVertexNormals(); pon(g, m, plata); pon(g, extruye(corona(q.cubo.valor, mn.eje.valor), [u0 + caida * 0.6, u1 + 0.02], 0.03), plata);
-    if (q.luz) { const [l0, l1] = par(q.luz.valor), w = (q.anchoLuz?.valor ?? 0) / 2; pon(g, new ShapeGeometry(rect(-w, l0, w, l1)).translate(0, 0, -u0 - mn.hondo.valor - caida * 0.4), pasta); }
+    if (q.luz) { const [l0, l1] = par(q.luz.valor), w = (q.anchoLuz?.valor ?? 0) / 2; const zp = -u0 - mn.hondo.valor - caida * 0.4; pon(g, new ShapeGeometry(rect(-w, l0, w, l1)).translate(0, 0, zp - 0.01), filete); pon(g, new ShapeGeometry(rect(-w + mn.filete.valor, l0 + mn.filete.valor, w - mn.filete.valor, l1 - mn.filete.valor)).translate(0, 0, zp), pasta); }
     const s = sombra(13, 512, borroso, fuerza, (c) => { const a = q.ancho.valor / 2; c.fillRect(-a, -q.cola.valor, 2 * a, q.largo.valor + q.cola.valor); c.beginPath(); c.arc(0, 0, q.cubo.valor, 0, VUELTA); c.fill(); }); return { g, s };
   };
   const h = manecilla(mn.hora), m = manecilla(mn.minuto), segundero = new Group(), aro = new Group(), [aF = 0, aD = 0, aP = 0] = mn.centro.valor, zm = par(mn.minuto.z.valor)[0]; segundero.add(...manecilla(mn.segundo).g.children);
@@ -139,7 +140,8 @@ export function crearCara(): Cara {
 
   // ---- aro de la alarma: franja inclinada con dientes de moneda y la marca roja encastrada
   const [a0, a1] = par(ar.estriado.valor), za = par(ar.z.valor), baja = ar.inclinacion.valor, hondo = ar.hondo.valor, N = ar.estrias.valor, arriba = (r: number): number => za[0] + baja * (a1 - r) / (a1 - a0), dientes: [number, number, number][][] = [];
-  pon(aro, torno([[ar.interior.valor, za[1]], [ar.interior.valor, arriba(a0) + hondo], [a0, arriba(a0) + hondo], [a1, arriba(a1) + hondo * 0.8], [a1, za[0] + 0.05], [ar.exterior.valor, za[0] + 0.05], [ar.exterior.valor, za[1]]]), new MeshStandardMaterial({ color: new Color(ar.fondo.valor), metalness: 0.7, roughness: 0.45 }));
+  const canto = za[0] + 0.05; pon(aro, torno([[ar.exterior.valor, canto], [ar.exterior.valor, za[1]], [ar.interior.valor, za[1]]]), plata);
+  pon(aro, torno([[ar.interior.valor, za[1]], [ar.interior.valor, arriba(a0) + hondo], [a0, arriba(a0) + hondo], [a1, arriba(a1) + hondo * 0.8], [a1, canto], [ar.exterior.valor, canto]]), new MeshStandardMaterial({ color: new Color(ar.fondo.valor), metalness: 0.7, roughness: 0.45 }));
   const [largo = 0, cw = 0, ch = 0] = ar.marca.valor, media = largo / 2 / a1, P = (r: number, a: number, z: number): [number, number, number] => [r * Math.sin(a), r * Math.cos(a), z];
   for (let i = 0; i < N; i++) {
     const a = VUELTA * (i + 0.5) / N, d = VUELTA / N * ar.diente.valor / 2; if (Math.min(a, VUELTA - a) < media + d) continue;

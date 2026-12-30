@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#15181c">
+  <meta name="theme-color" content="#d3d4cf">
   <meta name="description" content="El movimiento Seiko 4006A de 17 rubíes en 3D: se mueve, suena y se desmonta.">
   <title>Bell-Matic 3D</title>
   <link rel="icon" href="data:,">
@@ -14,20 +14,16 @@
   <div id="carga" role="status"><p>Montando el movimiento…</p><progress id="avance" max="1"></progress></div>
 
   <header id="cabecera">
-    <h1>Seiko 4006A <span>Bell-Matic, 17 rubíes</span></h1>
-    <p id="reloj"><span id="hora" role="timer" aria-label="Hora simulada">10:08:00</span><span id="fecha"></span></p>
+    <h1><svg id="rotulo" role="img" aria-label="Bell-Matic"></svg><span>Seiko 4006A, 17 rubíes</span></h1>
+    <div id="reloj">
+      <p><span id="hora" role="timer" aria-label="Hora simulada">10:08:00</span><span id="fecha"></span></p>
+      <button id="sonido" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="aspa" d="M16.5 9.5l5 5m0-5l-5 5"/></svg><span id="sonido-texto">Toca para oírlo</span></button>
+    </div>
   </header>
 
-  <div id="mesa">
-    <nav id="pestanas" aria-label="Paneles">
-      <button type="button" data-panel="marcha">Marcha</button>
-      <button type="button" data-panel="mandos">Mandos</button>
-      <button type="button" data-panel="vista">Vista</button>
-      <button type="button" data-panel="recorridos">Recorridos</button>
-      <button type="button" data-panel="piezas">Piezas</button>
-    </nav>
-
-    <section id="panel-marcha" class="panel" hidden>
+  <main id="mesa">
+    <button type="button" class="indice" data-panel="marcha" aria-expanded="false" aria-controls="panel-marcha">Marcha</button>
+    <section id="panel-marcha" class="panel" aria-label="Marcha" hidden>
       <div class="fila"><button id="marcha" type="button" class="principal">Pausa</button>
         <label class="campo">Hora <input id="pon-hora" type="time" value="10:08"></label></div>
       <fieldset class="grupo" id="velocidad"><legend>Velocidad</legend>
@@ -45,7 +41,8 @@
       <button id="rotor" type="button" disabled>Mantén pulsado para girar el rotor</button>
     </section>
 
-    <section id="panel-mandos" class="panel" hidden>
+    <button type="button" class="indice" data-panel="mandos" aria-expanded="false" aria-controls="panel-mandos">Mandos</button>
+    <section id="panel-mandos" class="panel" aria-label="Mandos" hidden>
       <fieldset class="grupo" id="boton"><legend>Botón de las 2</legend>
         <label><input type="radio" name="boton" value="fuera" checked><span>Fuera</span></label>
         <label><input type="radio" name="boton" value="dentro"><span>Dentro</span></label>
@@ -60,12 +57,12 @@
       <p id="corona-texto" class="tenue"></p>
       <div class="fila"><button id="gira-menos" type="button"></button><button id="gira-mas" type="button"></button></div>
       <div class="medidor"><span>Alarma a las <output id="alarma-hora"></output></span><meter id="alarma-cuerda" min="0" max="1" low="0.1" value="0"></meter><output id="alarma-texto"></output></div>
-      <div class="fila"><button id="prueba" type="button" class="principal">Hacerla sonar ahora</button>
-        <label class="interruptor"><input id="sonido" type="checkbox"> Sonido</label></div>
+      <div class="fila"><button id="prueba" type="button" class="alarma">Hacerla sonar ahora</button></div>
       <p class="tenue">Los tonos del timbre están medidos en un vídeo. El tictac es inventado.</p>
     </section>
 
-    <section id="panel-vista" class="panel" hidden>
+    <button type="button" class="indice" data-panel="vista" aria-expanded="false" aria-controls="panel-vista">Vista</button>
+    <section id="panel-vista" class="panel" aria-label="Vista" hidden>
       <fieldset class="grupo" id="lado"><legend>Mirar desde</legend>
         <button type="button" data-lado="esfera">La esfera</button><button type="button" data-lado="puentes">Los puentes</button><button type="button" data-lado="perfil">El perfil</button>
       </fieldset>
@@ -78,6 +75,7 @@
         <label><input type="radio" name="color" value="altura"><span>Altura</span></label>
       </fieldset>
       <ul id="leyenda" hidden></ul>
+      <p class="tenue">Reconstruido con la guía técnica y fotos. Las alturas y los detalles de las formas son estimados.</p>
       <fieldset class="lista"><legend>Alrededor del calibre</legend>
         <label><input id="ver-esfera" type="checkbox" checked> Esfera, agujas y anillo</label>
         <label><input id="ver-segundero" type="checkbox"> Segundero (inventado: al reloj real le falta)</label>
@@ -86,13 +84,15 @@
       <fieldset class="lista" id="capas"><legend>Capas</legend></fieldset>
     </section>
 
-    <section id="panel-recorridos" class="panel" hidden><ul id="recorridos"></ul></section>
+    <button type="button" class="indice" data-panel="recorridos" aria-expanded="false" aria-controls="panel-recorridos">Recorridos</button>
+    <section id="panel-recorridos" class="panel" aria-label="Recorridos" hidden><ul id="recorridos"></ul></section>
 
-    <section id="panel-piezas" class="panel" hidden>
+    <button type="button" class="indice" data-panel="piezas" aria-expanded="false" aria-controls="panel-piezas">Piezas</button>
+    <section id="panel-piezas" class="panel" aria-label="Piezas" hidden>
       <label class="campo ancho">Buscar por nombre o referencia <input id="busca" type="search" autocomplete="off"></label>
       <ul id="piezas"></ul>
     </section>
-  </div>
+  </main>
 
   <aside id="ficha" aria-live="polite" hidden>
     <button id="ficha-cierra" class="cierra" type="button" aria-label="Cerrar la ficha">×</button>
@@ -103,10 +103,8 @@
   <section id="guia" aria-live="polite" hidden>
     <button id="guia-cierra" class="cierra" type="button" aria-label="Salir del recorrido">×</button>
     <p id="guia-donde" class="tenue"></p><h2 id="guia-titulo"></h2><p id="guia-texto"></p>
-    <div class="fila mandos"><button id="guia-pausa" type="button">Pausa</button><label class="interruptor"><input id="guia-sonido" type="checkbox"> Sonido</label></div>
-    <div class="fila"><button id="guia-antes" type="button">Anterior</button><button id="guia-despues" type="button" class="principal">Siguiente</button></div>
+    <div class="fila"><button id="guia-pausa" type="button">Pausa</button><button id="guia-antes" type="button">Anterior</button><button id="guia-despues" type="button" class="principal">Siguiente</button></div>
   </section>
-  <footer>Reconstruido con la guía técnica y fotos. Las alturas y los detalles de las formas son estimados.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

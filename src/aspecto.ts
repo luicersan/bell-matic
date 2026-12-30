@@ -88,7 +88,7 @@ export class Aspecto {
       const fuera = this.ocultas.has(v.capa), sombra = this.solo !== undefined && !this.solo.has(v.p.ref); v.p.objeto.visible = !fuera || this.solo?.has(v.p.ref) === true;
       const c = this.criterio === 'metal' ? undefined : this.certeza(v.dato), gris = this.criterio === 'dientes' && !c;
       for (const { m, mat, color } of v.mallas) {
-        mat.color.copy(c ? new Color(CERTEZAS[c].color) : gris ? new Color(0x3a4048) : color); mat.metalness = this.criterio === 'metal' ? mat.userData.metalness ??= mat.metalness : ((mat.userData.metalness ??= mat.metalness), 0.15);
+        mat.color.copy(c ? new Color(CERTEZAS[c].color) : gris ? new Color(0xa3a59f) : color); mat.metalness = this.criterio === 'metal' ? mat.userData.metalness ??= mat.metalness : ((mat.userData.metalness ??= mat.metalness), 0.15);
         mat.emissive.copy(v.p.ref === this.elegida ? RESALTE : NADA);
         if (mat.transparent !== sombra) { mat.transparent = sombra; mat.needsUpdate = true; } mat.opacity = sombra ? 0.07 : 1; mat.depthWrite = !sombra; m.renderOrder = sombra ? 2 : 0; m.raycast = sombra ? () => undefined : Object.getPrototypeOf(m).raycast as Mesh['raycast'];
       }

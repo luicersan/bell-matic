@@ -11221,6 +11221,13 @@
    "fuente": "criterio",
    "nota": "Hondura de la pasta luminosa"
   },
+  "filete": {
+   "valor": 0.035,
+   "certeza": "medido",
+   "fuente": "frontal",
+   "margen": 0.02,
+   "nota": "Línea oscura alrededor de la pasta"
+  },
   "hora": {
    "cubo": {
     "valor": 1.18,
@@ -11497,7 +11504,7 @@
  },
  "dias": {
   "radio": {
-   "valor": 7.36,
+   "valor": 7.25,
    "certeza": "medido",
    "fuente": "frontal",
    "margen": 0.2
@@ -11509,7 +11516,7 @@
    "margen": 0.15
   },
   "ancho": {
-   "valor": 2.75,
+   "valor": 2.7,
    "certeza": "medido",
    "fuente": "frontal",
    "margen": 0.15,

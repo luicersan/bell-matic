@@ -13,9 +13,11 @@ export class Sonido {
     const onda = (dura: number, f: (t: number) => number): AudioBuffer => { const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dura), ctx.sampleRate), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = f(i / ctx.sampleRate); return b; };
     const tonos = this.d.calibre.alarma.tonos.valor, pesos = [0.55, 1, 0.8, 0.35], ataque = (t: number): number => Math.min(1, t / 0.0004);
     this.golpe = onda(0.12, (t) => ataque(t) * (tonos.reduce((s, f, i) => s + (pesos[i] ?? 0.3) * Math.sin(2 * Math.PI * f * t + i) * Math.exp(-t * (38 + 14 * i)), 0) * 0.16 + (Math.random() - 0.5) * 0.3 * Math.exp(-t * 900)));
-    this.tic = onda(0.03, (t) => ataque(t) * Math.exp(-t * 320) * (Math.sin(2 * Math.PI * 4200 * t) * 0.03 + (Math.random() - 0.5) * 0.05));
+    this.tic = onda(0.03, (t) => ataque(t) * Math.exp(-t * 320) * (Math.sin(2 * Math.PI * 4200 * t) * 0.1 + (Math.random() - 0.5) * 0.16));
     await ctx.resume();
   }
+  /** Verdadero cuando de verdad se oye: el navegador puede tenerlo en espera. */
+  get oyendose(): boolean { return this.activo && this.ctx?.state === 'running'; }
   apaga(): void { this.activo = false; }
   private suena(b: AudioBuffer | undefined, dentroDe: number, volumen: number): void {
     if (!this.activo || !this.ctx || !this.salida || !b) return;
